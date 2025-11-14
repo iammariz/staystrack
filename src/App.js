@@ -1,25 +1,50 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Login from "./views/login/login";
+import Dashboard from "./views/dashboard/dashboard";
+import CondoUnits from "./views/condo-units/condoUnits";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+export default function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [activePage, setActivePage] = useState("dashboard");
+
+  const handleLogin = () => {
+    setIsAuthenticated(true);
+    setActivePage("dashboard");
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    setActivePage("dashboard");
+  };
+
+  const handleNavigate = (item) => {
+    if (!item || !item.key) {
+      return;
+    }
+
+    switch (item.key) {
+      case "dashboard":
+      case "condo-units":
+        setActivePage(item.key);
+        break;
+      default:
+        setActivePage("dashboard");
+        break;
+    }
+  };
+
+  if (isAuthenticated) {
+    const sharedProps = {
+      onLogout: handleLogout,
+      onNavigate: handleNavigate
+    };
+
+    if (activePage === "condo-units") {
+      return <CondoUnits {...sharedProps} />;
+    }
+
+    return <Dashboard {...sharedProps} />;
+  }
+
+  return <Login onLogin={handleLogin} />;
 }
-
-export default App;

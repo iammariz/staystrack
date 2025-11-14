@@ -1,0 +1,212 @@
+
+.dashboard-root {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8f5fb 0%, #ffffff 60%, #f5f1f8 100%);
+}
+
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(248, 245, 251, 0.65) 0%, rgba(255, 255, 255, 0.9) 30%, #ffffff 100%);
+}
+
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.dashboard-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 32px 36px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(55, 28, 61, 0.08);
+  box-shadow: 0 18px 40px rgba(31, 14, 40, 0.08);
+}
+
+.dashboard-page-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 540px;
+}
+
+.dashboard-page-eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(55, 28, 61, 0.55);
+}
+
+.dashboard-page-title {
+  font-weight: var(--font-weight-bold) !important;
+  color: var(--color-text-primary);
+}
+
+.dashboard-page-summary {
+  color: rgba(55, 28, 61, 0.75);
+  line-height: 1.6;
+}
+
+.dashboard-page-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dashboard-suggestion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.dashboard-suggestion-card {
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(55, 28, 61, 0.08);
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 14px 30px rgba(55, 28, 61, 0.08);
+}
+
+.dashboard-suggestion-title {
+  font-weight: var(--font-weight-semibold) !important;
+  color: var(--color-text-primary);
+}
+
+.dashboard-suggestion-description {
+  color: rgba(55, 28, 61, 0.65);
+  line-height: 1.6;
+}
+
+.dashboard-suggestion-action {
+  justify-self: flex-start;
+  text-transform: none !important;
+  border-radius: 999px !important;
+  padding: 6px 18px !important;
+  border-color: rgba(55, 28, 61, 0.16) !important;
+  color: var(--color-brand-primary) !important;
+}
+
+.dashboard-layout-ideas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.dashboard-layout-card {
+  padding: 26px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(55, 28, 61, 0.06);
+  box-shadow: 0 20px 40px rgba(31, 14, 40, 0.06);
+  display: grid;
+  gap: 14px;
+}
+
+.dashboard-layout-title {
+  font-weight: var(--font-weight-semibold) !important;
+  color: var(--color-text-primary);
+}
+
+.dashboard-layout-list {
+  display: grid;
+  gap: 10px;
+  padding-left: 18px;
+  margin: 0;
+  color: rgba(55, 28, 61, 0.7);
+}
+
+.dashboard-page-footer {
+  padding: 24px 30px;
+  border-radius: 18px;
+  background: rgba(90, 47, 110, 0.08);
+  border: 1px dashed rgba(90, 47, 110, 0.24);
+}
+
+.dashboard-page-footer-text {
+  color: rgba(55, 28, 61, 0.7);
+  line-height: 1.6;
+}
+
+.dashboard-panel {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 18px;
+  padding: 24px;
+  border: 1px solid rgba(55, 28, 61, 0.06);
+  display: grid;
+  gap: 12px;
+}
+
+.dashboard-panel--subtle {
+  background: linear-gradient(160deg, rgba(90, 47, 110, 0.08), rgba(255, 255, 255, 0.92));
+}
+
+.dashboard-panel-copy {
+  color: rgba(55, 28, 61, 0.7);
+  line-height: 1.6;
+}
+.dashboard-panel-title {
+  font-weight: var(--font-weight-semibold) !important;
+  color: var(--color-text-primary);
+}
+
+.dashboard-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .dashboard-root {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    overflow-x: auto;
+  }
+
+  .dashboard-nav {
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .dashboard-nav-divider {
+    width: 1px;
+    height: 24px;
+  }
+
+  .dashboard-nav-item,
+  .dashboard-nav-item--settings {
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  .dashboard-sidebar-footer {
+    margin-top: 0;
+  }
+
+  .app-topnav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .app-topnav-right {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,105 @@
+.app-topnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 52px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(55, 28, 61, 0.08);
+}
+
+.app-topnav-left {
+  flex: 1 1 380px;
+  max-width: 640px;
+}
+
+.app-topnav-search .MuiOutlinedInput-root {
+  border-radius: 12px;
+  background: rgb(243 242 244);
+  box-shadow: none;
+  padding-right: 4px;
+}
+
+.app-topnav-search .MuiOutlinedInput-notchedOutline {
+  border: none;
+}
+
+.app-topnav-search .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline,
+.app-topnav-search .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border: none;
+}
+
+.app-topnav-search-icon {
+  color: var(--color-brand-primary);
+}
+
+.app-topnav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-topnav-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-topnav-avatar {
+  background: var(--gradient-badge) !important;
+  box-shadow: none;
+}
+
+.app-topnav-info {
+  display: grid;
+  gap: 2px;
+}
+
+.app-topnav-name {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold) !important;
+  color: var(--color-text-primary);
+  letter-spacing: 0.015em;
+}
+
+.app-topnav-id {
+  font-size: 12px;
+  color: rgba(55, 28, 61, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.app-topnav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-topnav-settings {
+  text-transform: none !important;
+  border-radius: 999px !important;
+  border: none !important;
+  color: rgba(55, 28, 61, 0.72) !important;
+  padding: 8px 14px !important;
+  background: transparent !important;
+  font-weight: var(--font-weight-medium) !important;
+}
+
+.app-topnav-settings:hover {
+  background: rgba(55, 28, 61, 0.08) !important;
+}
+
+.app-topnav-logout {
+  text-transform: none !important;
+  border-radius: 999px !important;
+  padding: 8px 20px !important;
+  background: transparent !important;
+  color: var(--color-brand-primary) !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.app-topnav-logout:hover {
+  background: rgba(55, 28, 61, 0.08) !important;
+  color: var(--color-brand-primary) !important;
+}

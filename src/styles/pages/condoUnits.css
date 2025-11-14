@@ -1,0 +1,301 @@
+main {
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+.condo-units-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 40px 52px;
+  overflow-x: hidden;
+  width: 100%;
+  min-width: 0;
+}
+
+.condo-units-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px 36px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(55, 28, 61, 0.08);
+  box-shadow: 0 18px 40px rgba(31, 14, 40, 0.08);
+}
+
+.condo-units-heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 600px;
+}
+
+.condo-units-heading-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(97, 60, 110, 0.12);
+  color: var(--color-brand-primary);
+  font-size: 30px;
+  flex-shrink: 0;
+}
+
+.condo-units-heading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.condo-units-eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(55, 28, 61, 0.55);
+}
+
+.condo-units-title {
+  font-weight: var(--font-weight-bold) !important;
+  color: var(--color-text-primary);
+}
+
+.condo-units-summary {
+  color: rgba(55, 28, 61, 0.72);
+  line-height: 1.6;
+}
+
+.condo-units-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.condo-units-header-actions .MuiButton-root {
+  text-transform: none !important;
+  border-radius: 999px !important;
+}
+
+.condo-units-export,
+.condo-units-reset,
+.condo-units-filter {
+  border-color: rgba(55, 28, 61, 0.16) !important;
+  color: var(--color-brand-primary) !important;
+  padding: 10px 18px !important;
+}
+
+.condo-units-add {
+  padding: 12px 24px !important;
+  box-shadow: 0 14px 30px rgba(55, 28, 61, 0.16) !important;
+}
+
+.condo-units-toolbar {
+  padding: 24px 28px 24px 28px;
+  border: 1px solid rgba(55, 28, 61, 0.08);
+  background: rgba(255, 255, 255, 0.95);
+  display: grid;
+  gap: 10px;
+}
+
+.condo-units-filter-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 4px;
+  width: 100%;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.condo-units-filter-grid .condo-units-select,
+.condo-units-filter-grid .MuiFormControl-root,
+.condo-units-filter-grid .MuiOutlinedInput-root,
+.condo-units-filter-grid .MuiInputBase-root,
+.condo-units-filter-grid .MuiInputLabel-root,
+.condo-units-filter-grid .MuiSelect-select {
+  width: 100% !important;
+}
+
+.condo-units-filter-grid .MuiFormControl-root,
+.condo-units-filter-grid .MuiInputBase-root,
+.condo-units-filter-grid .MuiInputLabel-root,
+.condo-units-filter-grid .MuiSelect-select,
+.condo-units-filter-grid .MuiFormLabel-root {
+  font-size: var(--font-size-body) !important;
+}
+
+.condo-units-select-menu,
+.condo-units-select-menu .MuiMenuItem-root,
+.condo-units-select-menu .MuiListItemText-primary,
+.condo-units-select-menu .MuiListItemText-secondary,
+.condo-units-select-menu-list {
+  font-size: var(--font-size-body) !important;
+}
+
+.condo-units-search .MuiOutlinedInput-root {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(55, 28, 61, 0.12);
+  box-shadow: none;
+}
+
+.condo-units-search-icon {
+  color: var(--color-brand-primary);
+}
+
+.condo-units-select {
+  min-width: 160px;
+}
+
+.condo-units-density .MuiToggleButton-root {
+  border-radius: 14px !important;
+}
+
+.condo-units-toggle-columns {
+  text-transform: none !important;
+  color: var(--color-brand-primary) !important;
+}
+
+.condo-units-columns-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  font-size: var(--font-size-body);
+}
+
+.condo-units-columns-grid .MuiFormControlLabel-label {
+  font-size: var(--font-size-body);
+}
+
+.condo-units-columns-grid .MuiCheckbox-root {
+  color: rgba(55, 28, 61, 0.35);
+  padding: 4px;
+}
+
+.condo-units-columns-grid .MuiCheckbox-root .MuiSvgIcon-root {
+  font-size: 1.25rem;
+}
+
+.condo-units-columns-grid .MuiCheckbox-root.Mui-checked,
+.condo-units-columns-grid .MuiCheckbox-root.MuiCheckbox-indeterminate {
+  color: var(--color-brand-primary);
+}
+
+.condo-units-columns-grid .MuiCheckbox-root.Mui-checked:hover,
+.condo-units-columns-grid .MuiCheckbox-root.MuiCheckbox-indeterminate:hover {
+  background-color: rgba(111, 61, 129, 0.08);
+}
+
+.condo-units-table-card {
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(55, 28, 61, 0.08);
+  box-shadow: 0 18px 32px rgba(31, 14, 40, 0.08);
+  padding-bottom: 12px;
+  overflow: hidden;
+}
+
+.condo-units-table-wrapper {
+  padding: 10px 18px 0;
+}
+
+.condo-units-table-wrapper--compact .MuiTableCell-root {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.condo-units-table-wrapper--comfortable .MuiTableCell-root {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.condo-units-status-chip {
+  font-size: 0.78rem !important;
+  text-transform: capitalize !important;
+}
+
+.condo-units-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 0 18px;
+}
+
+.condo-units-summary-text {
+  color: rgba(55, 28, 61, 0.72);
+}
+
+.condo-units-guide {
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: rgba(90, 47, 110, 0.08);
+  border: 1px dashed rgba(90, 47, 110, 0.24);
+  display: grid;
+  gap: 16px;
+}
+
+.condo-units-guide-title {
+  font-weight: var(--font-weight-semibold) !important;
+  color: var(--color-text-primary);
+}
+
+.condo-units-guide-list {
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+  color: rgba(55, 28, 61, 0.72);
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .condo-units-content {
+    padding: 32px;
+  }
+
+  .condo-units-filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .condo-units-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .condo-units-header-actions {
+    width: 100%;
+  }
+
+  .condo-units-header-actions .MuiButton-root {
+    flex: 1 1 160px;
+  }
+}
+
+@media (max-width: 700px) {
+  .condo-units-content {
+    padding: 24px;
+  }
+
+  .condo-units-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .condo-units-pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .condo-units-filter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.condo-units-table-card td {
+    white-space: nowrap;
+}
+
+.condo-units-table-card th {
+    text-align: center;
+}

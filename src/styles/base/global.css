@@ -1,0 +1,78 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  color: var(--color-text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Primary Button Styles */
+.MuiButton-containedPrimary,
+.MuiButton-root.MuiButton-containedPrimary {
+  background-color: var(--color-brand-primary) !important;
+  color: var(--color-surface) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  text-transform: none !important;
+  border-radius: 12px !important;
+  padding: 10px 20px !important;
+  box-shadow: 0 2px 8px rgba(97, 60, 110, 0.2) !important;
+  transition: all 0.15s ease !important;
+}
+
+.MuiButton-containedPrimary:hover,
+.MuiButton-root.MuiButton-containedPrimary:hover {
+  background-color: #7a4d8a !important;
+  box-shadow: 0 4px 12px rgba(97, 60, 110, 0.3) !important;
+  transform: translateY(-1px);
+}
+
+.MuiButton-containedPrimary:active,
+.MuiButton-root.MuiButton-containedPrimary:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(97, 60, 110, 0.2) !important;
+}
+
+/* Outlined Button Styles */
+.MuiButton-outlined,
+.MuiButton-root.MuiButton-outlined {
+  border: 1px solid rgba(55, 28, 61, 0.15) !important;
+  color: rgba(55, 28, 61, 0.75) !important;
+  background-color: transparent !important;
+  font-weight: var(--font-weight-semibold) !important;
+  text-transform: none !important;
+  border-radius: 12px !important;
+  padding: 10px 20px !important;
+  transition: all 0.15s ease !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.MuiButton-outlined:hover,
+.MuiButton-root.MuiButton-outlined:hover {
+  background-color: rgba(97, 60, 110, 0.02) !important;
+  border-color: rgba(55, 28, 61, 0.25) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  color: var(--color-brand-primary) !important;
+}
+
+.MuiButton-outlined:active,
+.MuiButton-root.MuiButton-outlined:active {
+  background-color: rgba(97, 60, 110, 0.05) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}

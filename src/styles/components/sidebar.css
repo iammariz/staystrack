@@ -1,0 +1,101 @@
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-brand-primary);
+  border-right: 1px solid rgba(55, 28, 61, 0.08);
+  padding: 28px 22px;
+  gap: 28px;
+  backdrop-filter: blur(6px);
+}
+
+.app-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-sidebar-brand-avatar {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--gradient-badge);
+  box-shadow: 0 10px 22px rgba(55, 28, 61, 0.3);
+}
+
+.app-sidebar-brand-avatar-image {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+.app-sidebar-brand-title {
+  font-weight: var(--font-weight-bold) !important;
+  color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-sidebar-brand-subtitle {
+  font-size: 12px;
+  line-height: 1;
+  color: rgba(55, 28, 61, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.app-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-sidebar-nav-item,
+.app-sidebar-nav-item--settings {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--color-surface);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+  gap: 8px;
+}
+
+.app-sidebar-nav-item:hover,
+.app-sidebar-nav-item:focus-visible,
+.app-sidebar-nav-item--settings:hover,
+.app-sidebar-nav-item--settings:focus-visible {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--color-surface);
+}
+
+.app-sidebar-nav-item.is-active {
+  background: rgba(90, 47, 110, 0.14);
+  color: var(--color-surface);
+}
+
+.app-sidebar-nav-icon {
+  font-size: 20px !important;
+  color: inherit;
+}
+
+.app-sidebar-nav-divider {
+  height: 1px;
+  margin: 12px 0;
+}
+
+.app-sidebar-footer {
+  margin-top: auto;
+}
+
+.app-sidebar-nav-label {
+  font-size: 14px;
+}

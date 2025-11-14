@@ -1,0 +1,41 @@
+:root {
+  /* Brand Colors */
+  --color-brand-primary: #6f3d81;
+  --color-brand-primary-dark: #2a142f;
+  --color-brand-accent: #f3edf6;
+  --color-surface: #ffffff;
+  --color-surface-elevated: rgba(255, 255, 255, 0.94);
+  --color-text-primary: rgba(55, 28, 61, 0.92);
+  --color-text-secondary: rgba(55, 28, 61, 0.7);
+  --color-border-muted: rgba(55, 28, 61, 0.13);
+  --color-action-primary: #5a2f6e;
+  --color-action-primary-hover: #48255a;
+  --color-icon-surface: rgba(55, 28, 61, 0.14);
+  --color-divider-subtle: rgba(55, 28, 61, 0.08);
+
+  /* Typography */
+  --font-family-base: "Inter", "Roboto", "Helvetica", "Arial", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-size-body: 14px;
+
+  /* Layout */
+  --radius-large: 32px;
+  --radius-medium: 16px;
+  --radius-small: 12px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* Shadows */
+  --shadow-card: 0 22px 45px rgba(21, 10, 28, 0.34);
+  --shadow-card-soft: 0 16px 40px rgba(18, 8, 26, 0.26);
+
+  /* Gradients */
+  --gradient-background: radial-gradient(circle at 20% 20%, #4b2a57 0%, #1b0b24 100%);
+  --gradient-badge: linear-gradient(135deg, rgba(55, 28, 61, 0.95) 0%, rgba(92, 52, 109, 0.95) 100%);
+  --gradient-card-overlay: radial-gradient(120% 120% at 10% -10%, rgba(90, 47, 110, 0.18) 0%, rgba(55, 28, 61, 0) 65%);
+}
