@@ -1,12 +1,6 @@
 import * as React from "react";
-import TextField from "@mui/material/TextField";
-import InputAdornment from "@mui/material/InputAdornment";
-import Avatar from "@mui/material/Avatar";
-import Button from "@mui/material/Button";
-
-import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
-import SettingsRoundedIcon from "@mui/icons-material/SettingsRounded";
-import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
+import { TextField, InputAdornment, Avatar, Button } from "../mui";
+import { SearchRoundedIcon, SettingsRoundedIcon, LogoutRoundedIcon } from "../icons";
 
 import "../../styles/components/topnav.css";
 import avatarImage from "../../images/img-avatar.jpg";

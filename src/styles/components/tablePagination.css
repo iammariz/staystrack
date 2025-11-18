@@ -1,0 +1,16 @@
+.table-pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.table-pagination-button {
+  text-transform: none !important;
+  border-radius: 12px !important;
+  min-width: 72px !important;
+}
+
+.table-pagination-button.is-active {
+  background: var(--color-brand-primary) !important;
+  color: #fff !important;
+}

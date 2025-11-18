@@ -1,5 +1,5 @@
 import * as React from "react";
-import Typography from "@mui/material/Typography";
+import { Typography } from "../mui";
 
 import "../../styles/components/sidebar.css";
 

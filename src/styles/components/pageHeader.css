@@ -1,0 +1,79 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px 36px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(55, 28, 61, 0.08);
+  box-shadow: 0 18px 40px rgba(31, 14, 40, 0.08);
+}
+
+.page-header-heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 640px;
+}
+
+.page-header-heading-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(97, 60, 110, 0.12);
+  color: var(--color-brand-primary);
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.page-header-heading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-header-eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(55, 28, 61, 0.55);
+}
+
+.page-header-title {
+  font-weight: var(--font-weight-bold) !important;
+  color: var(--color-text-primary);
+}
+
+.page-header-summary {
+  color: rgba(55, 28, 61, 0.72);
+  line-height: 1.6;
+}
+
+.page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-header-actions .MuiButton-root {
+  text-transform: none !important;
+  border-radius: 999px !important;
+}
+
+@media (max-width: 1100px) {
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .page-header-actions .MuiButton-root {
+    flex: 1 1 160px;
+  }
+}

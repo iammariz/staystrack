@@ -1,11 +1,6 @@
 import * as React from "react";
-import Paper from "@mui/material/Paper";
-import Typography from "@mui/material/Typography";
-import TextField from "@mui/material/TextField";
-import Button from "@mui/material/Button";
-import InputAdornment from "@mui/material/InputAdornment";
-import AccountCircleRoundedIcon from "@mui/icons-material/AccountCircleRounded";
-import LockRoundedIcon from "@mui/icons-material/LockRounded";
+import { Paper, Typography, TextField, Button, InputAdornment } from "../../components/mui";
+import { AccountCircleRoundedIcon, LockRoundedIcon } from "../../components/icons";
 
 import "../../styles/pages/login.css";
 import logoStaystrack from "../../images/logo-staystrack.svg";
@@ -47,7 +42,7 @@ export default function Login({ onLogin }) {
             fullWidth
             margin="none"
             className="login-input"
-            placeholder="yourname@staystrack.com"
+            placeholder="Enter your username"
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">

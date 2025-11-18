@@ -1,45 +1,22 @@
 import * as React from "react";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-import Chip from "@mui/material/Chip";
-import TextField from "@mui/material/TextField";
-import InputAdornment from "@mui/material/InputAdornment";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import Select from "@mui/material/Select";
-import MenuItem from "@mui/material/MenuItem";
-import ToggleButton from "@mui/material/ToggleButton";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
-import Divider from "@mui/material/Divider";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import TablePagination from "@mui/material/TablePagination";
-import TableContainer from "@mui/material/TableContainer";
-import Checkbox from "@mui/material/Checkbox";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Collapse from "@mui/material/Collapse";
-import Grid from "@mui/material/Grid";
-import Box from "@mui/material/Box";
-import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
-import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
-import FilterAltRoundedIcon from "@mui/icons-material/FilterAltRounded";
-import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
-import GetAppRoundedIcon from "@mui/icons-material/GetAppRounded";
-import AddRoundedIcon from "@mui/icons-material/AddRounded";
-import ApartmentRoundedIcon from "@mui/icons-material/ApartmentRounded";
-import ViewWeekRoundedIcon from "@mui/icons-material/ViewWeekRounded";
-import ViewHeadlineRoundedIcon from "@mui/icons-material/ViewHeadlineRounded";
-import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
-import ExpandLessRoundedIcon from "@mui/icons-material/ExpandLessRounded";
+import {
+  Typography, Button, Chip, TextField, InputAdornment,
+  FormControl, InputLabel, Select, MenuItem,
+  ToggleButton, ToggleButtonGroup, Divider,
+  Table, TableBody, TableCell, TableHead, TableRow, TablePagination, TableContainer,
+  Checkbox, FormControlLabel, Collapse,
+  Grid, Box, Paper, Stack
+} from "../../components/mui";
+import {
+  SearchRoundedIcon, FilterAltRoundedIcon, RestartAltRoundedIcon,
+  GetAppRoundedIcon, AddRoundedIcon, ApartmentRoundedIcon,
+  ViewWeekRoundedIcon, ViewHeadlineRoundedIcon,
+  ExpandMoreRoundedIcon, ExpandLessRoundedIcon
+} from "../../components/icons";
 
 import "../../styles/pages/condoUnits.css";
-import Sidebar from "../shared/sidebar";
-import TopNav from "../shared/topnav";
-import { MENU_ITEMS } from "../shared/menuItems";
+import PageLayout from "../../components/shared/PageLayout";
+import PageHeader from "../../components/shared/PageHeader";
 
 const COLUMN_OPTIONS = [
   { id: "column-unit", label: "Unit", defaultChecked: true },
@@ -217,40 +194,25 @@ export default function CondoUnits({ onLogout, onNavigate }) {
 
 
   return (
-    <div className="dashboard-root">
-      <Sidebar menuItems={MENU_ITEMS} activeKey="condo-units" onNavigate={onNavigate} />
-
-      <main>
-        <TopNav employeeName={employeeName} employeeId={employeeId} onLogout={onLogout} />
-
-        <div className="condo-units-page">
-          <header className="condo-units-header">
-            <div className="condo-units-heading">
-              <div className="condo-units-heading-icon">
-                <ApartmentRoundedIcon fontSize="inherit" />
-              </div>
-              <div className="condo-units-heading-content">
-                <Typography variant="h5" className="condo-units-title">
-                  Condo Units
-                </Typography>
-
-                <Typography variant="body1" className="condo-units-summary">
-                  Monitor inventory, leasing, and occupancy trends for every property.
-                </Typography>
-              </div>
-            </div>
-            <Stack direction="row" spacing={1} flexWrap="wrap" className="condo-units-header-actions">
-              <Button variant="outlined" startIcon={<GetAppRoundedIcon />} className="condo-units-export">
-                Export
-              </Button>
-              <Button variant="outlined" startIcon={<RestartAltRoundedIcon />} className="condo-units-reset">
-                Reset filters
-              </Button>
-              <Button variant="contained" startIcon={<AddRoundedIcon />} className="condo-units-add">
-                Add condo unit
-              </Button>
-            </Stack>
-          </header>
+    <PageLayout activeKey="condo-units" onLogout={onLogout} onNavigate={onNavigate} className="condo-units-page">
+          <PageHeader
+            icon={ApartmentRoundedIcon}
+            title="Condo Units"
+            summary="Monitor inventory, leasing, and occupancy trends for every property."
+            actions={
+              <>
+                <Button variant="outlined" startIcon={<GetAppRoundedIcon />} className="condo-units-export">
+                  Export
+                </Button>
+                <Button variant="outlined" startIcon={<RestartAltRoundedIcon />} className="condo-units-reset">
+                  Reset filters
+                </Button>
+                <Button variant="contained" startIcon={<AddRoundedIcon />} className="condo-units-add">
+                  Add condo unit
+                </Button>
+              </>
+            }
+          />
 
           <Paper elevation={0} className="condo-units-toolbar" aria-label="Unit search and filters">
             <Box className="condo-units-filter-grid">
@@ -505,8 +467,6 @@ export default function CondoUnits({ onLogout, onNavigate }) {
               />
             </div>
           </Paper>
-        </div>
-      </main>
-    </div>
+    </PageLayout>
   );
 }

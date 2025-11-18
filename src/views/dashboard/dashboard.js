@@ -1,129 +1,260 @@
 import * as React from "react";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
+import { Button, Chip, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "../../components/mui";
+import { DashboardRoundedIcon, StarRoundedIcon, GetAppRoundedIcon } from "../../components/icons";
 
 import "../../styles/pages/dashboard.css";
-import Sidebar from "../shared/sidebar";
-import TopNav from "../shared/topnav";
-import { MENU_ITEMS } from "../shared/menuItems";
+import PageLayout from "../../components/shared/PageLayout";
+import PageHeader from "../../components/shared/PageHeader";
+import DataTableCard from "../../components/shared/DataTableCard";
 
-const KPI_SUGGESTIONS = [
+const STATUS_CONFIG = {
+  "within-30": {
+    label: "Within 30 - day notice period",
+    className: "dashboard-status--within-30"
+  },
+  "within-90": {
+    label: "Within 90 - day notice period",
+    className: "dashboard-status--within-90"
+  },
+  expired: {
+    label: "Expired Contracts",
+    className: "dashboard-status--expired"
+  }
+};
+
+const LEGEND_ITEMS = ["within-30", "within-90", "expired"];
+
+const RENTAL_DUE_ROWS = [
   {
-    title: "Surface critical KPIs",
-    description: "Highlight occupancy, revenue forecasts, and overdue requests to keep your team aligned.",
-    action: "Plan KPIs"
+    status: "within-30",
+    unit: "28F Three Central",
+    condo: "Three Central",
+    dueDate: "01/12/2024",
+    period: "Dec 01 - Jan 31 2025",
+    amount: "80,000.00",
+    lessee: "LOG"
   },
   {
-    title: "Track operational health",
-    description: "Create tiles for maintenance backlog, move-ins vs. move-outs, and resident support sentiment.",
-    action: "Add health widgets"
+    status: "within-30",
+    unit: "15C 141 Apartment",
+    condo: "141 Apartment",
+    dueDate: "07/02/2025",
+    period: "Feb 07 - Aug 06 2025",
+    amount: "650.00",
+    lessee: "JK"
   },
   {
-    title: "Monitor finance cadence",
-    description: "Show upcoming billing cycles, payment compliance, and variance from expected collections.",
-    action: "Draft finance summary"
+    status: "within-90",
+    unit: "28F Three Central",
+    condo: "Three Central",
+    dueDate: "01/02/2025",
+    period: "Feb 01 - Mar 31 2025",
+    amount: "80,000.00",
+    lessee: "LOG"
+  },
+  {
+    status: "within-90",
+    unit: "28F Three Central",
+    condo: "Three Central",
+    dueDate: "01/02/2025",
+    period: "Apr 01 - May 31 2025",
+    amount: "80,000.00",
+    lessee: "LOG"
+  },
+  {
+    status: "within-90",
+    unit: "28F Three Central",
+    condo: "Three Central",
+    dueDate: "01/06/2025",
+    period: "Jun 01 - Jul 31 2025",
+    amount: "80,000.00",
+    lessee: "LOG"
+  },
+  {
+    status: "expired",
+    unit: "68 Philip Street",
+    condo: "Muntinlupa Village, Paranaque CT",
+    dueDate: "11/06/2025",
+    period: "Jun 01 - Jun 30 2025",
+    amount: "80,000.00",
+    lessee: "Ousan Solution Inc."
+  },
+  {
+    status: "expired",
+    unit: "15C 141 Apartment",
+    condo: "141 Apartment",
+    dueDate: "07/02/2025",
+    period: "Aug 07 - Sep 06 2025",
+    amount: "650.00",
+    lessee: "LOG"
+  },
+  {
+    status: "expired",
+    unit: "28F Three Central",
+    condo: "Three Central",
+    dueDate: "01/08/2025",
+    period: "Aug 01 - Sep 30 2025",
+    amount: "80,000.00",
+    lessee: "LOG"
+  },
+  {
+    status: "expired",
+    unit: "28F Three Central",
+    condo: "Three Central",
+    dueDate: "01/10/2025",
+    period: "Oct 01 - Nov 30 2025",
+    amount: "80,000.00",
+    lessee: "LOG"
+  },
+  {
+    status: "expired",
+    unit: "28F Three Central",
+    condo: "Three Central",
+    dueDate: "01/12/2025",
+    period: "Dec 01 - Jan 31 2026",
+    amount: "80,000.00",
+    lessee: "LOG"
   }
 ];
 
-const LAYOUT_SUGGESTIONS = [
+const EXPIRING_CONTRACT_ROWS = [
   {
-    title: "Resident spotlight",
-    items: [
-      "Announcements and critical alerts",
-      "Residents requiring follow-up",
-      "Upcoming expirations or renewals"
-    ]
-  },
-  {
-    title: "Operations queue",
-    items: [
-      "Pending RF approvals and escalations",
-      "On-site staff schedule overview",
-      "Maintenance tickets grouped by priority"
-    ]
-  },
-  {
-    title: "Leadership digest",
-    items: [
-      "Week-to-date revenue vs. target",
-      "Expense hotspots needing review",
-      "Key wins and risks for executive updates"
-    ]
+    status: "within-90",
+    unit: "15C 141 Apartment",
+    condo: "141 Apartment",
+    contractEndDate: "06/02/2026",
+    monthlyRent: "(PHP) 106.33",
+    lessee: "JK"
   }
 ];
 
-export default function Dashboard({ onLogout, onNavigate }) {
-  const employeeName = "Angelica Santos";
-  const employeeId = "EMP-1042";
+function NoticeChip({ status }) {
+  const config = STATUS_CONFIG[status];
+
+  if (!config) {
+    return null;
+  }
 
   return (
-    <div className="dashboard-root">
-      <Sidebar menuItems={MENU_ITEMS} activeKey="dashboard" onNavigate={onNavigate} />
+    <Chip
+      size="small"
+      icon={<StarRoundedIcon />}
+      label={config.label}
+      className={`dashboard-status-chip ${config.className}`}
+    />
+  );
+}
 
-      <main>
-        <TopNav employeeName={employeeName} employeeId={employeeId} onLogout={onLogout} />
-
-        <div className="dashboard-page">
-          <header className="dashboard-page-header">
-            <div className="dashboard-page-heading">
-              <Typography variant="overline" className="dashboard-page-eyebrow">
-                Dashboard
-              </Typography>
-              <Typography variant="h3" className="dashboard-page-title">
-                Operations control center
-              </Typography>
-              <Typography variant="body1" className="dashboard-page-summary">
-                Use this space to greet your team, recap the day, or outline the key objectives for your property operations.
-              </Typography>
-            </div>
-            <div className="dashboard-page-actions">
-              <Button variant="outlined" className="dashboard-secondary-action">
-                Customize layout
-              </Button>
-              <Button variant="contained" className="dashboard-primary-action">
-                Add widget
-              </Button>
-            </div>
-          </header>
-
-          <section className="dashboard-suggestion-grid" aria-label="Suggested KPI tiles">
-            {KPI_SUGGESTIONS.map((item) => (
-              <article key={item.title} className="dashboard-suggestion-card">
-                <Typography variant="subtitle2" className="dashboard-suggestion-title">
-                  {item.title}
-                </Typography>
-                <Typography variant="body2" className="dashboard-suggestion-description">
-                  {item.description}
-                </Typography>
-                <Button size="small" className="dashboard-suggestion-action">
-                  {item.action}
+export default function Dashboard({ onLogout, onNavigate }) {
+  return (
+    <PageLayout activeKey="dashboard" onLogout={onLogout} onNavigate={onNavigate} className="dashboard-page">
+          <PageHeader
+            icon={DashboardRoundedIcon}
+            eyebrow="Dashboard Overview"
+            title="Rental Schedules and Contract Alerts"
+            summary="Track upcoming dues and expiring leases by notice period to keep follow-ups on schedule."
+            actions={
+              <>
+                <Button variant="outlined" startIcon={<GetAppRoundedIcon />} className="dashboard-header-export">
+                  Export
                 </Button>
-              </article>
+                <Button variant="contained" className="dashboard-header-primary">
+                  New Reminder
+                </Button>
+              </>
+            }
+          />
+
+          <section className="dashboard-legend" aria-label="Notice period legend">
+            {LEGEND_ITEMS.map((key) => (
+              <Chip
+                key={key}
+                icon={<StarRoundedIcon />}
+                label={STATUS_CONFIG[key].label}
+                className={`dashboard-legend-chip ${STATUS_CONFIG[key].className}`}
+              />
             ))}
           </section>
 
-          <section className="dashboard-layout-ideas" aria-label="Layout suggestions">
-            {LAYOUT_SUGGESTIONS.map((section) => (
-              <article key={section.title} className="dashboard-layout-card">
-                <Typography variant="subtitle1" className="dashboard-layout-title">
-                  {section.title}
-                </Typography>
-                <ul className="dashboard-layout-list">
-                  {section.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </section>
+          <section className="dashboard-table-grid" aria-label="Dashboard tables">
+            <DataTableCard
+              title="Condo Unit Rental Due for Payment"
+              totalEntries={11}
+              startEntry={1}
+              endEntry={10}
+              currentPage={1}
+              totalPages={2}
+            >
+              <TableContainer className="dashboard-table-wrapper">
+                <Table size="small" aria-label="Rental due table">
+                  <TableHead>
+                    <TableRow>
+                      <TableCell className="dashboard-status-column" />
+                      <TableCell>Condo Unit</TableCell>
+                      <TableCell>Condo</TableCell>
+                      <TableCell>Due Date</TableCell>
+                      <TableCell>Period</TableCell>
+                      <TableCell align="right">Amount</TableCell>
+                      <TableCell>Lessee</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {RENTAL_DUE_ROWS.map((row, index) => (
+                      <TableRow hover key={`${row.unit}-${index}`}>
+                        <TableCell className="dashboard-status-column">
+                          <span className={`dashboard-status-dot ${STATUS_CONFIG[row.status].className}`} />
+                        </TableCell>
+                        <TableCell>{row.unit}</TableCell>
+                        <TableCell>{row.condo}</TableCell>
+                        <TableCell>{row.dueDate}</TableCell>
+                        <TableCell>{row.period}</TableCell>
+                        <TableCell align="right">{row.amount}</TableCell>
+                        <TableCell>{row.lessee}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            </DataTableCard>
 
-          <footer className="dashboard-page-footer">
-            <Typography variant="body2" className="dashboard-page-footer-text">
-              Need a different focus? Swap these placeholders with live data widgets, announcement feeds, or workflow shortcuts tailored to your property operations.
-            </Typography>
-          </footer>
-        </div>
-      </main>
-    </div>
+            <DataTableCard
+              title="Expiring Condo Unit Contracts"
+              totalEntries={1}
+              startEntry={1}
+              endEntry={1}
+              currentPage={1}
+              totalPages={1}
+            >
+              <TableContainer className="dashboard-table-wrapper">
+                <Table size="small" aria-label="Expiring contracts table">
+                  <TableHead>
+                    <TableRow>
+                      <TableCell className="dashboard-status-column" />
+                      <TableCell>Condo Unit</TableCell>
+                      <TableCell>Condo</TableCell>
+                      <TableCell>Contract End Date</TableCell>
+                      <TableCell>Monthly Rent</TableCell>
+                      <TableCell>Lessee</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {EXPIRING_CONTRACT_ROWS.map((row, index) => (
+                      <TableRow hover key={`${row.unit}-${index}`}>
+                        <TableCell className="dashboard-status-column">
+                          <span className={`dashboard-status-dot ${STATUS_CONFIG[row.status].className}`} />
+                        </TableCell>
+                        <TableCell>{row.unit}</TableCell>
+                        <TableCell>{row.condo}</TableCell>
+                        <TableCell>{row.contractEndDate}</TableCell>
+                        <TableCell>{row.monthlyRent}</TableCell>
+                        <TableCell>{row.lessee}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            </DataTableCard>
+          </section>
+    </PageLayout>
   );
 }
