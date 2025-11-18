@@ -1,19 +1,52 @@
 .table-pagination {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
-.table-pagination-button {
+/* Override global button styles for pagination */
+.table-pagination-button.MuiButton-root,
+.table-pagination-button.MuiButton-outlined,
+.table-pagination-button.MuiButton-contained {
   text-transform: none !important;
-  border-radius: 6px !important;
-  min-width: 32px !important;
-  min-height: 32px !important;
-  padding: 2px 4px !important;
+  border: 1px solid rgba(55, 28, 61, 0.12) !important;
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--color-text-primary) !important;
+  min-width: auto !important;
+  padding: 4px 12px !important;
   font-size: 14px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
 }
 
+.table-pagination-button.MuiButton-root:hover,
+.table-pagination-button.MuiButton-outlined:hover {
+  background: rgba(111, 61, 129, 0.08) !important;
+  border-color: var(--color-brand-primary) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.table-pagination-button.MuiButton-contained,
 .table-pagination-button.is-active {
   background: var(--color-brand-primary) !important;
   color: #fff !important;
+  border-color: var(--color-brand-primary) !important;
+  box-shadow: none !important;
+}
+
+.table-pagination-button.MuiButton-contained:hover {
+  background: #7a4d8a !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.table-pagination-button:disabled,
+.table-pagination-button.MuiButton-root:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--color-text-primary) !important;
 }

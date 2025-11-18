@@ -14,10 +14,12 @@ import {
   ExpandMoreRoundedIcon, ExpandLessRoundedIcon
 } from "../../components/icons";
 
+import "../../styles/main.css";
 import "../../styles/pages/condoUnits.css";
 import PageLayout from "../../components/shared/PageLayout";
 import PageHeader from "../../components/shared/PageHeader";
 import DataTableCard from "../../components/shared/DataTableCard";
+import AddCondoUnitModal from "./modals/AddCondoUnitModal";
 
 const COLUMN_OPTIONS = [
   { id: "column-unit", label: "Unit", defaultChecked: true },
@@ -186,11 +188,17 @@ export default function CondoUnits({ onLogout, onNavigate }) {
   const employeeId = "EMP-1042";
   const [columnSelectionOpen, setColumnSelectionOpen] = React.useState(false);
   const [density, setDensity] = React.useState("comfortable");
+  const [addModalOpen, setAddModalOpen] = React.useState(false);
 
   const handleDensityChange = (_, next) => {
     if (next !== null) {
       setDensity(next);
     }
+  };
+
+  const handleAddCondoUnit = (data) => {
+    console.log("New Condo Unit Data:", data);
+    // Handle form submission here
   };
 
 
@@ -200,6 +208,22 @@ export default function CondoUnits({ onLogout, onNavigate }) {
             icon={ApartmentRoundedIcon}
             title="Condo Units"
             summary="Monitor inventory, leasing, and occupancy trends for every property."
+            summaryExtra={
+              <Box className="condo-units-summary">
+                <Typography variant="body2" className="condo-units-summary-label">
+                  Summary:
+                </Typography>
+                <Typography variant="body2" className="condo-units-summary-item">
+                  <strong>Capacity</strong> 4
+                </Typography>
+                <Typography variant="body2" className="condo-units-summary-item">
+                  <strong>Actual</strong> 2
+                </Typography>
+                <Typography variant="body2" className="condo-units-summary-item">
+                  <strong>Available</strong> 2
+                </Typography>
+              </Box>
+            }
             actions={
               <>
                 <Button variant="outlined" startIcon={<GetAppRoundedIcon />}>
@@ -208,7 +232,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                 <Button variant="outlined" startIcon={<RestartAltRoundedIcon />}>
                   Reset filters
                 </Button>
-                <Button variant="contained" startIcon={<AddRoundedIcon />}>
+                <Button variant="contained" startIcon={<AddRoundedIcon />} onClick={() => setAddModalOpen(true)}>
                   Add condo unit
                 </Button>
               </>
@@ -264,7 +288,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
             currentPage={1}
             totalPages={1}
           >
-            <TableContainer className={`condo-units-table-wrapper condo-units-table-wrapper--${density}`}>
+            <TableContainer className={`data-table-wrapper data-table-wrapper--${density}`}>
               <Table size={density === "compact" ? "small" : "medium"} sx={{ minWidth: 1400 }}>
                 <TableHead>
                   <TableRow>
@@ -327,8 +351,8 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">USD 600.00</TableCell>
                     <TableCell> <Chip
                         size="small"
-                        label="Yes"
-                        color={STATUS_COLOR.Active || "default"}
+                        label="No"
+                        color="error"
                         className="condo-units-status-chip"
                       /></TableCell>
                     <TableCell>Cambodia</TableCell>
@@ -466,6 +490,13 @@ export default function CondoUnits({ onLogout, onNavigate }) {
               </Table>
             </TableContainer>
           </DataTableCard>
+
+          {/* Add Condo Unit Modal */}
+          <AddCondoUnitModal
+            open={addModalOpen}
+            onClose={() => setAddModalOpen(false)}
+            onSubmit={handleAddCondoUnit}
+          />
     </PageLayout>
   );
 }

@@ -1,0 +1,166 @@
+/* Modal Styles - Minimalist Design */
+.custom-modal-paper {
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+  max-height: 90vh !important;
+}
+
+.custom-modal-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 16px 32px !important;
+  background: #ffffff !important;
+  color: var(--color-text-primary) !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.custom-modal-title {
+  font-weight: var(--font-weight-semibold) !important;
+  font-size: 18px !important;
+  color: var(--color-text-primary) !important;
+}
+
+.custom-modal-close {
+  color: var(--color-text-primary) !important;
+  margin-left: auto !important;
+  padding: 8px !important;
+}
+
+.custom-modal-close:hover {
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+
+.custom-modal-content {
+  padding: 0 32px 24px 32px !important;
+  background: #ffffff !important;
+  overflow-y: auto !important;
+}
+
+.custom-modal-actions {
+  padding: 16px 32px !important;
+  background: rgba(111, 61, 129, 0.04) !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+  gap: 8px !important;
+  justify-content: flex-end !important;
+}
+
+/* Form Grid Layout */
+.modal-form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.modal-form-row {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.modal-form-row--two-cols {
+  grid-template-columns: 1fr 1fr;
+}
+
+.modal-form-row--three-cols {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* Form Field Label */
+.modal-field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(55, 28, 61, 0.7);
+}
+
+.modal-field-label--required::after {
+  content: " *";
+  color: #d32f2f;
+}
+
+/* Minimalist Form Field Styles */
+.custom-modal-content .MuiTextField-root .MuiOutlinedInput-root,
+.custom-modal-content .MuiFormControl-root .MuiOutlinedInput-root {
+  background: #ffffff !important;
+  border-radius: 8px !important;
+}
+
+.custom-modal-content .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+.custom-modal-content .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(0, 0, 0, 0.23) !important;
+}
+
+.custom-modal-content .MuiInputLabel-root {
+  color: rgba(0, 0, 0, 0.6) !important;
+  font-size: 14px !important;
+}
+
+.custom-modal-content .MuiInputBase-input {
+  color: rgba(0, 0, 0, 0.87) !important;
+  font-size: 14px !important;
+}
+
+.custom-modal-content .MuiSelect-select {
+  font-size: 14px !important;
+}
+
+.custom-modal-content .MuiInputLabel-root.Mui-focused {
+  color: var(--color-brand-primary) !important;
+}
+
+/* Modal Table Styles */
+.modal-table-container {
+  box-shadow: none !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  margin-bottom: 16px !important;
+}
+
+.modal-table-header {
+  background-color: rgba(111, 61, 129, 0.08) !important;
+  color: rgba(0, 0, 0, 0.87) !important;
+  font-weight: 600 !important;
+  border-bottom: none !important;
+}
+
+.modal-table-cell {
+  border-bottom: none !important;
+}
+
+.modal-table-actions-cell {
+  width: 150px !important;
+}
+
+/* Modal Action Buttons (Edit/Delete) */
+.modal-action-button {
+  color: var(--color-brand-primary) !important;
+  min-width: auto !important;
+  padding: 4px 8px !important;
+  text-transform: none !important;
+}
+
+.modal-action-button:hover {
+  background-color: rgba(111, 61, 129, 0.08) !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .modal-form-row--two-cols {
+    grid-template-columns: 1fr;
+  }
+  
+  .custom-modal-header {
+    padding: 16px 20px !important;
+  }
+  
+  .custom-modal-content {
+    padding: 20px !important;
+  }
+  
+  .custom-modal-actions {
+    padding: 12px 20px !important;
+  }
+}

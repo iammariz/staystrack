@@ -72,27 +72,8 @@
   gap: 24px;
 }
 
-/* Table card controls moved to dataTableCard.css component */
-
-.dashboard-table-wrapper {
-  padding: 0 28px;
-}
-
-.dashboard-table-wrapper .MuiTableCell-root {
-  white-space: nowrap;
-  font-size: 0.9rem;
-  padding-top: 12px;
-  padding-bottom: 12px;
-}
-
-.dashboard-table-wrapper .MuiTableCell-head {
-  background: rgba(55, 28, 61, 0.05);
-  font-weight: var(--font-weight-semibold) !important;
-}
-
-.dashboard-status-column {
-  width: 42px;
-}
+/* Table styles now use shared dataTable.css component */
+/* Import dataTable.css in your component for reusable table styles */
 
 .dashboard-status-icon {
   font-size: 1.3rem !important;

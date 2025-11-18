@@ -7,7 +7,8 @@ export default function PageHeader({
   icon: Icon, 
   eyebrow, 
   title, 
-  summary, 
+  summary,
+  summaryExtra,
   actions, 
   className = "" 
 }) {
@@ -32,6 +33,11 @@ export default function PageHeader({
             <Typography variant="body1" className="page-header-summary">
               {summary}
             </Typography>
+          )}
+          {summaryExtra && (
+            <div className="page-header-summary-extra">
+              {summaryExtra}
+            </div>
           )}
         </div>
       </div>

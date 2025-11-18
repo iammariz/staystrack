@@ -49,6 +49,35 @@
   font-size: 14px !important;
 }
 
+/* Hover state - purple border */
+.data-table-select .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--color-brand-primary) !important;
+}
+
+/* Focus state - purple border */
+.data-table-select .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--color-brand-primary) !important;
+  border-width: 1px !important;
+}
+
+/* Dropdown menu items */
+.data-table-select .MuiMenuItem-root {
+  font-size: var(--font-size-body) !important;
+}
+
+/* Dropdown menu item hover/selected - purple theme */
+.data-table-select .MuiMenuItem-root:hover {
+  background-color: rgba(111, 61, 129, 0.08) !important;
+}
+
+.data-table-select .MuiMenuItem-root.Mui-selected {
+  background-color: rgba(111, 61, 129, 0.12) !important;
+}
+
+.data-table-select .MuiMenuItem-root.Mui-selected:hover {
+  background-color: rgba(111, 61, 129, 0.16) !important;
+}
+
 .data-table-footer {
   display: flex;
   align-items: center;

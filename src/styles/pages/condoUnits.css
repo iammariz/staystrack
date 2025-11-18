@@ -1,7 +1,7 @@
 /* Page layout uses global .page-content class */
 
 .condo-units-toolbar {
-  padding: 24px 28px 24px 28px;
+  padding: 24px 28px 0 28px;
   border: 1px solid rgba(55, 28, 61, 0.08);
   background: rgba(255, 255, 255, 0.95);
   display: grid;
@@ -69,6 +69,7 @@
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   font-size: var(--font-size-body);
+  padding: 0 1rem 1rem 1rem;
 }
 
 .condo-units-columns-grid .MuiFormControlLabel-label {
@@ -94,26 +95,50 @@
   background-color: rgba(111, 61, 129, 0.08);
 }
 
-.condo-units-table-wrapper {
-  padding: 0 18px 0;
-}
-
-.condo-units-table-wrapper--compact .MuiTableCell-root {
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-
-.condo-units-table-wrapper--comfortable .MuiTableCell-root {
-  padding-top: 14px;
-  padding-bottom: 14px;
-}
+/* Table styles now use shared dataTable.css component */
+/* Import dataTable.css in your component for reusable table styles */
 
 .condo-units-status-chip {
   font-size: 0.78rem !important;
   text-transform: capitalize !important;
 }
 
-/* Pagination styles moved to tablePagination.css component */
+/* Summary Section */
+.condo-units-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: var(--font-size-body);
+}
+
+.condo-units-summary-label {
+  font-weight: 600 !important;
+  color: var(--color-text-primary) !important;
+  margin-right: 4px;
+}
+
+.condo-units-summary-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(111, 61, 129, 0.06);
+  border-radius: 20px;
+  color: var(--color-text-primary) !important;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.condo-units-summary-item:hover {
+  background: rgba(111, 61, 129, 0.1);
+  transform: translateY(-1px);
+}
+
+.condo-units-summary-item strong {
+  font-weight: 600;
+  color: var(--color-brand-primary);
+  font-size: 14px;
+}
 
 .condo-units-guide {
   padding: 28px 32px;
@@ -165,11 +190,3 @@
 }
 
 /* Table card styles now handled by DataTableCard component */
-
-.condo-units-table-wrapper td {
-  white-space: nowrap;
-}
-
-.condo-units-table-wrapper th {
-  text-align: center;
-}

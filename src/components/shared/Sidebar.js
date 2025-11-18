@@ -2,9 +2,6 @@ import * as React from "react";
 import { Typography, IconButton, Tooltip } from "../mui";
 import { CloseRoundedIcon, KeyboardDoubleArrowLeftRoundedIcon, KeyboardDoubleArrowRightRoundedIcon } from "../icons";
 
-import "../../styles/components/sidebar.css";
-import "../../styles/components/tooltip.css";
-
 import logoStaystrack from "../../images/logo-staystrack.svg";
 import { MENU_ITEMS } from "./menuItems";
 

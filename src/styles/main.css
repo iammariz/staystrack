@@ -1,2 +1,13 @@
+/* Base Styles */
 @import "./base/tokens.css";
 @import "./base/global.css";
+
+/* Component Styles */
+@import "./components/dataTable.css";
+@import "./components/dataTableCard.css";
+@import "./components/modal.css";
+@import "./components/pageHeader.css";
+@import "./components/sidebar.css";
+@import "./components/tablePagination.css";
+@import "./components/tooltip.css";
+@import "./components/topnav.css";

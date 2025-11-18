@@ -2,6 +2,7 @@ import * as React from "react";
 import { Chip, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "../../components/mui";
 import { DashboardRoundedIcon, StarRoundedIcon } from "../../components/icons";
 
+import "../../styles/main.css";
 import "../../styles/pages/dashboard.css";
 import PageLayout from "../../components/shared/PageLayout";
 import PageHeader from "../../components/shared/PageHeader";
@@ -155,8 +156,7 @@ export default function Dashboard({ onLogout, onNavigate }) {
     <PageLayout activeKey="dashboard" onLogout={onLogout} onNavigate={onNavigate} className="page-content">
           <PageHeader
             icon={DashboardRoundedIcon}
-            eyebrow="Dashboard Overview"
-            title="Rental Schedules and Contract Alerts"
+            title="Dashboard"
             summary="Track upcoming dues and expiring leases to keep follow-ups on schedule."
           />
 
@@ -180,11 +180,11 @@ export default function Dashboard({ onLogout, onNavigate }) {
                 currentPage={1}
                 totalPages={2}
               >
-              <TableContainer className="dashboard-table-wrapper">
+              <TableContainer className="data-table-wrapper">
                 <Table size="small" aria-label="Rental due table">
                   <TableHead>
                     <TableRow>
-                      <TableCell className="dashboard-status-column" />
+                      <TableCell className="data-table-status-column" />
                       <TableCell>Condo Unit</TableCell>
                       <TableCell>Condo</TableCell>
                       <TableCell>Due Date</TableCell>
@@ -232,11 +232,11 @@ export default function Dashboard({ onLogout, onNavigate }) {
                 currentPage={1}
                 totalPages={1}
               >
-              <TableContainer className="dashboard-table-wrapper">
+              <TableContainer className="data-table-wrapper">
                 <Table size="small" aria-label="Expiring contracts table">
                   <TableHead>
                     <TableRow>
-                      <TableCell className="dashboard-status-column" />
+                      <TableCell className="data-table-status-column" />
                       <TableCell>Condo Unit</TableCell>
                       <TableCell>Condo</TableCell>
                       <TableCell>Contract End Date</TableCell>

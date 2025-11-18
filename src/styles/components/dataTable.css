@@ -1,0 +1,46 @@
+/* Reusable Data Table Styles */
+
+/* Table wrapper base styles */
+.data-table-wrapper {
+  padding: 0 28px;
+}
+
+/* Table cell base styles */
+.data-table-wrapper .MuiTableCell-root {
+  white-space: nowrap;
+  font-size: 0.9rem;
+  padding: 10px;
+}
+
+/* Table header styles */
+.data-table-wrapper .MuiTableCell-head {
+  background: rgba(55, 28, 61, 0.05);
+  font-weight: var(--font-weight-semibold) !important;
+}
+
+/* Density variants */
+.data-table-wrapper--compact .MuiTableCell-root {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* Status column width */
+.data-table-status-column {
+  width: 42px;
+}
+
+/* Table cell alignment helpers */
+.data-table-wrapper th {
+  text-align: center;
+}
+
+.data-table-wrapper td {
+  white-space: nowrap;
+}
+
+/* Responsive table wrapper */
+@media (max-width: 900px) {
+  .data-table-wrapper {
+    padding: 0 16px;
+  }
+}
