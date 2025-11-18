@@ -1,6 +1,6 @@
 import * as React from "react";
-import { Button, Chip, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "../../components/mui";
-import { DashboardRoundedIcon, StarRoundedIcon, GetAppRoundedIcon } from "../../components/icons";
+import { Chip, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "../../components/mui";
+import { DashboardRoundedIcon, StarRoundedIcon } from "../../components/icons";
 
 import "../../styles/pages/dashboard.css";
 import PageLayout from "../../components/shared/PageLayout";
@@ -12,6 +12,10 @@ const STATUS_CONFIG = {
     label: "Within 30 - day notice period",
     className: "dashboard-status--within-30"
   },
+  "beyond-30": {
+    label: "Beyond 30 - day notice period",
+    className: "dashboard-status--beyond-30"
+  },
   "within-90": {
     label: "Within 90 - day notice period",
     className: "dashboard-status--within-90"
@@ -22,7 +26,8 @@ const STATUS_CONFIG = {
   }
 };
 
-const LEGEND_ITEMS = ["within-30", "within-90", "expired"];
+const RENTAL_DUE_LEGEND = ["within-30", "beyond-30"];
+const EXPIRING_CONTRACTS_LEGEND = ["within-90", "expired"];
 
 const RENTAL_DUE_ROWS = [
   {
@@ -44,7 +49,7 @@ const RENTAL_DUE_ROWS = [
     lessee: "JK"
   },
   {
-    status: "within-90",
+    status: "beyond-30",
     unit: "28F Three Central",
     condo: "Three Central",
     dueDate: "01/02/2025",
@@ -53,7 +58,7 @@ const RENTAL_DUE_ROWS = [
     lessee: "LOG"
   },
   {
-    status: "within-90",
+    status: "beyond-30",
     unit: "28F Three Central",
     condo: "Three Central",
     dueDate: "01/02/2025",
@@ -62,7 +67,7 @@ const RENTAL_DUE_ROWS = [
     lessee: "LOG"
   },
   {
-    status: "within-90",
+    status: "beyond-30",
     unit: "28F Three Central",
     condo: "Three Central",
     dueDate: "01/06/2025",
@@ -71,7 +76,7 @@ const RENTAL_DUE_ROWS = [
     lessee: "LOG"
   },
   {
-    status: "expired",
+    status: "beyond-30",
     unit: "68 Philip Street",
     condo: "Muntinlupa Village, Paranaque CT",
     dueDate: "11/06/2025",
@@ -80,7 +85,7 @@ const RENTAL_DUE_ROWS = [
     lessee: "Ousan Solution Inc."
   },
   {
-    status: "expired",
+    status: "beyond-30",
     unit: "15C 141 Apartment",
     condo: "141 Apartment",
     dueDate: "07/02/2025",
@@ -147,44 +152,34 @@ function NoticeChip({ status }) {
 
 export default function Dashboard({ onLogout, onNavigate }) {
   return (
-    <PageLayout activeKey="dashboard" onLogout={onLogout} onNavigate={onNavigate} className="dashboard-page">
+    <PageLayout activeKey="dashboard" onLogout={onLogout} onNavigate={onNavigate} className="page-content">
           <PageHeader
             icon={DashboardRoundedIcon}
             eyebrow="Dashboard Overview"
             title="Rental Schedules and Contract Alerts"
-            summary="Track upcoming dues and expiring leases by notice period to keep follow-ups on schedule."
-            actions={
-              <>
-                <Button variant="outlined" startIcon={<GetAppRoundedIcon />} className="dashboard-header-export">
-                  Export
-                </Button>
-                <Button variant="contained" className="dashboard-header-primary">
-                  New Reminder
-                </Button>
-              </>
-            }
+            summary="Track upcoming dues and expiring leases to keep follow-ups on schedule."
           />
 
-          <section className="dashboard-legend" aria-label="Notice period legend">
-            {LEGEND_ITEMS.map((key) => (
-              <Chip
-                key={key}
-                icon={<StarRoundedIcon />}
-                label={STATUS_CONFIG[key].label}
-                className={`dashboard-legend-chip ${STATUS_CONFIG[key].className}`}
-              />
-            ))}
-          </section>
-
           <section className="dashboard-table-grid" aria-label="Dashboard tables">
-            <DataTableCard
-              title="Condo Unit Rental Due for Payment"
-              totalEntries={11}
-              startEntry={1}
-              endEntry={10}
-              currentPage={1}
-              totalPages={2}
-            >
+            <div className="dashboard-table-container">
+              <section className="dashboard-table-legend" aria-label="Rental due legend">
+                {RENTAL_DUE_LEGEND.map((key) => (
+                  <Chip
+                    key={key}
+                    icon={<StarRoundedIcon />}
+                    label={STATUS_CONFIG[key].label}
+                    className={`dashboard-legend-chip ${STATUS_CONFIG[key].className}`}
+                  />
+                ))}
+              </section>
+              <DataTableCard
+                title="Condo Unit Rental Due for Payment"
+                totalEntries={11}
+                startEntry={1}
+                endEntry={10}
+                currentPage={1}
+                totalPages={2}
+              >
               <TableContainer className="dashboard-table-wrapper">
                 <Table size="small" aria-label="Rental due table">
                   <TableHead>
@@ -202,7 +197,7 @@ export default function Dashboard({ onLogout, onNavigate }) {
                     {RENTAL_DUE_ROWS.map((row, index) => (
                       <TableRow hover key={`${row.unit}-${index}`}>
                         <TableCell className="dashboard-status-column">
-                          <span className={`dashboard-status-dot ${STATUS_CONFIG[row.status].className}`} />
+                          <StarRoundedIcon className={`dashboard-status-icon ${STATUS_CONFIG[row.status].className}`} />
                         </TableCell>
                         <TableCell>{row.unit}</TableCell>
                         <TableCell>{row.condo}</TableCell>
@@ -215,16 +210,28 @@ export default function Dashboard({ onLogout, onNavigate }) {
                   </TableBody>
                 </Table>
               </TableContainer>
-            </DataTableCard>
+              </DataTableCard>
+            </div>
 
-            <DataTableCard
-              title="Expiring Condo Unit Contracts"
-              totalEntries={1}
-              startEntry={1}
-              endEntry={1}
-              currentPage={1}
-              totalPages={1}
-            >
+            <div className="dashboard-table-container">
+              <section className="dashboard-table-legend" aria-label="Expiring contracts legend">
+                {EXPIRING_CONTRACTS_LEGEND.map((key) => (
+                  <Chip
+                    key={key}
+                    icon={<StarRoundedIcon />}
+                    label={STATUS_CONFIG[key].label}
+                    className={`dashboard-legend-chip ${STATUS_CONFIG[key].className}`}
+                  />
+                ))}
+              </section>
+              <DataTableCard
+                title="Expiring Condo Unit Contracts"
+                totalEntries={1}
+                startEntry={1}
+                endEntry={1}
+                currentPage={1}
+                totalPages={1}
+              >
               <TableContainer className="dashboard-table-wrapper">
                 <Table size="small" aria-label="Expiring contracts table">
                   <TableHead>
@@ -241,7 +248,7 @@ export default function Dashboard({ onLogout, onNavigate }) {
                     {EXPIRING_CONTRACT_ROWS.map((row, index) => (
                       <TableRow hover key={`${row.unit}-${index}`}>
                         <TableCell className="dashboard-status-column">
-                          <span className={`dashboard-status-dot ${STATUS_CONFIG[row.status].className}`} />
+                          <StarRoundedIcon className={`dashboard-status-icon ${STATUS_CONFIG[row.status].className}`} />
                         </TableCell>
                         <TableCell>{row.unit}</TableCell>
                         <TableCell>{row.condo}</TableCell>
@@ -253,7 +260,8 @@ export default function Dashboard({ onLogout, onNavigate }) {
                   </TableBody>
                 </Table>
               </TableContainer>
-            </DataTableCard>
+              </DataTableCard>
+            </div>
           </section>
     </PageLayout>
   );

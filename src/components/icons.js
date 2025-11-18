@@ -28,6 +28,12 @@ export { default as AccountCircleRoundedIcon } from "@mui/icons-material/Account
 export { default as LockRoundedIcon } from "@mui/icons-material/LockRounded";
 
 // Menu/Navigation icons
+export { default as MenuRoundedIcon } from "@mui/icons-material/MenuRounded";
+export { default as CloseRoundedIcon } from "@mui/icons-material/CloseRounded";
+export { default as ChevronLeftRoundedIcon } from "@mui/icons-material/ChevronLeftRounded";
+export { default as ChevronRightRoundedIcon } from "@mui/icons-material/ChevronRightRounded";
+export { default as KeyboardDoubleArrowLeftRoundedIcon } from "@mui/icons-material/KeyboardDoubleArrowLeftRounded";
+export { default as KeyboardDoubleArrowRightRoundedIcon } from "@mui/icons-material/KeyboardDoubleArrowRightRounded";
 export { default as CreditScoreRoundedIcon } from "@mui/icons-material/CreditScoreRounded";
 export { default as VisibilityRoundedIcon } from "@mui/icons-material/VisibilityRounded";
 export { default as PeopleAltRoundedIcon } from "@mui/icons-material/PeopleAltRounded";

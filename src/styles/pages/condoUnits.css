@@ -1,26 +1,4 @@
-.condo-units-page {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  padding: 40px 52px;
-  overflow-x: hidden;
-  width: 100%;
-  min-width: 0;
-}
-
-/* Page-specific button styles */
-.condo-units-export,
-.condo-units-reset,
-.condo-units-filter {
-  border-color: rgba(55, 28, 61, 0.16) !important;
-  color: var(--color-brand-primary) !important;
-  padding: 10px 18px !important;
-}
-
-.condo-units-add {
-  padding: 12px 24px !important;
-  box-shadow: 0 14px 30px rgba(55, 28, 61, 0.16) !important;
-}
+/* Page layout uses global .page-content class */
 
 .condo-units-toolbar {
   padding: 24px 28px 24px 28px;
@@ -117,7 +95,7 @@
 }
 
 .condo-units-table-wrapper {
-  padding: 10px 18px 0;
+  padding: 0 18px 0;
 }
 
 .condo-units-table-wrapper--compact .MuiTableCell-root {
@@ -135,17 +113,7 @@
   text-transform: capitalize !important;
 }
 
-.condo-units-pagination {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 16px;
-  padding: 0 18px;
-}
-
-.condo-units-summary-text {
-  color: rgba(55, 28, 61, 0.72);
-}
+/* Pagination styles moved to tablePagination.css component */
 
 .condo-units-guide {
   padding: 28px 32px;
@@ -170,7 +138,7 @@
 }
 
 @media (max-width: 1100px) {
-  .condo-units-content {
+  .page-content {
     padding: 32px;
   }
 
@@ -180,18 +148,13 @@
 }
 
 @media (max-width: 700px) {
-  .condo-units-content {
+  .page-content {
     padding: 24px;
   }
 
   .condo-units-filter-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-  }
-
-  .condo-units-pagination {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 
@@ -201,11 +164,12 @@
   }
 }
 
+/* Table card styles now handled by DataTableCard component */
 
-.condo-units-table-card td {
-    white-space: nowrap;
+.condo-units-table-wrapper td {
+  white-space: nowrap;
 }
 
-.condo-units-table-card th {
-    text-align: center;
+.condo-units-table-wrapper th {
+  text-align: center;
 }

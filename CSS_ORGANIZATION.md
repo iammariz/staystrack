@@ -48,6 +48,16 @@ main {
   box-shadow: 0 18px 32px rgba(31, 14, 40, 0.08);
   overflow: hidden;
 }
+
+.page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 40px 52px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
 ```
 
 ---

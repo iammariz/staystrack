@@ -35,9 +35,9 @@ main {
   color: var(--color-surface) !important;
   font-weight: var(--font-weight-semibold) !important;
   text-transform: none !important;
-  border-radius: 12px !important;
-  padding: 10px 20px !important;
-  box-shadow: 0 2px 8px rgba(97, 60, 110, 0.2) !important;
+  border-radius: 999px !important;
+  padding: 12px 24px !important;
+  box-shadow: 0 14px 30px rgba(55, 28, 61, 0.16) !important;
   transition: all 0.15s ease !important;
 }
 
@@ -57,15 +57,15 @@ main {
 /* Outlined Button Styles */
 .MuiButton-outlined,
 .MuiButton-root.MuiButton-outlined {
-  border: 1px solid rgba(55, 28, 61, 0.15) !important;
-  color: rgba(55, 28, 61, 0.75) !important;
+  border: 1px solid rgba(55, 28, 61, 0.16) !important;
+  color: var(--color-brand-primary) !important;
   background-color: transparent !important;
   font-weight: var(--font-weight-semibold) !important;
   text-transform: none !important;
-  border-radius: 12px !important;
-  padding: 10px 20px !important;
+  border-radius: 999px !important;
+  padding: 10px 18px !important;
   transition: all 0.15s ease !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  box-shadow: none !important;
 }
 
 .MuiButton-outlined:hover,
@@ -89,4 +89,15 @@ main {
   border: 1px solid rgba(55, 28, 61, 0.08);
   box-shadow: 0 18px 32px rgba(31, 14, 40, 0.08);
   overflow: hidden;
+}
+
+/* Common Page Layout */
+.page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 40px 52px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
 }

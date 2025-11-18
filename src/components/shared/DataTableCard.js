@@ -40,9 +40,8 @@ export default function DataTableCard({
         </Typography>
         {showExport && (
           <Button 
-            variant="outlined" 
-            startIcon={<GetAppRoundedIcon />} 
-            className="data-table-export"
+            variant="contained" 
+            startIcon={<GetAppRoundedIcon />}
             onClick={onExport}
           >
             Export
@@ -57,10 +56,7 @@ export default function DataTableCard({
               Show
             </Typography>
             <FormControl size="small" className="data-table-select">
-              <InputLabel id={`${title}-entries-label`}>Entries</InputLabel>
               <Select 
-                labelId={`${title}-entries-label`} 
-                label="Entries" 
                 value={entries}
                 onChange={handleEntriesChange}
               >

@@ -11,6 +11,14 @@
 .app-topnav-left {
   flex: 1 1 380px;
   max-width: 640px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-topnav-menu-button {
+  display: none;
+  color: var(--color-brand-primary) !important;
 }
 
 .app-topnav-search .MuiOutlinedInput-root {
@@ -97,6 +105,80 @@
   color: var(--color-brand-primary) !important;
   box-shadow: none !important;
   transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 900px) {
+  .app-topnav {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .app-topnav-menu-button {
+    display: inline-flex !important;
+  }
+
+  .app-topnav-left {
+    flex: 1;
+    max-width: none;
+  }
+
+  .app-topnav-search {
+    flex: 1;
+  }
+
+  .app-topnav-search .MuiOutlinedInput-root {
+    font-size: 14px;
+  }
+
+  .app-topnav-search .MuiOutlinedInput-input {
+    padding: 8px 12px;
+  }
+
+  .app-topnav-search .MuiInputAdornment-root {
+    margin-right: 4px;
+  }
+
+  .app-topnav-right {
+    gap: 6px;
+  }
+
+  .app-topnav-profile {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .app-topnav-info {
+    display: none !important;
+  }
+
+  .app-topnav-avatar {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .app-topnav-settings,
+  .app-topnav-logout {
+    padding: 6px !important;
+    min-width: auto !important;
+  }
+
+  .app-topnav-settings .MuiButton-startIcon,
+  .app-topnav-logout .MuiButton-startIcon {
+    margin: 0 !important;
+  }
+
+  .app-topnav-settings-text,
+  .app-topnav-logout-text {
+    display: none;
+  }
+}
+
+/* Desktop - ensure hamburger is hidden */
+@media (min-width: 901px) {
+  .app-topnav-menu-button {
+    display: none !important;
+  }
 }
 
 .app-topnav-logout:hover {

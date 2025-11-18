@@ -17,6 +17,7 @@ import {
 import "../../styles/pages/condoUnits.css";
 import PageLayout from "../../components/shared/PageLayout";
 import PageHeader from "../../components/shared/PageHeader";
+import DataTableCard from "../../components/shared/DataTableCard";
 
 const COLUMN_OPTIONS = [
   { id: "column-unit", label: "Unit", defaultChecked: true },
@@ -194,20 +195,20 @@ export default function CondoUnits({ onLogout, onNavigate }) {
 
 
   return (
-    <PageLayout activeKey="condo-units" onLogout={onLogout} onNavigate={onNavigate} className="condo-units-page">
+    <PageLayout activeKey="condo-units" onLogout={onLogout} onNavigate={onNavigate} className="page-content">
           <PageHeader
             icon={ApartmentRoundedIcon}
             title="Condo Units"
             summary="Monitor inventory, leasing, and occupancy trends for every property."
             actions={
               <>
-                <Button variant="outlined" startIcon={<GetAppRoundedIcon />} className="condo-units-export">
+                <Button variant="outlined" startIcon={<GetAppRoundedIcon />}>
                   Export
                 </Button>
-                <Button variant="outlined" startIcon={<RestartAltRoundedIcon />} className="condo-units-reset">
+                <Button variant="outlined" startIcon={<RestartAltRoundedIcon />}>
                   Reset filters
                 </Button>
-                <Button variant="contained" startIcon={<AddRoundedIcon />} className="condo-units-add">
+                <Button variant="contained" startIcon={<AddRoundedIcon />}>
                   Add condo unit
                 </Button>
               </>
@@ -254,7 +255,15 @@ export default function CondoUnits({ onLogout, onNavigate }) {
             </Collapse>
           </Paper>
 
-          <Paper elevation={0} className="condo-units-table-card" aria-label="Units table">
+          <DataTableCard
+            title="Condo Units List"
+            showExport={false}
+            totalEntries={7}
+            startEntry={1}
+            endEntry={7}
+            currentPage={1}
+            totalPages={1}
+          >
             <TableContainer className={`condo-units-table-wrapper condo-units-table-wrapper--${density}`}>
               <Table size={density === "compact" ? "small" : "medium"} sx={{ minWidth: 1400 }}>
                 <TableHead>
@@ -456,17 +465,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                 </TableBody>
               </Table>
             </TableContainer>
-
-            <div className="condo-units-pagination">
-              <TablePagination
-                component="div"
-                count={4}
-                page={0}
-                rowsPerPage={10}
-                rowsPerPageOptions={[10, 20, 30]}
-              />
-            </div>
-          </Paper>
+          </DataTableCard>
     </PageLayout>
   );
 }

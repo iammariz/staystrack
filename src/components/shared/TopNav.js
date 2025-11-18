@@ -1,6 +1,6 @@
 import * as React from "react";
-import { TextField, InputAdornment, Avatar, Button } from "../mui";
-import { SearchRoundedIcon, SettingsRoundedIcon, LogoutRoundedIcon } from "../icons";
+import { TextField, InputAdornment, Avatar, Button, IconButton } from "../mui";
+import { SearchRoundedIcon, SettingsRoundedIcon, LogoutRoundedIcon, MenuRoundedIcon } from "../icons";
 
 import "../../styles/components/topnav.css";
 import avatarImage from "../../images/img-avatar.jpg";
@@ -14,10 +14,17 @@ function getInitials(name) {
     .slice(0, 2);
 }
 
-export default function TopNav({ employeeName, employeeId, onLogout }) {
+export default function TopNav({ employeeName, employeeId, onLogout, onMenuClick }) {
   return (
     <div className="app-topnav">
       <div className="app-topnav-left">
+        <IconButton 
+          className="app-topnav-menu-button"
+          onClick={onMenuClick}
+          aria-label="Open menu"
+        >
+          <MenuRoundedIcon />
+        </IconButton>
         <TextField
           fullWidth
           size="small"
@@ -56,16 +63,18 @@ export default function TopNav({ employeeName, employeeId, onLogout }) {
             component="a"
             href="#admin-settings"
             startIcon={<SettingsRoundedIcon />}
+            aria-label="Admin Settings"
           >
-            Admin Settings
+            <span className="app-topnav-settings-text">Admin Settings</span>
           </Button>
           <Button
             variant="text"
             className="app-topnav-logout"
             onClick={onLogout}
             startIcon={<LogoutRoundedIcon />}
+            aria-label="Logout"
           >
-            Logout
+            <span className="app-topnav-logout-text">Logout</span>
           </Button>
         </div>
       </div>

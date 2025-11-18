@@ -6,11 +6,13 @@
 // Core components
 export { default as Box } from "@mui/material/Box";
 export { default as Button } from "@mui/material/Button";
+export { default as IconButton } from "@mui/material/IconButton";
 export { default as Chip } from "@mui/material/Chip";
 export { default as Divider } from "@mui/material/Divider";
 export { default as Paper } from "@mui/material/Paper";
 export { default as Stack } from "@mui/material/Stack";
 export { default as Typography } from "@mui/material/Typography";
+export { default as Tooltip } from "@mui/material/Tooltip";
 
 // Form components
 export { default as Checkbox } from "@mui/material/Checkbox";
