@@ -9,89 +9,21 @@ import Modal from "../../../components/shared/Modal";
 /**
  * Add Condo Unit Modal Component
  * Reusable modal for creating new condo units
+ * UI only - Backend developer will add form handling and API calls
  */
-export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
-  const [formData, setFormData] = React.useState({
-    condo: "",
-    unit: "",
-    floorArea: "",
-    parkingSlot: "",
-    parkingSlotDetails: "",
-    furnishType: "",
-    unitPhone: "",
-    unitLeader: "",
-    inCharge: "",
-    maidName: "",
-    maidNumber: "",
-    allowance: "",
-    remarks: "",
-    condoCompany: "",
-    condoSharing: ""
-  });
-
-  const [rooms, setRooms] = React.useState([
+export default function AddCondoUnitModal({ open, onClose }) {
+  // Hardcoded rooms data for UI display
+  const rooms = [
     { name: "", capacity: 0 }
-  ]);
-
-  const handleInputChange = (field) => (event) => {
-    setFormData({
-      ...formData,
-      [field]: event.target.value
-    });
-  };
-
-  const handleRoomChange = (index, field) => (event) => {
-    const newRooms = [...rooms];
-    newRooms[index][field] = event.target.value;
-    setRooms(newRooms);
-  };
-
-  const handleAddRoom = () => {
-    setRooms([...rooms, { name: "", capacity: 0 }]);
-  };
-
-  const handleDeleteRoom = (index) => {
-    const newRooms = rooms.filter((_, i) => i !== index);
-    setRooms(newRooms);
-  };
-
-  const handleSubmit = () => {
-    if (onSubmit) {
-      onSubmit({ ...formData, rooms });
-    }
-    handleClose();
-  };
-
-  const handleClose = () => {
-    // Reset form
-    setFormData({
-      condo: "",
-      unit: "",
-      floorArea: "",
-      parkingSlot: "",
-      parkingSlotDetails: "",
-      furnishType: "",
-      unitPhone: "",
-      unitLeader: "",
-      inCharge: "",
-      maidName: "",
-      maidNumber: "",
-      allowance: "",
-      remarks: "",
-      condoCompany: "",
-      condoSharing: ""
-    });
-    setRooms([{ name: "", capacity: 0 }]);
-    onClose();
-  };
+  ];
 
   const actions = (
     <>
-      <Button variant="outlined" onClick={handleClose}>
-        Close
+      <Button variant="outlined" onClick={onClose}>
+        Cancel
       </Button>
-      <Button variant="contained" onClick={handleSubmit}>
-        Add
+      <Button variant="contained">
+      Create
       </Button>
     </>
   );
@@ -99,7 +31,7 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
   return (
     <Modal
       open={open}
-      onClose={handleClose}
+      onClose={onClose}
       title="Add Condo Unit"
       actions={actions}
       maxWidth="sm"
@@ -109,8 +41,7 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
         <FormControl fullWidth required size="small">
           <InputLabel>Condo</InputLabel>
           <Select
-            value={formData.condo}
-            onChange={handleInputChange("condo")}
+            defaultValue=""
             label="Condo"
           >
             <MenuItem value="">-</MenuItem>
@@ -126,15 +57,11 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
             required
             size="small"
             label="Unit"
-            value={formData.unit}
-            onChange={handleInputChange("unit")}
           />
           <TextField
             fullWidth
             size="small"
             label="Floor Area"
-            value={formData.floorArea}
-            onChange={handleInputChange("floorArea")}
           />
         </div>
 
@@ -144,15 +71,11 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
             fullWidth
             size="small"
             label="Parking Slot"
-            value={formData.parkingSlot}
-            onChange={handleInputChange("parkingSlot")}
           />
           <TextField
             fullWidth
             size="small"
             label="Parking Slot Details"
-            value={formData.parkingSlotDetails}
-            onChange={handleInputChange("parkingSlotDetails")}
           />
         </div>
 
@@ -160,8 +83,7 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
         <FormControl fullWidth required size="small">
           <InputLabel>FurnishType</InputLabel>
           <Select
-            value={formData.furnishType}
-            onChange={handleInputChange("furnishType")}
+            defaultValue=""
             label="FurnishType"
           >
             <MenuItem value="">-</MenuItem>
@@ -177,14 +99,11 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
             fullWidth
             size="small"
             label="Unit Phone"
-            value={formData.unitPhone}
-            onChange={handleInputChange("unitPhone")}
           />
           <FormControl fullWidth size="small">
             <InputLabel>Unit Leader</InputLabel>
             <Select
-              value={formData.unitLeader}
-              onChange={handleInputChange("unitLeader")}
+              defaultValue=""
               label="Unit Leader"
             >
               <MenuItem value="">-</MenuItem>
@@ -195,8 +114,7 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
           <FormControl fullWidth size="small">
             <InputLabel>In-Charge</InputLabel>
             <Select
-              value={formData.inCharge}
-              onChange={handleInputChange("inCharge")}
+              defaultValue=""
               label="In-Charge"
             >
               <MenuItem value="">-</MenuItem>
@@ -212,15 +130,11 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
             fullWidth
             size="small"
             label="Maid Name"
-            value={formData.maidName}
-            onChange={handleInputChange("maidName")}
           />
           <TextField
             fullWidth
             size="small"
             label="Maid Number"
-            value={formData.maidNumber}
-            onChange={handleInputChange("maidNumber")}
           />
         </div>
 
@@ -229,8 +143,7 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
           <FormControl fullWidth required size="small">
             <InputLabel>Allowance</InputLabel>
             <Select
-              value={formData.allowance}
-              onChange={handleInputChange("allowance")}
+              defaultValue=""
               label="Allowance"
             >
               <MenuItem value="">-</MenuItem>
@@ -243,8 +156,6 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
             size="small"
             type="number"
             placeholder="0.00"
-            value={formData.allowanceAmount || ""}
-            onChange={handleInputChange("allowanceAmount")}
             inputProps={{ step: "0.01" }}
           />
         </div>
@@ -268,8 +179,6 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
                       <TextField
                         fullWidth
                         size="small"
-                        value={room.name}
-                        onChange={handleRoomChange(index, "name")}
                         placeholder="Room name"
                       />
                     </TableCell>
@@ -278,8 +187,7 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
                         fullWidth
                         size="small"
                         type="number"
-                        value={room.capacity}
-                        onChange={handleRoomChange(index, "capacity")}
+                        defaultValue={0}
                         inputProps={{ min: 0 }}
                       />
                     </TableCell>
@@ -295,7 +203,6 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
                         size="small"
                         variant="text"
                         className="modal-action-button"
-                        onClick={() => handleDeleteRoom(index)}
                       >
                         Delete
                       </Button>
@@ -307,7 +214,6 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
           </TableContainer>
           <Button
             variant="contained"
-            onClick={handleAddRoom}
             fullWidth
           >
             + Add Room(s)
@@ -319,8 +225,7 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
           <FormControl fullWidth required size="small">
             <InputLabel>Condo Company</InputLabel>
             <Select
-              value={formData.condoCompany}
-              onChange={handleInputChange("condoCompany")}
+              defaultValue=""
               label="Condo Company"
             >
               <MenuItem value="">-</MenuItem>
@@ -331,8 +236,7 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
           <FormControl fullWidth required size="small">
             <InputLabel>Condo Sharing</InputLabel>
             <Select
-              value={formData.condoSharing}
-              onChange={handleInputChange("condoSharing")}
+              defaultValue=""
               label="Condo Sharing"
             >
               <MenuItem value="">-</MenuItem>
@@ -349,8 +253,6 @@ export default function AddCondoUnitModal({ open, onClose, onSubmit }) {
           multiline
           rows={2}
           label="Remarks"
-          value={formData.remarks}
-          onChange={handleInputChange("remarks")}
         />
       </div>
     </Modal>

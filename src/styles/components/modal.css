@@ -48,7 +48,7 @@
 /* Form Grid Layout */
 .modal-form-grid {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .modal-form-row {
@@ -144,6 +144,31 @@
 
 .modal-action-button:hover {
   background-color: rgba(111, 61, 129, 0.08) !important;
+}
+
+/* Modal Filters and Pagination - Reusable */
+.modal-filters {
+  padding: 16px;
+  border: 1px solid rgba(55, 28, 61, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.modal-show-entries-text {
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+}
+
+.modal-pagination-info {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-pagination-text {
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
 }
 
 /* Responsive */

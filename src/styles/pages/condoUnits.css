@@ -103,6 +103,18 @@
   text-transform: capitalize !important;
 }
 
+/* View Button in Table */
+.condo-units-view-button {
+  text-transform: none !important;
+  min-width: auto !important;
+  padding: 4px 8px !important;
+}
+
+/* Table Min Width */
+.condo-units-table {
+  min-width: 1400px;
+}
+
 /* Summary Section */
 .condo-units-summary {
   display: flex;

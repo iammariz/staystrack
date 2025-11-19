@@ -8,6 +8,7 @@ import PageLayout from "../../components/shared/PageLayout";
 import PageHeader from "../../components/shared/PageHeader";
 import DataTableCard from "../../components/shared/DataTableCard";
 
+// Hardcoded data - Backend developer will replace with API calls
 const STATUS_CONFIG = {
   "within-30": {
     label: "Within 30 - day notice period",
@@ -30,6 +31,7 @@ const STATUS_CONFIG = {
 const RENTAL_DUE_LEGEND = ["within-30", "beyond-30"];
 const EXPIRING_CONTRACTS_LEGEND = ["within-90", "expired"];
 
+// Hardcoded rental due data - Backend developer will fetch from API
 const RENTAL_DUE_ROWS = [
   {
     status: "within-30",
@@ -123,6 +125,7 @@ const RENTAL_DUE_ROWS = [
   }
 ];
 
+// Hardcoded expiring contracts data - Backend developer will fetch from API
 const EXPIRING_CONTRACT_ROWS = [
   {
     status: "within-90",
@@ -151,6 +154,16 @@ function NoticeChip({ status }) {
   );
 }
 
+/**
+ * Dashboard Page Component
+ * UI/Layout only - Backend developer will add:
+ * - API calls for fetching rental due data
+ * - API calls for fetching expiring contracts
+ * - Real-time data updates
+ * - Pagination logic
+ * - Filtering and sorting
+ * - Export functionality
+ */
 export default function Dashboard({ onLogout, onNavigate }) {
   return (
     <PageLayout activeKey="dashboard" onLogout={onLogout} onNavigate={onNavigate} className="page-content">

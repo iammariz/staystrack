@@ -20,6 +20,7 @@ import PageLayout from "../../components/shared/PageLayout";
 import PageHeader from "../../components/shared/PageHeader";
 import DataTableCard from "../../components/shared/DataTableCard";
 import AddCondoUnitModal from "./modals/AddCondoUnitModal";
+import OccupantsHistoryModal from "./modals/OccupantsHistoryModal";
 
 const COLUMN_OPTIONS = [
   { id: "column-unit", label: "Unit", defaultChecked: true },
@@ -183,22 +184,32 @@ const STATUS_COLOR = {
   Vacant: "default"
 };
 
+/**
+ * Condo Units Page Component
+ * UI/Layout only - Backend developer will add:
+ * - API calls for fetching condo units data
+ * - Filter functionality
+ * - Search functionality
+ * - Pagination logic
+ * - Column visibility state management
+ * - Density toggle functionality
+ * - Export functionality
+ */
 export default function CondoUnits({ onLogout, onNavigate }) {
+  // Hardcoded data - Backend developer will replace with API calls and state management
   const employeeName = "Angelica Santos";
   const employeeId = "EMP-1042";
+  const density = "comfortable";
+  
+  // Modal state - Backend dev will add proper state management
   const [columnSelectionOpen, setColumnSelectionOpen] = React.useState(false);
-  const [density, setDensity] = React.useState("comfortable");
   const [addModalOpen, setAddModalOpen] = React.useState(false);
+  const [occupantsHistoryModalOpen, setOccupantsHistoryModalOpen] = React.useState(false);
+  const [selectedUnit, setSelectedUnit] = React.useState(null);
 
-  const handleDensityChange = (_, next) => {
-    if (next !== null) {
-      setDensity(next);
-    }
-  };
-
-  const handleAddCondoUnit = (data) => {
-    console.log("New Condo Unit Data:", data);
-    // Handle form submission here
+  const handleViewOccupantsHistory = (unitData) => {
+    setSelectedUnit(unitData);
+    setOccupantsHistoryModalOpen(true);
   };
 
 
@@ -289,7 +300,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
             totalPages={1}
           >
             <TableContainer className={`data-table-wrapper data-table-wrapper--${density}`}>
-              <Table size={density === "compact" ? "small" : "medium"} sx={{ minWidth: 1400 }}>
+              <Table size={density === "compact" ? "small" : "medium"} className="condo-units-table">
                 <TableHead>
                   <TableRow>
                     <TableCell>Unit</TableCell>
@@ -320,7 +331,16 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>View</TableCell>
+                    <TableCell>
+                      <Button 
+                        variant="text" 
+                        size="small"
+                        className="condo-units-view-button"
+                        onClick={() => handleViewOccupantsHistory({ unit: "1003 Oriental KH", condo: "Oriental KH" })}
+                      >
+                        View
+                      </Button>
+                    </TableCell>
                     <TableCell align="right">USD 3,600.00</TableCell>
                     <TableCell align="right">6 months</TableCell>
                     <TableCell align="right">USD 600.00</TableCell>
@@ -345,7 +365,16 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>View</TableCell>
+                    <TableCell>
+                      <Button 
+                        variant="text" 
+                        size="small"
+                        className="condo-units-view-button"
+                        onClick={() => handleViewOccupantsHistory({ unit: "1003 Oriental KH", condo: "Oriental KH" })}
+                      >
+                        View
+                      </Button>
+                    </TableCell>
                     <TableCell align="right">USD 3,600.00</TableCell>
                     <TableCell align="right">6 months</TableCell>
                     <TableCell align="right">USD 600.00</TableCell>
@@ -370,7 +399,16 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>View</TableCell>
+                    <TableCell>
+                      <Button 
+                        variant="text" 
+                        size="small"
+                        className="condo-units-view-button"
+                        onClick={() => handleViewOccupantsHistory({ unit: "1003 Oriental KH", condo: "Oriental KH" })}
+                      >
+                        View
+                      </Button>
+                    </TableCell>
                     <TableCell align="right">USD 3,600.00</TableCell>
                     <TableCell align="right">6 months</TableCell>
                     <TableCell align="right">USD 600.00</TableCell>
@@ -395,7 +433,16 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>View</TableCell>
+                    <TableCell>
+                      <Button 
+                        variant="text" 
+                        size="small"
+                        className="condo-units-view-button"
+                        onClick={() => handleViewOccupantsHistory({ unit: "1003 Oriental KH", condo: "Oriental KH" })}
+                      >
+                        View
+                      </Button>
+                    </TableCell>
                     <TableCell align="right">USD 3,600.00</TableCell>
                     <TableCell align="right">6 months</TableCell>
                     <TableCell align="right">USD 600.00</TableCell>
@@ -420,7 +467,16 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>View</TableCell>
+                    <TableCell>
+                      <Button 
+                        variant="text" 
+                        size="small"
+                        className="condo-units-view-button"
+                        onClick={() => handleViewOccupantsHistory({ unit: "1003 Oriental KH", condo: "Oriental KH" })}
+                      >
+                        View
+                      </Button>
+                    </TableCell>
                     <TableCell align="right">USD 3,600.00</TableCell>
                     <TableCell align="right">6 months</TableCell>
                     <TableCell align="right">USD 600.00</TableCell>
@@ -445,7 +501,16 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>View</TableCell>
+                    <TableCell>
+                      <Button 
+                        variant="text" 
+                        size="small"
+                        className="condo-units-view-button"
+                        onClick={() => handleViewOccupantsHistory({ unit: "1003 Oriental KH", condo: "Oriental KH" })}
+                      >
+                        View
+                      </Button>
+                    </TableCell>
                     <TableCell align="right">USD 3,600.00</TableCell>
                     <TableCell align="right">6 months</TableCell>
                     <TableCell align="right">USD 600.00</TableCell>
@@ -470,7 +535,16 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>View</TableCell>
+                    <TableCell>
+                      <Button 
+                        variant="text" 
+                        size="small"
+                        className="condo-units-view-button"
+                        onClick={() => handleViewOccupantsHistory({ unit: "1003 Oriental KH", condo: "Oriental KH" })}
+                      >
+                        View
+                      </Button>
+                    </TableCell>
                     <TableCell align="right">USD 3,600.00</TableCell>
                     <TableCell align="right">6 months</TableCell>
                     <TableCell align="right">USD 600.00</TableCell>
@@ -495,7 +569,13 @@ export default function CondoUnits({ onLogout, onNavigate }) {
           <AddCondoUnitModal
             open={addModalOpen}
             onClose={() => setAddModalOpen(false)}
-            onSubmit={handleAddCondoUnit}
+          />
+
+          {/* Occupants History Modal */}
+          <OccupantsHistoryModal
+            open={occupantsHistoryModalOpen}
+            onClose={() => setOccupantsHistoryModalOpen(false)}
+            unitData={selectedUnit}
           />
     </PageLayout>
   );

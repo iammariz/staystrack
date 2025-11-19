@@ -5,6 +5,18 @@ import { AccountCircleRoundedIcon, LockRoundedIcon } from "../../components/icon
 import "../../styles/pages/login.css";
 import logoStaystrack from "../../images/logo-staystrack.svg";
 
+/**
+ * Login Page Component
+ * UI/Layout only - Backend developer will add:
+ * - Form state management (username, password)
+ * - Input validation
+ * - API call to authentication endpoint
+ * - Error handling (invalid credentials)
+ * - Loading state during login
+ * - Remember me functionality
+ * - Forgot password flow
+ * - Session management
+ */
 export default function Login({ onLogin }) {
   return (
     <div className="login-root">
