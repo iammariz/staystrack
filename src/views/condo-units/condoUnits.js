@@ -237,11 +237,11 @@ export default function CondoUnits({ onLogout, onNavigate }) {
             }
             actions={
               <>
-                <Button variant="outlined" startIcon={<GetAppRoundedIcon />}>
-                  Export
-                </Button>
                 <Button variant="outlined" startIcon={<RestartAltRoundedIcon />}>
                   Reset filters
+                </Button>
+                <Button variant="outlined" startIcon={<GetAppRoundedIcon />}>
+                  Export
                 </Button>
                 <Button variant="contained" startIcon={<AddRoundedIcon />} onClick={() => setAddModalOpen(true)}>
                   Add condo unit
@@ -250,7 +250,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
             }
           />
 
-          <Paper elevation={0} className="condo-units-toolbar" aria-label="Unit search and filters">
+          <Paper elevation={0} className="content-box condo-units-toolbar" aria-label="Unit search and filters">
             <Box className="condo-units-filter-grid">
               {FILTERS.map(({ id, label, defaultValue, options }) => (
                 <FormControl key={id} fullWidth size="small" className="condo-units-select">
@@ -311,7 +311,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell>Staff occupants</TableCell>
                     <TableCell>Non-staff Occupants</TableCell>
                     <TableCell>Total Occupants</TableCell>
-                    <TableCell>Occupants history</TableCell>
+                    <TableCell className="action-cell">Occupants history</TableCell>
                     <TableCell>Rental fee</TableCell>
                     <TableCell>Payment term</TableCell>
                     <TableCell>Monthly rent</TableCell>
@@ -331,7 +331,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>
+                    <TableCell className="action-cell">
                       <Button 
                         variant="text" 
                         size="small"
@@ -365,7 +365,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>
+                    <TableCell className="action-cell">
                       <Button 
                         variant="text" 
                         size="small"
@@ -399,7 +399,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>
+                    <TableCell className="action-cell">
                       <Button 
                         variant="text" 
                         size="small"
@@ -433,7 +433,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>
+                    <TableCell className="action-cell">
                       <Button 
                         variant="text" 
                         size="small"
@@ -467,7 +467,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>
+                    <TableCell className="action-cell">
                       <Button 
                         variant="text" 
                         size="small"
@@ -501,7 +501,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>
+                    <TableCell className="action-cell">
                       <Button 
                         variant="text" 
                         size="small"
@@ -535,7 +535,7 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                     <TableCell align="right">1</TableCell>
                     <TableCell align="right">0</TableCell>
                     <TableCell>1</TableCell>
-                    <TableCell>
+                    <TableCell className="action-cell">
                       <Button 
                         variant="text" 
                         size="small"

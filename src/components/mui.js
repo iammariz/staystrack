@@ -35,6 +35,10 @@ export { default as Avatar } from "@mui/material/Avatar";
 export { default as Collapse } from "@mui/material/Collapse";
 export { default as Grid } from "@mui/material/Grid";
 
+// Navigation components
+export { default as Tabs } from "@mui/material/Tabs";
+export { default as Tab } from "@mui/material/Tab";
+
 // Table components
 export { default as Table } from "@mui/material/Table";
 export { default as TableBody } from "@mui/material/TableBody";

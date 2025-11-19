@@ -1,8 +1,8 @@
 /* Reusable Data Table Styles */
 
-/* Table wrapper base styles */
-.data-table-wrapper {
-  padding: 0 28px;
+/* Table with borders */
+.data-table-wrapper .MuiTable-root {
+  border-collapse: collapse;
 }
 
 /* Table cell base styles */
@@ -10,12 +10,17 @@
   white-space: nowrap;
   font-size: 0.9rem;
   padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.4);
 }
 
 /* Table header styles */
 .data-table-wrapper .MuiTableCell-head {
-  background: rgba(55, 28, 61, 0.05);
+  background: rgba(111, 61, 129, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   font-weight: var(--font-weight-semibold) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 /* Density variants */
@@ -29,13 +34,90 @@
   width: 42px;
 }
 
-/* Table cell alignment helpers */
+/* Table cell alignment - Global Best Practices */
+
+/* Default: Left align all headers (text columns) */
 .data-table-wrapper th {
-  text-align: center;
+  text-align: left;
 }
 
+/* Default: Left align all data cells (text columns) */
 .data-table-wrapper td {
   white-space: nowrap;
+  text-align: left;
+}
+
+/* Center align checkbox cells (both header and data) */
+.data-table-wrapper .MuiTableCell-paddingCheckbox {
+  text-align: center !important;
+}
+
+/* Right align number/amount columns (both header and data) */
+.data-table-wrapper th:has([class*="amount"]),
+.data-table-wrapper th:has([class*="price"]),
+.data-table-wrapper th:has([class*="total"]),
+.data-table-wrapper th:has([class*="payment"]),
+.data-table-wrapper td:has(.condo-payment-amount),
+.data-table-wrapper td:has([class*="amount"]),
+.data-table-wrapper td:has([class*="price"]),
+.data-table-wrapper td:has([class*="total"]),
+.data-table-wrapper td:has([class*="payment"]) {
+  text-align: right !important;
+}
+
+/* Reusable class for number/decimal alignment */
+.data-table-wrapper .align-right,
+.data-table-wrapper .number-cell,
+.data-table-wrapper .amount-cell,
+.data-table-wrapper .decimal-cell {
+  text-align: right !important;
+}
+
+/* Center align action columns (buttons, links, icons) */
+.data-table-wrapper .action-cell {
+  text-align: center !important;
+}
+
+/* Stacked cell content (label + value) - Reusable */
+.data-table-wrapper .cell-content-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.data-table-wrapper .cell-label {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.data-table-wrapper .cell-value {
+  font-size: var(--font-size-body);
+  color: #000000;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Amount Text Colors - Reusable */
+.amount-success {
+  color: #4caf50 !important;
+  font-weight: var(--font-weight-semibold) !important;
+}
+
+.amount-error {
+  color: #f44336 !important;
+  font-weight: var(--font-weight-semibold) !important;
+}
+
+.amount-warning {
+  color: #ff9800 !important;
+  font-weight: var(--font-weight-semibold) !important;
+}
+
+.amount-info {
+  color: #2196f3 !important;
+  font-weight: var(--font-weight-semibold) !important;
 }
 
 /* Responsive table wrapper */

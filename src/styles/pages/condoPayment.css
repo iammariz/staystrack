@@ -1,0 +1,171 @@
+/* Condo Payment Page Styles */
+
+/* Add Payment Icon Cell - using global .action-cell */
+.action-cell {
+  width: 60px;
+  padding: 8px !important;
+}
+
+/* Filters */
+.condo-payment-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.condo-payment-filters-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--spacing-md);
+}
+
+.condo-payment-filter {
+  min-width: 0;
+}
+
+/* Assign to RF */
+.condo-payment-assign-row {
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(55, 28, 61, 0.08);
+}
+
+.condo-payment-assign-label {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.condo-payment-assign-select {
+  min-width: 120px;
+}
+
+/* Table Cells - using global .cell-content-stacked, .cell-label, .cell-value */
+
+.condo-payment-amount {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-primary);
+}
+
+/* Month Input Styling */
+.condo-payment-filter input[type="month"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.condo-payment-filter input[type="month"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.condo-payment-filter input[type="month"]::-webkit-datetime-edit-fields-wrapper {
+  color: var(--color-text-secondary);
+}
+
+.condo-payment-filter input[type="month"]:focus::-webkit-datetime-edit-fields-wrapper {
+  color: var(--color-text-primary);
+}
+
+/* Chips */
+.condo-payment-chip {
+  background-color: rgba(111, 61, 129, 0.08);
+  color: var(--color-brand-primary);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-small);
+}
+
+/* Monthly Payment Cell - 2 columns without border */
+.monthly-payment-cell {
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.monthly-payment-cell > .cell-content-stacked {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Expanded Row Styles */
+.expanded-row-cell {
+  padding: 0 !important;
+  background-color: rgba(111, 61, 129, 0.02);
+  border-top: 2px solid var(--color-brand-primary) !important;
+}
+
+.expanded-row-content {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.expanded-row-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+}
+
+.expanded-row-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.expanded-row-label {
+  font-size: 11px !important;
+  color: rgba(55, 28, 61, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+  .condo-payment-filters-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .condo-payment-filters-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .condo-payment-filters {
+    padding: var(--spacing-md);
+  }
+
+  .condo-payment-filters-row {
+    grid-template-columns: 1fr;
+  }
+
+  .condo-payment-assign-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .condo-payment-assign-select {
+    width: 100%;
+  }
+
+  .condo-payment-tabs {
+    overflow-x: auto;
+  }
+
+  .expanded-row-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .condo-payment-cell-content {
+    font-size: 12px;
+  }
+
+  .condo-payment-unit-label,
+  .condo-payment-period-label {
+    font-size: 10px;
+  }
+}

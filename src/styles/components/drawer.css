@@ -1,0 +1,92 @@
+/* Drawer Component Styles */
+
+/* Backdrop */
+.drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1200;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Drawer */
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--color-surface);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Header */
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-bottom: 1px solid rgba(55, 28, 61, 0.12);
+  background: rgba(111, 61, 129, 0.02);
+}
+
+.drawer-title {
+  font-weight: var(--font-weight-semibold) !important;
+  color: var(--color-text-primary);
+  font-size: 1.25rem !important;
+}
+
+.drawer-close {
+  color: var(--color-text-secondary);
+}
+
+.drawer-close:hover {
+  color: var(--color-brand-primary);
+  background-color: rgba(111, 61, 129, 0.08);
+}
+
+/* Content */
+.drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-xl);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .drawer {
+    width: 100% !important;
+  }
+  
+  .drawer-header {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+  
+  .drawer-content {
+    padding: var(--spacing-lg);
+  }
+}

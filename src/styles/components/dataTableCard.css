@@ -1,12 +1,14 @@
 .data-table-card {
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.98);
-  border: 1px solid rgba(55, 28, 61, 0.08);
-  box-shadow: 0 18px 32px rgba(31, 14, 40, 0.08);
-  padding-bottom: 16px;
   display: flex;
   flex-direction: column;
   gap: 18px;
+  background: var(--glass-background-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-medium) !important;
+  padding: var(--spacing-lg);
+  box-shadow: var(--glass-shadow);
 }
 
 .data-table-card-header {
@@ -14,7 +16,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 24px 28px 0 28px;
 }
 
 .data-table-title {
@@ -26,7 +27,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 28px;
 }
 
 .data-table-control {
@@ -46,36 +46,6 @@
 
 .data-table-select .MuiSelect-select {
   padding: 6px 32px 6px 10px !important;
-  font-size: 14px !important;
-}
-
-/* Hover state - purple border */
-.data-table-select .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
-  border-color: var(--color-brand-primary) !important;
-}
-
-/* Focus state - purple border */
-.data-table-select .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
-  border-color: var(--color-brand-primary) !important;
-  border-width: 1px !important;
-}
-
-/* Dropdown menu items */
-.data-table-select .MuiMenuItem-root {
-  font-size: var(--font-size-body) !important;
-}
-
-/* Dropdown menu item hover/selected - purple theme */
-.data-table-select .MuiMenuItem-root:hover {
-  background-color: rgba(111, 61, 129, 0.08) !important;
-}
-
-.data-table-select .MuiMenuItem-root.Mui-selected {
-  background-color: rgba(111, 61, 129, 0.12) !important;
-}
-
-.data-table-select .MuiMenuItem-root.Mui-selected:hover {
-  background-color: rgba(111, 61, 129, 0.16) !important;
 }
 
 .data-table-footer {
@@ -83,7 +53,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 28px;
 }
 
 .data-table-summary {

@@ -1,11 +1,12 @@
 .app-sidebar {
   display: flex;
   flex-direction: column;
-  background: var(--color-brand-primary);
-  border-right: 1px solid rgba(55, 28, 61, 0.08);
+  background: linear-gradient(180deg, rgba(111, 61, 129, 0.95) 0%, rgba(90, 47, 110, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
   padding: 16px 16px;
   gap: 12px;
-  backdrop-filter: blur(6px);
   height: 100vh;
   position: sticky;
   top: 0;
@@ -13,6 +14,7 @@
   overflow-x: hidden;
   width: 260px;
   transition: width 0.3s ease, padding 0.3s ease;
+  box-shadow: 4px 0 24px rgba(111, 61, 129, 0.2);
 }
 
 /* Hide scrollbar but keep functionality */
@@ -101,7 +103,7 @@
 .app-sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .app-sidebar-nav-item,
@@ -109,12 +111,12 @@
   display: flex;
   align-items: center;
   width: 100%;
-  padding: 8px;
+  padding: 6px;
   border-radius: 8px;
   border: none;
   background: transparent;
   color: var(--color-surface);
-  font-weight: var(--font-weight-semibold);
+  font-weight: 500;
   text-align: left;
   transition: background-color 0.2s ease, color 0.2s ease;
   cursor: pointer;
@@ -125,7 +127,7 @@
 .app-sidebar.is-collapsed .app-sidebar-nav-item,
 .app-sidebar.is-collapsed .app-sidebar-nav-item--settings {
   justify-content: center;
-  padding: 12px 8px;
+  padding: 10px;
 }
 
 .app-sidebar-nav-item:hover,
@@ -215,6 +217,108 @@
   .app-sidebar-toggle {
     display: none !important;
   }
+}
+
+/* User Profile Section */
+.app-sidebar-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.app-sidebar-divider {
+  background-color: rgb(138 84 159) !important;
+  margin: 0 !important;
+}
+
+.app-sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-small);
+  transition: background-color 0.2s ease;
+}
+
+.app-sidebar.is-collapsed .app-sidebar-user {
+  justify-content: center;
+  padding: var(--spacing-xs);
+}
+
+.app-sidebar-user-avatar {
+  flex-shrink: 0;
+}
+
+.app-sidebar-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.app-sidebar-user-name {
+  color: #ffffff !important;
+  font-weight: var(--font-weight-semibold) !important;
+  font-size: 14px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-sidebar-user-role {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 11px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-sidebar-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+  justify-content: center;
+}
+
+.app-sidebar.is-collapsed .app-sidebar-actions {
+  flex-direction: column;
+}
+
+.app-sidebar-action-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-family-base);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.app-sidebar.is-collapsed .app-sidebar-action-btn {
+  padding: var(--spacing-xs);
+  justify-content: center;
+}
+
+.app-sidebar-action-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.app-sidebar-action-icon {
+  font-size: 18px !important;
+  flex-shrink: 0;
+}
+
+.app-sidebar-action-label {
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
 }
 
 /* Desktop - ensure sidebar is always visible */

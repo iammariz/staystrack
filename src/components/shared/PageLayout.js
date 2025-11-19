@@ -1,12 +1,9 @@
 import * as React from "react";
 import Sidebar from "./Sidebar";
-import TopNav from "./TopNav";
 import { MENU_ITEMS } from "./menuItems";
 
 export default function PageLayout({ 
   activeKey, 
-  employeeName = "Angelica Santos", 
-  employeeId = "EMP-1042",
   onLogout, 
   onNavigate,
   children,
@@ -48,16 +45,10 @@ export default function PageLayout({
         onClose={closeMobileMenu}
         isCollapsed={sidebarCollapsed}
         onToggleCollapse={toggleSidebar}
+        onLogout={onLogout}
       />
 
-      <main>
-        <TopNav 
-          employeeName={employeeName} 
-          employeeId={employeeId} 
-          onLogout={onLogout}
-          onMenuClick={toggleMobileMenu}
-        />
-        
+      <main className="app-main-content">
         <div className={className}>
           {children}
         </div>

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Login from "./views/login/login";
 import Dashboard from "./views/dashboard/dashboard";
 import CondoUnits from "./views/condo-units/condoUnits";
+import CondoPayment from "./views/condo-payment/condoPayment";
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -25,6 +26,7 @@ export default function App() {
     switch (item.key) {
       case "dashboard":
       case "condo-units":
+      case "condo-payment":
         setActivePage(item.key);
         break;
       default:
@@ -41,6 +43,10 @@ export default function App() {
 
     if (activePage === "condo-units") {
       return <CondoUnits {...sharedProps} />;
+    }
+
+    if (activePage === "condo-payment") {
+      return <CondoPayment {...sharedProps} />;
     }
 
     return <Dashboard {...sharedProps} />;

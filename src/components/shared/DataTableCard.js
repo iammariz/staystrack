@@ -33,7 +33,7 @@ export default function DataTableCard({
   };
 
   return (
-    <Paper elevation={0} className={`data-table-card ${className}`.trim()}>
+    <Paper elevation={0} className={`content-box data-table-card ${className}`.trim()}>
       <div className="data-table-card-header">
         <Typography variant="subtitle1" className="data-table-title">
           {title}

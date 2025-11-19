@@ -1,9 +1,7 @@
 /* Page layout uses global .page-content class */
 
 .condo-units-toolbar {
-  padding: 24px 28px 0 28px;
-  border: 1px solid rgba(55, 28, 61, 0.08);
-  background: rgba(255, 255, 255, 0.95);
+  padding: 24px 24px 0 24px;
   display: grid;
   gap: 10px;
 }
@@ -23,22 +21,6 @@
 .condo-units-filter-grid .MuiInputLabel-root,
 .condo-units-filter-grid .MuiSelect-select {
   width: 100% !important;
-}
-
-.condo-units-filter-grid .MuiFormControl-root,
-.condo-units-filter-grid .MuiInputBase-root,
-.condo-units-filter-grid .MuiInputLabel-root,
-.condo-units-filter-grid .MuiSelect-select,
-.condo-units-filter-grid .MuiFormLabel-root {
-  font-size: var(--font-size-body) !important;
-}
-
-.condo-units-select-menu,
-.condo-units-select-menu .MuiMenuItem-root,
-.condo-units-select-menu .MuiListItemText-primary,
-.condo-units-select-menu .MuiListItemText-secondary,
-.condo-units-select-menu-list {
-  font-size: var(--font-size-body) !important;
 }
 
 .condo-units-search .MuiOutlinedInput-root {
@@ -68,12 +50,7 @@
 .condo-units-columns-grid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  font-size: var(--font-size-body);
   padding: 0 1rem 1rem 1rem;
-}
-
-.condo-units-columns-grid .MuiFormControlLabel-label {
-  font-size: var(--font-size-body);
 }
 
 .condo-units-columns-grid .MuiCheckbox-root {

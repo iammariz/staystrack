@@ -38,4 +38,11 @@
   --gradient-background: radial-gradient(circle at 20% 20%, #4b2a57 0%, #1b0b24 100%);
   --gradient-badge: linear-gradient(135deg, rgba(55, 28, 61, 0.95) 0%, rgba(92, 52, 109, 0.95) 100%);
   --gradient-card-overlay: radial-gradient(120% 120% at 10% -10%, rgba(90, 47, 110, 0.18) 0%, rgba(55, 28, 61, 0) 65%);
+
+  /* Glassmorphism */
+  --glass-background: rgba(255, 255, 255, 0.7);
+  --glass-background-strong: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(111, 61, 129, 0.15);
+  --glass-blur: blur(12px);
 }

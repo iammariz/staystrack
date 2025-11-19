@@ -253,7 +253,7 @@ export default function Dashboard({ onLogout, onNavigate }) {
                       <TableCell>Condo Unit</TableCell>
                       <TableCell>Condo</TableCell>
                       <TableCell>Contract End Date</TableCell>
-                      <TableCell>Monthly Rent</TableCell>
+                      <TableCell className="align-right">Monthly Rent</TableCell>
                       <TableCell>Lessee</TableCell>
                     </TableRow>
                   </TableHead>
@@ -266,7 +266,7 @@ export default function Dashboard({ onLogout, onNavigate }) {
                         <TableCell>{row.unit}</TableCell>
                         <TableCell>{row.condo}</TableCell>
                         <TableCell>{row.contractEndDate}</TableCell>
-                        <TableCell>{row.monthlyRent}</TableCell>
+                        <TableCell className="align-right">{row.monthlyRent}</TableCell>
                         <TableCell>{row.lessee}</TableCell>
                       </TableRow>
                     ))}

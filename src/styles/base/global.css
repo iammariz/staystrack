@@ -20,7 +20,7 @@ a {
 }
 
 button {
-  font-family: inherit;
+  font-family: var(--font-family-base);
 }
 
 main {
@@ -113,6 +113,92 @@ main {
   overflow: hidden;
 }
 
+/* Content Box - Reusable Container with Glassmorphism */
+.content-box {
+  background: var(--glass-background);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-small) !important;
+  padding: var(--spacing-lg);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Global Form Input Font Sizes */
+.MuiInputBase-root,
+.MuiInputLabel-root,
+.MuiFormLabel-root,
+.MuiSelect-select,
+.MuiMenuItem-root,
+.MuiOutlinedInput-input,
+.MuiInputBase-input,
+.MuiFormControlLabel-label {
+  font-size: var(--font-size-body) !important;
+}
+
+/* Global Select Hover/Focus States - Purple Theme */
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--color-brand-primary) !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--color-brand-primary) !important;
+  border-width: 1px !important;
+}
+
+/* Global MenuItem Hover/Selected States - Purple Theme */
+.MuiMenuItem-root:hover {
+  background-color: rgba(111, 61, 129, 0.08) !important;
+}
+
+.MuiMenuItem-root.Mui-selected {
+  background-color: rgba(111, 61, 129, 0.12) !important;
+}
+
+.MuiMenuItem-root.Mui-selected:hover {
+  background-color: rgba(111, 61, 129, 0.16) !important;
+}
+
+/* Global Tabs Styles - Reusable */
+.tabs-container {
+  border-bottom: 2px solid rgba(55, 28, 61, 0.08);
+}
+
+.MuiTabs-root {
+  min-height: 48px;
+}
+
+.MuiTabs-indicator {
+  background-color: var(--color-brand-primary) !important;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+}
+
+.MuiTab-root {
+  font-size: var(--font-size-body) !important;
+  transition: all 0.2s ease;
+}
+
+.MuiTab-root:hover {
+  color: var(--color-brand-primary) !important;
+  background-color: rgba(111, 61, 129, 0.04);
+}
+
+.MuiTab-root:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: -2px;
+  border-radius: var(--radius-small);
+}
+
+.MuiTab-root.Mui-selected {
+  color: var(--color-brand-primary) !important;
+  font-weight: var(--font-weight-bold) !important;
+}
+
+.MuiTab-root.Mui-selected:hover {
+  background-color: rgba(111, 61, 129, 0.06);
+}
+
 /* Common Page Layout */
 .page-content {
   display: flex;
@@ -175,4 +261,21 @@ main {
 .MuiCheckbox-root.Mui-checked:hover,
 .MuiCheckbox-root.MuiCheckbox-indeterminate:hover {
   background-color: rgba(111, 61, 129, 0.08) !important;
+}
+
+/* Global Tabs Styles - Purple Theme */
+.MuiTabs-indicator {
+  background-color: var(--color-brand-primary) !important;
+}
+
+.MuiTab-root {
+  color: var(--color-text-secondary) !important;
+}
+
+.MuiTab-root:hover {
+  color: var(--color-brand-primary) !important;
+}
+
+.MuiTab-root.Mui-selected {
+  color: var(--color-brand-primary) !important;
 }
