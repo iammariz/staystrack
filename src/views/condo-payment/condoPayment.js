@@ -8,7 +8,7 @@ import {
 import {
   SearchRoundedIcon, FilterAltRoundedIcon, RestartAltRoundedIcon,
   GetAppRoundedIcon, CreditScoreRoundedIcon, AssignmentTurnedInRoundedIcon,
-  ExpandMoreRoundedIcon
+  ExpandMoreRoundedIcon, CheckCircleRoundedIcon, CancelRoundedIcon
 } from "../../components/icons";
 
 import "../../styles/main.css";
@@ -247,8 +247,45 @@ export default function CondoPayment({ onLogout, onNavigate }) {
           </FormControl>
         </Box>
 
-        {/* Assign to RF */}
+        {/* Check Status and Assign to RF */}
         <Stack direction="row" spacing={2} alignItems="center" className="condo-payment-assign-row">
+          <Button 
+            variant="outlined" 
+            size="small" 
+            sx={{ 
+              color: '#4caf50',
+              borderColor: '#4caf50',
+              '&:hover': {
+                borderColor: '#45a049',
+                backgroundColor: 'rgba(76, 175, 80, 0.08)'
+              },
+              '& .MuiButton-startIcon': {
+                color: '#4caf50'
+              }
+            }}
+          >
+            <CheckCircleRoundedIcon sx={{ fontSize: 20, mr: 1, color: '#4caf50' }} />
+            Set Check as Released
+          </Button>
+          <Button 
+            variant="outlined" 
+            size="small" 
+            sx={{ 
+              color: '#f44336',
+              borderColor: '#f44336',
+              '&:hover': {
+                borderColor: '#da190b',
+                backgroundColor: 'rgba(244, 67, 54, 0.08)'
+              },
+              '& .MuiButton-startIcon': {
+                color: '#f44336'
+              }
+            }}
+          >
+            <CancelRoundedIcon sx={{ fontSize: 20, mr: 1, color: '#f44336' }} />
+            Set Check as Unreleased
+          </Button>
+          
           <Typography variant="body2" className="condo-payment-assign-label">
             Assign To RF No
           </Typography>
@@ -310,20 +347,14 @@ export default function CondoPayment({ onLogout, onNavigate }) {
                       <Checkbox size="small" />
                     </TableCell>
                     <TableCell className="action-cell">
-                      <Typography 
-                        variant="body2" 
-                        sx={{ 
-                          whiteSpace: 'nowrap',
-                          cursor: 'pointer',
-                          color: 'var(--color-brand-primary)',
-                          '&:hover': {
-                            textDecoration: 'underline'
-                          }
-                        }}
+                      <Button 
+                        variant="text"
+                        size="small"
+                        className="action-button"
                         onClick={() => handleToggleRow(row.id)}
                       >
                         {row.action}
-                      </Typography>
+                      </Button>
                     </TableCell>
                   <TableCell>
                     <Box className="cell-content-stacked">

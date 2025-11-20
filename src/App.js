@@ -3,6 +3,8 @@ import Login from "./views/login/login";
 import Dashboard from "./views/dashboard/dashboard";
 import CondoUnits from "./views/condo-units/condoUnits";
 import CondoPayment from "./views/condo-payment/condoPayment";
+import SubmitRf from "./views/submit-rf/submitRf";
+import UnderConstruction from "./views/under-construction/underConstruction";
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -27,6 +29,15 @@ export default function App() {
       case "dashboard":
       case "condo-units":
       case "condo-payment":
+      case "submit-rf":
+      case "view-occupancy":
+      case "stay-in-employees":
+      case "stay-out-history":
+      case "stay-in-history":
+      case "rf-history":
+      case "lock-period":
+      case "expense-summary":
+      case "dorm-movement":
         setActivePage(item.key);
         break;
       default:
@@ -41,12 +52,33 @@ export default function App() {
       onNavigate: handleNavigate
     };
 
+    // Page name mapping for under construction pages
+    const underConstructionPages = {
+      "view-occupancy": "View Condo Occupancy",
+      "stay-in-employees": "Overall Stay-in Employees",
+      "stay-out-history": "Staff Stay-out History",
+      "stay-in-history": "Staff Stay-in History",
+      "rf-history": "Condo RF History",
+      "lock-period": "Payment Lock Period Setting",
+      "expense-summary": "Overall Condo Unit Expense Summary",
+      "dorm-movement": "Dorm Movement"
+    };
+
+    // Check if current page is under construction
+    if (underConstructionPages[activePage]) {
+      return <UnderConstruction pageName={underConstructionPages[activePage]} {...sharedProps} />;
+    }
+
     if (activePage === "condo-units") {
       return <CondoUnits {...sharedProps} />;
     }
 
     if (activePage === "condo-payment") {
       return <CondoPayment {...sharedProps} />;
+    }
+
+    if (activePage === "submit-rf") {
+      return <SubmitRf {...sharedProps} />;
     }
 
     return <Dashboard {...sharedProps} />;

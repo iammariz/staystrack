@@ -1,0 +1,131 @@
+/* Submit RF Page Styles */
+
+.submit-rf-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.submit-rf-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border-muted);
+}
+
+.submit-rf-header-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-small);
+  background: rgba(111, 61, 129, 0.12);
+  color: var(--color-brand-primary);
+  flex-shrink: 0;
+}
+
+.submit-rf-header-icon svg {
+  font-size: 24px;
+}
+
+.submit-rf-header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.submit-rf-header-title {
+  font-weight: var(--font-weight-bold) !important;
+  color: var(--color-text-primary);
+}
+
+.submit-rf-header-description {
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.submit-rf-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.submit-rf-label {
+  font-weight: var(--font-weight-semibold) !important;
+  color: var(--color-text-secondary);
+  font-size: 13px !important;
+}
+
+.submit-rf-label.required::after {
+  content: ' *';
+  color: #f44336;
+}
+
+.submit-rf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.submit-rf-add-section {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.submit-rf-particulars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.submit-rf-section-title {
+  font-weight: var(--font-weight-bold) !important;
+  color: var(--color-text-primary);
+  font-size: 16px !important;
+}
+
+.submit-rf-total-row {
+  background-color: rgba(255, 243, 205, 0.3) !important;
+}
+
+.submit-rf-total-label {
+  font-weight: var(--font-weight-bold) !important;
+  color: var(--color-text-primary);
+}
+
+.submit-rf-grand-total {
+  font-weight: var(--font-weight-bold) !important;
+  color: var(--color-text-primary);
+  font-size: 15px !important;
+}
+
+.submit-rf-total {
+  font-weight: var(--font-weight-semibold) !important;
+}
+
+.submit-rf-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border-muted);
+}
+
+/* Form Input Overrides */
+
+/* Responsive */
+@media (max-width: 768px) {
+  .submit-rf-row {
+    grid-template-columns: 1fr;
+  }
+
+  .submit-rf-actions {
+    justify-content: stretch;
+  }
+
+  .submit-rf-actions button {
+    width: 100%;
+  }
+}
