@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Login from "./views/login/login";
 import Dashboard from "./views/dashboard/dashboard";
 import CondoUnits from "./views/condo-units/condoUnits";
+import CondoUnitDetail from "./views/condo-units/viewCondoUnit";
 import CondoPayment from "./views/condo-payment/condoPayment";
 import SubmitRf from "./views/submit-rf/submitRf";
 import UnderConstruction from "./views/under-construction/underConstruction";
@@ -29,6 +30,7 @@ export default function App() {
       case "dashboard":
       case "condo-units":
       case "condo-payment":
+      case "condo-unit-detail":
       case "submit-rf":
       case "view-occupancy":
       case "stay-in-employees":
@@ -75,6 +77,10 @@ export default function App() {
 
     if (activePage === "condo-payment") {
       return <CondoPayment {...sharedProps} />;
+    }
+
+    if (activePage === "condo-unit-detail") {
+      return <CondoUnitDetail {...sharedProps} />;
     }
 
     if (activePage === "submit-rf") {

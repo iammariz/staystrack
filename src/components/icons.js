@@ -9,6 +9,7 @@ export { default as GetAppRoundedIcon } from "@mui/icons-material/GetAppRounded"
 export { default as RestartAltRoundedIcon } from "@mui/icons-material/RestartAltRounded";
 export { default as FilterAltRoundedIcon } from "@mui/icons-material/FilterAltRounded";
 export { default as SearchRoundedIcon } from "@mui/icons-material/SearchRounded";
+export { default as EditRoundedIcon } from "@mui/icons-material/EditRounded";
 
 // Navigation icons
 export { default as DashboardRoundedIcon } from "@mui/icons-material/DashboardRounded";

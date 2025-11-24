@@ -1,0 +1,220 @@
+.condo-unit-detail-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-lg);
+}
+
+/* Generic card title style, reused across detail sections */
+.card-title {
+  font-weight: var(--font-weight-semibold) !important;
+  color: var(--color-text-primary);
+}
+
+/* Override payment expanded-row layout to use 6 columns for condo unit info */
+.condo-unit-detail-card .expanded-row-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.condo-unit-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Contract blocks inside Contract Info */
+.condo-unit-contract-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.condo-unit-contract-header {
+  display: flex;
+  align-items: center;
+}
+
+.condo-unit-contract-label {
+  font-weight: var(--font-weight-semibold);
+}
+
+.condo-unit-contract-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+.condo-unit-contract-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.condo-unit-contract-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: var(--spacing-md);
+}
+
+.condo-unit-contract-label-text {
+  font-size: 11px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: rgba(55, 28, 61, 0.6);
+  flex: 0 0 55%;
+  max-width: 55%;
+}
+
+.condo-unit-contract-value {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  flex: 1 1 0;
+}
+
+.condo-unit-detail-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.condo-unit-detail-section-title {
+  font-weight: var(--font-weight-semibold) !important;
+  color: var(--color-brand-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.condo-unit-detail-section-actions {
+  display: inline-flex;
+  gap: var(--spacing-sm);
+}
+
+.condo-unit-detail-action-button {
+  text-transform: none !important;
+  font-weight: var(--font-weight-semibold) !important;
+}
+
+.condo-unit-detail-grid {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.condo-unit-detail-grid--cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.condo-unit-detail-grid--cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.condo-unit-detail-grid--cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.condo-unit-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border-muted);
+  border-radius: var(--radius-small);
+  background: rgba(111, 61, 129, 0.04);
+}
+
+.condo-unit-detail-item-label {
+  font-size: 11px !important;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(55, 28, 61, 0.6);
+}
+
+.condo-unit-detail-item-value {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.condo-unit-detail-chip {
+  font-size: 0.75rem !important;
+  text-transform: capitalize !important;
+}
+
+.condo-unit-detail-tabs {
+  border-top: 1px solid var(--color-border-muted);
+  border-bottom: 1px solid var(--color-border-muted);
+  padding: var(--spacing-sm) 0;
+}
+
+.condo-unit-detail-table-container {
+  border: 1px solid var(--color-border-muted);
+  border-radius: var(--radius-small);
+}
+
+.condo-unit-detail-table {
+  border-collapse: collapse;
+}
+
+.condo-unit-detail-table th,
+.condo-unit-detail-table td {
+  border: 1px solid var(--color-border-muted);
+}
+
+.condo-unit-detail-table-head th {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+  background: rgba(111, 61, 129, 0.08);
+}
+
+.condo-unit-detail-amount-cell,
+.condo-unit-detail-numeric-cell {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.condo-unit-detail-empty-cell {
+  color: rgba(55, 28, 61, 0.6) !important;
+  padding: var(--spacing-lg) !important;
+}
+
+@media (max-width: 1200px) {
+  .condo-unit-detail-grid--cols-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .condo-unit-detail-card {
+    padding: var(--spacing-lg);
+  }
+
+  .condo-unit-detail-grid--cols-4,
+  .condo-unit-detail-grid--cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .condo-unit-detail-card {
+    padding: var(--spacing-md);
+    gap: var(--spacing-lg);
+  }
+
+  .condo-unit-detail-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .condo-unit-detail-grid--cols-4,
+  .condo-unit-detail-grid--cols-3,
+  .condo-unit-detail-grid--cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .condo-unit-detail-section-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}

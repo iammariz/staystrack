@@ -11,7 +11,12 @@ import Modal from "../../../components/shared/Modal";
  * Reusable modal for creating new condo units
  * UI only - Backend developer will add form handling and API calls
  */
-export default function AddCondoUnitModal({ open, onClose }) {
+export default function CondoUnitFormModal({
+  open,
+  onClose,
+  title = "Add Condo Unit",
+  primaryActionLabel = "Create"
+}) {
   // Hardcoded rooms data for UI display
   const rooms = [
     { name: "", capacity: 0 }
@@ -23,7 +28,7 @@ export default function AddCondoUnitModal({ open, onClose }) {
         Cancel
       </Button>
       <Button variant="contained">
-      Create
+        {primaryActionLabel}
       </Button>
     </>
   );
@@ -32,23 +37,25 @@ export default function AddCondoUnitModal({ open, onClose }) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Add Condo Unit"
+      title={title}
       actions={actions}
       maxWidth="sm"
     >
-      <div className="modal-form-grid">
+      <div className="modal-form-grid" style={{ marginTop: 8 }}>
         {/* Condo - Required */}
-        <FormControl fullWidth required size="small">
-          <InputLabel>Condo</InputLabel>
-          <Select
-            defaultValue=""
-            label="Condo"
-          >
-            <MenuItem value="">-</MenuItem>
-            <MenuItem value="oriental">Oriental KH</MenuItem>
-            <MenuItem value="141">141 Apartment</MenuItem>
-          </Select>
-        </FormControl>
+        <div className="modal-form-row">
+          <FormControl fullWidth required size="small">
+            <InputLabel>Condo</InputLabel>
+            <Select
+              defaultValue=""
+              label="Condo"
+            >
+              <MenuItem value="">-</MenuItem>
+              <MenuItem value="oriental">Oriental KH</MenuItem>
+              <MenuItem value="141">141 Apartment</MenuItem>
+            </Select>
+          </FormControl>
+        </div>
 
         {/* Unit & Floor Area - One Line */}
         <div className="modal-form-row modal-form-row--two-cols">
@@ -141,20 +148,21 @@ export default function AddCondoUnitModal({ open, onClose }) {
         {/* Allowance - Required */}
         <div className="modal-form-row modal-form-row--two-cols">
           <FormControl fullWidth required size="small">
-            <InputLabel>Allowance</InputLabel>
+            <InputLabel>Allowance Currency</InputLabel>
             <Select
-              defaultValue=""
-              label="Allowance"
+              defaultValue="PHP"
+              label="Allowance Currency"
             >
-              <MenuItem value="">-</MenuItem>
-              <MenuItem value="yes">Yes</MenuItem>
-              <MenuItem value="no">No</MenuItem>
+              <MenuItem value="PHP">PHP</MenuItem>
+              <MenuItem value="USD">USD</MenuItem>
+              <MenuItem value="KHR">KHR</MenuItem>
             </Select>
           </FormControl>
           <TextField
             fullWidth
             size="small"
             type="number"
+            label="Allowance Amount"
             placeholder="0.00"
             inputProps={{ step: "0.01" }}
           />

@@ -19,7 +19,7 @@ import "../../styles/pages/condoUnits.css";
 import PageLayout from "../../components/shared/PageLayout";
 import PageHeader from "../../components/shared/PageHeader";
 import DataTableCard from "../../components/shared/DataTableCard";
-import AddCondoUnitModal from "./modals/AddCondoUnitModal";
+import CondoUnitFormModal from "./modals/AddCondoUnitModal";
 import OccupantsHistoryModal from "./modals/OccupantsHistoryModal";
 
 const COLUMN_OPTIONS = [
@@ -184,6 +184,89 @@ const STATUS_COLOR = {
   Vacant: "default"
 };
 
+const CONDO_UNIT_ROWS = [
+  {
+    id: "1003-oriental-active",
+    unit: "1003 Oriental KH",
+    condo: "Oriental KH",
+    lessee: "JK",
+    lessor: "O",
+    capacity: 1,
+    staffOccupants: 1,
+    nonStaffOccupants: 0,
+    totalOccupants: 1,
+    rentalFee: "USD 3,600.00",
+    paymentTerm: "6 months",
+    monthlyRent: "USD 600.00",
+    activeLabel: "Yes",
+    activeStatus: STATUS_COLOR.Active,
+    location: "Cambodia",
+    roomCount: 1,
+    occupantsNames: "(ID120) Handoyo, Caspo Inc, Operations Management, RB, Euro, Operations Analyst, Indonesian",
+    hasDetailPage: true
+  },
+  {
+    id: "1003-oriental-inactive",
+    unit: "1003 Oriental KH",
+    condo: "Oriental KH",
+    lessee: "JK",
+    lessor: "O",
+    capacity: 1,
+    staffOccupants: 1,
+    nonStaffOccupants: 0,
+    totalOccupants: 1,
+    rentalFee: "USD 3,600.00",
+    paymentTerm: "6 months",
+    monthlyRent: "USD 600.00",
+    activeLabel: "No",
+    activeStatus: "error",
+    location: "Cambodia",
+    roomCount: 1,
+    occupantsNames: "(ID120) Handoyo, Caspo Inc, Operations Management, RB, Euro, Operations Analyst, Indonesian",
+    hasDetailPage: true
+  },
+  {
+    id: "1003-oriental-active-2",
+    unit: "1003 Oriental KH",
+    condo: "Oriental KH",
+    lessee: "JK",
+    lessor: "O",
+    capacity: 1,
+    staffOccupants: 1,
+    nonStaffOccupants: 0,
+    totalOccupants: 1,
+    rentalFee: "USD 3,600.00",
+    paymentTerm: "6 months",
+    monthlyRent: "USD 600.00",
+    activeLabel: "Yes",
+    activeStatus: STATUS_COLOR.Active,
+    location: "Cambodia",
+    roomCount: 1,
+    occupantsNames: "(ID120) Handoyo, Caspo Inc, Operations Management, RB, Euro, Operations Analyst, Indonesian",
+    hasDetailPage: true
+  },
+  {
+    id: "1003-oriental-active-3",
+    unit: "1003 Oriental KH",
+    condo: "Oriental KH",
+    lessee: "JK",
+    lessor: "O",
+    capacity: 1,
+    staffOccupants: 1,
+    nonStaffOccupants: 0,
+    totalOccupants: 1,
+    rentalFee: "USD 3,600.00",
+    paymentTerm: "6 months",
+    monthlyRent: "USD 600.00",
+    activeLabel: "Yes",
+    activeStatus: STATUS_COLOR.Active,
+    location: "Cambodia",
+    roomCount: 1,
+    occupantsNames: "(ID120) Handoyo, Caspo Inc, Operations Management, RB, Euro, Operations Analyst, Indonesian",
+    hasDetailPage: true
+  }
+];
+
 /**
  * Condo Units Page Component
  * UI/Layout only - Backend developer will add:
@@ -210,6 +293,12 @@ export default function CondoUnits({ onLogout, onNavigate }) {
   const handleViewOccupantsHistory = (unitData) => {
     setSelectedUnit(unitData);
     setOccupantsHistoryModalOpen(true);
+  };
+
+  const handleNavigateToDetail = () => {
+    if (typeof onNavigate === "function") {
+      onNavigate({ key: "condo-unit-detail" });
+    }
   };
 
 
@@ -322,152 +411,62 @@ export default function CondoUnits({ onLogout, onNavigate }) {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                <TableRow hover>
-                    <TableCell>1003 Oriental KH</TableCell>
-                    <TableCell>Oriental KH</TableCell>
-                    <TableCell>JK</TableCell>
-                    <TableCell>O</TableCell>
-                    <TableCell align="right">1</TableCell>
-                    <TableCell align="right">1</TableCell>
-                    <TableCell align="right">0</TableCell>
-                    <TableCell>1</TableCell>
-                    <TableCell className="action-cell">
-                      <Button 
-                        variant="text" 
-                        size="small"
-                        className="condo-units-view-button"
-                        onClick={() => handleViewOccupantsHistory({ unit: "1003 Oriental KH", condo: "Oriental KH" })}
-                      >
-                        View
-                      </Button>
-                    </TableCell>
-                    <TableCell align="right">USD 3,600.00</TableCell>
-                    <TableCell align="right">6 months</TableCell>
-                    <TableCell align="right">USD 600.00</TableCell>
-                    <TableCell> <Chip
-                        size="small"
-                        label="Yes"
-                        color={STATUS_COLOR.Active || "default"}
-                        className="condo-units-status-chip"
-                      /></TableCell>
-                    <TableCell>Cambodia</TableCell>
-                    <TableCell align="right">1</TableCell>
-                    <TableCell>
-                      (ID120) Handoyo, Caspo Inc, Operations Management, RB, Euro, Operations Analyst, Indonesian
-                    </TableCell>
-                  </TableRow>
-                  <TableRow hover>
-                    <TableCell>1003 Oriental KH</TableCell>
-                    <TableCell>Oriental KH</TableCell>
-                    <TableCell>JK</TableCell>
-                    <TableCell>O</TableCell>
-                    <TableCell align="right">1</TableCell>
-                    <TableCell align="right">1</TableCell>
-                    <TableCell align="right">0</TableCell>
-                    <TableCell>1</TableCell>
-                    <TableCell className="action-cell">
-                      <Button 
-                        variant="text" 
-                        size="small"
-                        className="condo-units-view-button"
-                        onClick={() => handleViewOccupantsHistory({ unit: "1003 Oriental KH", condo: "Oriental KH" })}
-                      >
-                        View
-                      </Button>
-                    </TableCell>
-                    <TableCell align="right">USD 3,600.00</TableCell>
-                    <TableCell align="right">6 months</TableCell>
-                    <TableCell align="right">USD 600.00</TableCell>
-                    <TableCell> <Chip
-                        size="small"
-                        label="No"
-                        color="error"
-                        className="condo-units-status-chip"
-                      /></TableCell>
-                    <TableCell>Cambodia</TableCell>
-                    <TableCell align="right">1</TableCell>
-                    <TableCell>
-                      (ID120) Handoyo, Caspo Inc, Operations Management, RB, Euro, Operations Analyst, Indonesian
-                    </TableCell>
-                  </TableRow>
-                  <TableRow hover>
-                    <TableCell>1003 Oriental KH</TableCell>
-                    <TableCell>Oriental KH</TableCell>
-                    <TableCell>JK</TableCell>
-                    <TableCell>O</TableCell>
-                    <TableCell align="right">1</TableCell>
-                    <TableCell align="right">1</TableCell>
-                    <TableCell align="right">0</TableCell>
-                    <TableCell>1</TableCell>
-                    <TableCell className="action-cell">
-                      <Button 
-                        variant="text" 
-                        size="small"
-                        className="condo-units-view-button"
-                        onClick={() => handleViewOccupantsHistory({ unit: "1003 Oriental KH", condo: "Oriental KH" })}
-                      >
-                        View
-                      </Button>
-                    </TableCell>
-                    <TableCell align="right">USD 3,600.00</TableCell>
-                    <TableCell align="right">6 months</TableCell>
-                    <TableCell align="right">USD 600.00</TableCell>
-                    <TableCell> <Chip
-                        size="small"
-                        label="Yes"
-                        color={STATUS_COLOR.Active || "default"}
-                        className="condo-units-status-chip"
-                      /></TableCell>
-                    <TableCell>Cambodia</TableCell>
-                    <TableCell align="right">1</TableCell>
-                    <TableCell>
-                      (ID120) Handoyo, Caspo Inc, Operations Management, RB, Euro, Operations Analyst, Indonesian
-                    </TableCell>
-                  </TableRow>
-                  <TableRow hover>
-                    <TableCell>1003 Oriental KH</TableCell>
-                    <TableCell>Oriental KH</TableCell>
-                    <TableCell>JK</TableCell>
-                    <TableCell>O</TableCell>
-                    <TableCell align="right">1</TableCell>
-                    <TableCell align="right">1</TableCell>
-                    <TableCell align="right">0</TableCell>
-                    <TableCell>1</TableCell>
-                    <TableCell className="action-cell">
-                      <Button 
-                        variant="text" 
-                        size="small"
-                        className="condo-units-view-button"
-                        onClick={() => handleViewOccupantsHistory({ unit: "1003 Oriental KH", condo: "Oriental KH" })}
-                      >
-                        View
-                      </Button>
-                    </TableCell>
-                    <TableCell align="right">USD 3,600.00</TableCell>
-                    <TableCell align="right">6 months</TableCell>
-                    <TableCell align="right">USD 600.00</TableCell>
-                    <TableCell> <Chip
-                        size="small"
-                        label="Yes"
-                        color={STATUS_COLOR.Active || "default"}
-                        className="condo-units-status-chip"
-                      /></TableCell>
-                    <TableCell>Cambodia</TableCell>
-                    <TableCell align="right">1</TableCell>
-                    <TableCell>
-                      (ID120) Handoyo, Caspo Inc, Operations Management, RB, Euro, Operations Analyst, Indonesian
-                    </TableCell>
-                  </TableRow>
+                  {CONDO_UNIT_ROWS.map((row) => (
+                    <TableRow hover key={row.id}>
+                      <TableCell>
+                        {row.hasDetailPage ? (
+                          <Button
+                            variant="text"
+                            size="small"
+                            className="condo-units-link-button"
+                            onClick={handleNavigateToDetail}
+                          >
+                            {row.unit}
+                          </Button>
+                        ) : (
+                          row.unit
+                        )}
+                      </TableCell>
+                      <TableCell>{row.condo}</TableCell>
+                      <TableCell>{row.lessee}</TableCell>
+                      <TableCell>{row.lessor}</TableCell>
+                      <TableCell align="right">{row.capacity}</TableCell>
+                      <TableCell align="right">{row.staffOccupants}</TableCell>
+                      <TableCell align="right">{row.nonStaffOccupants}</TableCell>
+                      <TableCell>{row.totalOccupants}</TableCell>
+                      <TableCell className="action-cell">
+                        <Button
+                          variant="text"
+                          size="small"
+                          className="condo-units-view-button"
+                          onClick={() => handleViewOccupantsHistory({ unit: row.unit, condo: row.condo })}
+                        >
+                          View
+                        </Button>
+                      </TableCell>
+                      <TableCell align="right">{row.rentalFee}</TableCell>
+                      <TableCell align="right">{row.paymentTerm}</TableCell>
+                      <TableCell align="right">{row.monthlyRent}</TableCell>
+                      <TableCell>
+                        <Chip
+                          size="small"
+                          label={row.activeLabel}
+                          color={row.activeStatus || "default"}
+                          className="condo-units-status-chip"
+                        />
+                      </TableCell>
+                      <TableCell>{row.location}</TableCell>
+                      <TableCell align="right">{row.roomCount}</TableCell>
+                      <TableCell>{row.occupantsNames}</TableCell>
+                    </TableRow>
+                  ))}
                 </TableBody>
               </Table>
             </TableContainer>
           </DataTableCard>
 
           {/* Add Condo Unit Modal */}
-          <AddCondoUnitModal
-            open={addModalOpen}
-            onClose={() => setAddModalOpen(false)}
-          />
+          <CondoUnitFormModal open={addModalOpen} onClose={() => setAddModalOpen(false)} />
 
           {/* Occupants History Modal */}
           <OccupantsHistoryModal
