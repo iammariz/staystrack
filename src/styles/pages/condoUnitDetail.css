@@ -173,6 +173,30 @@
   white-space: nowrap;
 }
 
+.condo-unit-detail-amount-positive {
+  color: #2e7d32; /* green */
+}
+
+.condo-unit-detail-amount-negative {
+  color: #d32f2f; /* red */
+}
+
+.condo-unit-detail-amount-total {
+  font-weight: var(--font-weight-semibold);
+  background-color: #fff9c4; /* light yellow */
+  border-bottom: 1px solid #fff9c4;
+}
+
+.condo-unit-detail-total-label-cell {
+  font-weight: var(--font-weight-semibold);
+  background-color: #fff9c4; /* light yellow */
+  border-bottom: 1px solid #fff9c4;
+}
+
+.condo-unit-detail-total-row td {
+  background-color: #fff9c4; /* light yellow */
+}
+
 .condo-unit-detail-empty-cell {
   color: rgba(55, 28, 61, 0.6) !important;
   padding: var(--spacing-lg) !important;

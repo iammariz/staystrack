@@ -28,6 +28,7 @@ import "../../styles/pages/condoUnitDetail.css";
 import PageLayout from "../../components/shared/PageLayout";
 import PageHeader from "../../components/shared/PageHeader";
 import CondoUnitFormModal from "./modals/AddCondoUnitModal";
+import ContractFormModal from "./modals/ContractFormModal";
 
 const OVERVIEW_ITEMS = [
   { label: "Condo", value: "Oriental KH" },
@@ -268,7 +269,8 @@ const RENTAL_PAYMENT_ROWS = [
     rfNo: "11228",
     checkNo: "CHK-001",
     amount: "PHP 480,000.00",
-    remarks: "Initial contract payment"
+    remarks: "Initial contract payment",
+    status: "credit"
   },
   {
     acctEntryDate: "01/10/2024",
@@ -278,7 +280,8 @@ const RENTAL_PAYMENT_ROWS = [
     rfNo: "11766",
     checkNo: "CHK-002",
     amount: "PHP 80,000.00",
-    remarks: "Extension payment"
+    remarks: "Extension payment",
+    status: "debit"
   }
 ];
 
@@ -469,10 +472,33 @@ function DetailTableSection({ id, title, columns, manageLabel }) {
                   <TableCell>{row.paymentDate}</TableCell>
                   <TableCell>{row.rfNo}</TableCell>
                   <TableCell>{row.checkNo}</TableCell>
-                  <TableCell className="condo-unit-detail-amount-cell">{row.amount}</TableCell>
+                  <TableCell
+                    className={
+                      `condo-unit-detail-amount-cell ` +
+                      (row.status === "credit"
+                        ? "condo-unit-detail-amount-positive"
+                        : row.status === "debit"
+                        ? "condo-unit-detail-amount-negative"
+                        : "")
+                    }
+                  >
+                    {row.amount}
+                  </TableCell>
                   <TableCell>{row.remarks}</TableCell>
                 </TableRow>
               ))
+            )}
+
+            {id === "rental-payments" && (
+              <TableRow className="condo-unit-detail-total-row">
+                <TableCell colSpan={6} className="condo-unit-detail-total-label-cell">
+                  Total
+                </TableCell>
+                <TableCell className="condo-unit-detail-amount-cell condo-unit-detail-amount-total">
+                  PHP 560,000.00
+                </TableCell>
+                <TableCell />
+              </TableRow>
             )}
 
             {id === "misc-payments" && (
@@ -560,6 +586,8 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
   const [activeTab, setActiveTab] = React.useState("info");
   const [showOtherContracts, setShowOtherContracts] = React.useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = React.useState(false);
+  const [isContractModalOpen, setIsContractModalOpen] = React.useState(false);
+  const [contractModalMode, setContractModalMode] = React.useState("add"); // "add" | "edit"
 
   const handleBack = () => {
     if (typeof onNavigate === "function") {
@@ -638,6 +666,10 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
                     size="small"
                     className="condo-unit-detail-action-button"
                     startIcon={<AddRoundedIcon />}
+                    onClick={() => {
+                      setContractModalMode("add");
+                      setIsContractModalOpen(true);
+                    }}
                   >
                     Add contract
                   </Button>
@@ -662,8 +694,11 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
                     <Button
                       variant="text"
                       size="small"
-                      className="condo-unit-detail-action-button"
-                      startIcon={<EditRoundedIcon />}
+                      startIcon={<EditRoundedIcon fontSize="small" />}
+                      onClick={() => {
+                        setContractModalMode("edit");
+                        setIsContractModalOpen(true);
+                      }}
                     >
                       Edit
                     </Button>
@@ -720,6 +755,14 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
         onClose={() => setIsEditModalOpen(false)}
         title="Edit Condo Unit"
         primaryActionLabel="Update"
+      />
+
+      {/* Add/Edit Contract modal (shared for both modes) */}
+      <ContractFormModal
+        open={isContractModalOpen}
+        onClose={() => setIsContractModalOpen(false)}
+        title={contractModalMode === "edit" ? "Edit Contract" : "Add Contract"}
+        primaryActionLabel={contractModalMode === "edit" ? "Update" : "Create"}
       />
 
       {activeTab === "payments" && (
