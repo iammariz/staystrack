@@ -8,6 +8,7 @@ import {
   InputLabel
 } from "../../../components/mui";
 import Modal from "../../../components/shared/Modal";
+import { useToast } from "../../../components/shared/ToastProvider";
 
 /**
  * Contract Form Modal Component
@@ -20,12 +21,25 @@ export default function ContractFormModal({
   title = "Add Contract",
   primaryActionLabel = "Create"
 }) {
+  const { showToast } = useToast();
+
+  const handlePrimaryClick = () => {
+    // UI-only: backend will handle actual save later.
+    showToast({
+      message: primaryActionLabel === "Create" ? "Contract created" : "Contract updated",
+      severity: "success"
+    });
+    if (onClose) {
+      onClose();
+    }
+  };
+
   const actions = (
     <>
       <Button variant="outlined" onClick={onClose}>
         Cancel
       </Button>
-      <Button variant="contained">
+      <Button variant="contained" onClick={handlePrimaryClick}>
         {primaryActionLabel}
       </Button>
     </>

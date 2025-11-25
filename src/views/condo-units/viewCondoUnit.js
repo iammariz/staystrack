@@ -21,165 +21,39 @@ import {
   Select,
   MenuItem
 } from "../../components/mui";
-import { ApartmentRoundedIcon, ChevronLeftRoundedIcon, AddRoundedIcon, SwapVertRoundedIcon, EditRoundedIcon, SettingsRoundedIcon } from "../../components/icons";
+import { ApartmentRoundedIcon, ChevronLeftRoundedIcon, AddRoundedIcon, SwapVertRoundedIcon, EditRoundedIcon, SettingsRoundedIcon, VisibilityRoundedIcon } from "../../components/icons";
 
 import "../../styles/main.css";
 import "../../styles/pages/condoUnitDetail.css";
 import PageLayout from "../../components/shared/PageLayout";
-import PageHeader from "../../components/shared/PageHeader";
 import CondoUnitFormModal from "./modals/AddCondoUnitModal";
 import ContractFormModal from "./modals/ContractFormModal";
-
-const OVERVIEW_ITEMS = [
-  { label: "Condo", value: "Oriental KH" },
-  { label: "Parking Slots", value: "0" },
-  { label: "Parking Slot Details", value: "Not assigned" },
-  { label: "Maid Name", value: "Chi Kien Trinh" },
-  { label: "Main Number", value: "—" },
-  { label: "Address", value: "Phnom Penh, Cambodia" },
-  { label: "Unit", value: "1003 Oriental KH" },
-  { label: "Rooms", value: "1" },
-  { label: "Furnish Type", value: "Semi-furnished" },
-  { label: "Occupants / Capacity", value: "1 / 1" },
-  { label: "Unit Phone", value: "—" },
-  { label: "Floor Area", value: "—" },
-  { label: "Condo Company", value: "iCondo" },
-  { label: "Unit Leader", value: "Chi Kien Trinh" },
-  { label: "Allowance", value: "PHP 200.00" },
-  { label: "Condo Sharing", value: "Not Shared" },
-  { label: "In-Charge", value: "VT027 (Ken)" }
-];
-
-const CONTRACTS = [
-  {
-    id: "latest",
-    label: "Contract Start Date : 07/02/2025 (Latest)",
-    fields: [
-      // Rental column
-      { label: "Rental Fee", value: "PHP 650.00", group: "rental" },
-      { label: "Payment Term", value: "6 months", group: "rental" },
-      { label: "Monthly Rent", value: "PHP 108.33", group: "rental" },
-      { label: "Contract Start Date", value: "07/02/2025", group: "rental" },
-      { label: "Contract End Date", value: "06/02/2026", group: "rental" },
-      { label: "Termination Date", value: "—", group: "rental" },
-      { label: "Active", value: "Yes", type: "chip", color: "success", group: "rental" },
-      { label: "Remarks", value: "—", group: "rental" },
-
-      // Security column
-      { label: "Security Deposit", value: "PHP 750.00", group: "security" },
-      { label: "Security Months", value: "1", group: "security" },
-      { label: "Security Ref No", value: "—", group: "security" },
-      { label: "Security Receipt Date", value: "—", group: "security" },
-      { label: "Skip Security Deposit Alert", value: "No", group: "security" },
-      { label: "Security Deposit Returned Amount", value: "PHP 0.00", group: "security" },
-      { label: "Security Deposit Returned Date", value: "—", group: "security" },
-      { label: "Security Deposit Expense", value: "—", group: "security" },
-
-      // Advance column
-      { label: "Advance Payment", value: "PHP 0.00", group: "advance" },
-      { label: "Advance Months", value: "0", group: "advance" },
-      { label: "Advance Credit", value: "PHP 0.00", group: "advance" },
-      { label: "Advance Receipt Date", value: "—", group: "advance" },
-      { label: "Broker Name", value: "—", group: "advance" },
-      { label: "Broker Phone Number", value: "—", group: "advance" },
-      { label: "Broker E-mail", value: "—", group: "advance" },
-      { label: "Lessee", value: "JK", group: "advance" },
-      { label: "Lessee Address", value: "PP", group: "advance" },
-
-      // Lessor column
-      { label: "Lessor", value: "Sarbouen Sivutha", group: "lessor" },
-      { label: "Lessor Phone", value: "—", group: "lessor" },
-      { label: "Lessor Bank Acct Name", value: "—", group: "lessor" },
-      { label: "Lessor Bank Acct No", value: "—", group: "lessor" },
-      { label: "Lessor Bank", value: "—", group: "lessor" },
-      { label: "Lessor Bank Name", value: "—", group: "lessor" },
-      { label: "Lessor Bank Address", value: "—", group: "lessor" },
-      { label: "Bank Swift Code", value: "—", group: "lessor" }
-    ]
-  },
-  {
-    id: "previous",
-    label: "Contract Start Date : 07/02/2024",
-    fields: [
-      // Rental column
-      { label: "Rental Fee", value: "PHP 650.00", group: "rental" },
-      { label: "Payment Term", value: "6 months", group: "rental" },
-      { label: "Monthly Rent", value: "PHP 108.33", group: "rental" },
-      { label: "Contract Start Date", value: "07/02/2024", group: "rental" },
-      { label: "Contract End Date", value: "06/02/2025", group: "rental" },
-      { label: "Termination Date", value: "—", group: "rental" },
-      { label: "Active", value: "No", type: "chip", color: "error", group: "rental" },
-      { label: "Remarks", value: "—", group: "rental" },
-
-      // Security column
-      { label: "Security Deposit", value: "PHP 750.00", group: "security" },
-      { label: "Security Months", value: "1", group: "security" },
-      { label: "Security Ref No", value: "—", group: "security" },
-      { label: "Security Receipt Date", value: "—", group: "security" },
-      { label: "Skip Security Deposit Alert", value: "No", group: "security" },
-      { label: "Security Deposit Returned Amount", value: "PHP 0.00", group: "security" },
-      { label: "Security Deposit Returned Date", value: "—", group: "security" },
-      { label: "Security Deposit Expense", value: "—", group: "security" },
-
-      // Advance column
-      { label: "Advance Payment", value: "PHP 0.00", group: "advance" },
-      { label: "Advance Months", value: "0", group: "advance" },
-      { label: "Advance Credit", value: "PHP 0.00", group: "advance" },
-      { label: "Advance Receipt Date", value: "—", group: "advance" },
-      { label: "Broker Name", value: "—", group: "advance" },
-      { label: "Broker Phone Number", value: "—", group: "advance" },
-      { label: "Broker E-mail", value: "—", group: "advance" },
-
-      // Lessor column
-      { label: "Lessor", value: "Sarbouen Sivutha", group: "lessor" },
-      { label: "Lessor Phone", value: "—", group: "lessor" },
-      { label: "Lessor Bank Acct Name", value: "—", group: "lessor" },
-      { label: "Lessor Bank Acct No", value: "—", group: "lessor" },
-      { label: "Lessor Bank", value: "—", group: "lessor" },
-      { label: "Lessor Bank Name", value: "—", group: "lessor" },
-      { label: "Lessor Bank Address", value: "—", group: "lessor" },
-      { label: "Bank Swift Code", value: "—", group: "lessor" },
-      { label: "Lessee", value: "JK", group: "lessor" },
-      { label: "Lessee Address", value: "PP", group: "lessor" }
-    ]
-  }
-];
-
-const DETAIL_TABLES = [
-  {
-    id: "misc-expenses",
-    title: "Active Misc Expenses",
-    manageLabel: "Manage Misc Expense",
-    columns: ["Type", "Amount", "Start Date", "Payable To", "In-Charge", "Remarks"]
-  },
-  {
-    id: "utilities",
-    title: "Active Utilities",
-    manageLabel: "Manage Utilities",
-    columns: [
-      "Type",
-      "Account Name",
-      "Account No",
-      "Amount",
-      "Start Date",
-      "Payable To",
-      "In-Charge",
-      "Remarks"
-    ]
-  },
-  {
-    id: "inventory",
-    title: "Inventory",
-    manageLabel: "Manage Inventory",
-    columns: ["Room", "Item", "Purchased", "Qty", "Total", "Remarks"]
-  },
-  {
-    id: "attachments",
-    title: "Attachments",
-    manageLabel: "Manage Attachment",
-    columns: ["File", "Date Created"]
-  }
-];
+import CondoUnitInfoCard from "./components/CondoUnitInfoCard";
+import ManageMiscExpenseModal from "./modals/ManageMiscExpenseModal";
+import ManageUtilitiesModal from "./modals/ManageUtilitiesModal";
+import ManageInventoryModal from "./modals/ManageInventoryModal";
+import ManageMaintenanceModal from "./modals/ManageMaintenanceModal";
+import ManageAttachmentModal from "./modals/ManageAttachmentModal";
+import RentalPaymentFormModal from "./modals/RentalPaymentFormModal";
+import MiscPaymentFormModal from "./modals/MiscPaymentFormModal";
+import UtilityPaymentFormModal from "./modals/UtilityPaymentFormModal";
+import AllowanceFormModal from "./modals/AllowanceFormModal";
+import ConfirmDialog from "../../components/shared/ConfirmDialog";
+import { useToast } from "../../components/shared/ToastProvider";
+import {
+  OVERVIEW_ITEMS,
+  CONTRACTS,
+  INVENTORY_ROWS,
+  DETAIL_TABLES,
+  MISC_EXPENSE_ROWS,
+  RENTAL_PAYMENT_ROWS,
+  MISC_PAYMENT_ROWS,
+  UTILITY_PAYMENT_ROWS,
+  MAINTENANCE_ROWS,
+  ALLOWANCE_ROWS,
+  ATTACHMENT_ROWS,
+  UTILITIES_ROWS
+} from "./condoUnitDetailMocks";
 
 function DetailSection({ title, actions, children }) {
   return (
@@ -224,182 +98,21 @@ function DetailGrid({ items, columns = 4 }) {
   );
 }
 
-const MISC_EXPENSE_ROWS = [
-  {
-    type: "Internet",
-    amount: "PHP 0.00",
-    startDate: "25/10/2023",
-    payableTo: "Converge",
-    inCharge: "",
-    remarks: ""
-  },
-  {
-    type: "Appliance",
-    amount: "PHP 0.00",
-    startDate: "16/10/2023",
-    payableTo: "",
-    inCharge: "",
-    remarks: ""
-  },
-  {
-    type: "Start Up Supplies",
-    amount: "PHP 100,000.00",
-    startDate: "06/10/2023",
-    payableTo: "",
-    inCharge: "",
-    remarks: ""
-  },
-  {
-    type: "Stay In Allowance",
-    amount: "PHP 17,500.00",
-    startDate: "01/10/2023",
-    payableTo: "",
-    inCharge: "",
-    remarks: ""
-  }
-];
 
-// Payments tab - hard-coded sample data (2 rows each)
-const RENTAL_PAYMENT_ROWS = [
-  {
-    acctEntryDate: "01/10/2023",
-    periodCovered: "01/10/2023 - 30/09/2024",
-    receiptNo: "11228",
-    paymentDate: "05/10/2023",
-    rfNo: "11228",
-    checkNo: "CHK-001",
-    amount: "PHP 480,000.00",
-    remarks: "Initial contract payment",
-    status: "credit"
-  },
-  {
-    acctEntryDate: "01/10/2024",
-    periodCovered: "01/10/2024 - 30/11/2024",
-    receiptNo: "11766",
-    paymentDate: "27/09/2024",
-    rfNo: "11766",
-    checkNo: "CHK-002",
-    amount: "PHP 80,000.00",
-    remarks: "Extension payment",
-    status: "debit"
-  }
-];
-
-const MISC_PAYMENT_ROWS = [
-  {
-    acctEntryDate: "01/08/2025",
-    periodCovered: "01/08/2025 - 31/08/2025",
-    paymentDate: "15/08/2025",
-    expenseType: "Internet",
-    amount: "PHP 4,800.00",
-    rfNo: "M-2025-001",
-    checkNo: "",
-    payableTo: "Converge",
-    condoCompany: "Caspo",
-    condoSharing: "Not Shared",
-    remarks: "Monthly bill"
-  },
-  {
-    acctEntryDate: "01/07/2025",
-    periodCovered: "01/07/2025 - 31/07/2025",
-    paymentDate: "10/07/2025",
-    expenseType: "Appliance",
-    amount: "PHP 3,001.80",
-    rfNo: "M-2025-002",
-    checkNo: "",
-    payableTo: "",
-    condoCompany: "Caspo",
-    condoSharing: "Not Shared",
-    remarks: "Microwave amortization"
-  }
-];
-
-const UTILITY_PAYMENT_ROWS = [
-  {
-    acctEntryDate: "01/10/2024",
-    periodCovered: "16/09/2024 - 15/10/2024",
-    paymentDate: "29/10/2024",
-    utilityType: "Electricity",
-    amount: "PHP 6,546.06",
-    rfNo: "U-2024-001",
-    checkNo: "",
-    payableTo: "Meralco",
-    condoCompany: "Caspo",
-    condoSharing: "Not Shared",
-    remarks: ""
-  },
-  {
-    acctEntryDate: "01/09/2024",
-    periodCovered: "16/08/2024 - 15/09/2024",
-    paymentDate: "04/10/2024",
-    utilityType: "Electricity",
-    amount: "PHP 10,179.69",
-    rfNo: "U-2024-002",
-    checkNo: "",
-    payableTo: "Meralco",
-    condoCompany: "Caspo",
-    condoSharing: "Not Shared",
-    remarks: ""
-  }
-];
-
-const MAINTENANCE_ROWS = [
-  {
-    date: "01/08/2024",
-    description: "Aircon cleaning",
-    inCharge: "Building Admin",
-    total: "PHP 3,500.00",
-    acctEntryDate: "05/08/2024"
-  },
-  {
-    date: "15/09/2024",
-    description: "Plumbing repair",
-    inCharge: "Maintenance",
-    total: "PHP 2,150.00",
-    acctEntryDate: "18/09/2024"
-  }
-];
-
-const ALLOWANCE_ROWS = [
-  {
-    payment: "Oct 2024 Allowance",
-    payableTo: "JK",
-    remarks: "Stay-in allowance",
-    amount: "PHP 17,500.00",
-    condoCompany: "Caspo",
-    condoSharing: "Not Shared"
-  },
-  {
-    payment: "Nov 2024 Allowance",
-    payableTo: "JK",
-    remarks: "Stay-in allowance",
-    amount: "PHP 17,500.00",
-    condoCompany: "Caspo",
-    condoSharing: "Not Shared"
-  }
-];
-
-const ATTACHMENT_ROWS = [
-  {
-    file: "28f-threeeen-microwave.pdf",
-    dateCreated: "08/11/2023"
-  }
-];
-
-const UTILITIES_ROWS = [
-  {
-    type: "Electricity",
-    accountName: "Meralco",
-    accountNo: "0",
-    amount: "PHP 0.00",
-    startDate: "07/12/2023",
-    payableTo: "Meralco",
-    inCharge: "",
-    remarks: ""
-  }
-];
-
-function DetailTableSection({ id, title, columns, manageLabel }) {
+function DetailTableSection({
+  id,
+  title,
+  columns,
+  manageLabel,
+  onManage,
+  onRentalEdit,
+  onMiscPaymentEdit,
+  onMiscPaymentDelete,
+  onUtilityPaymentEdit,
+  onUtilityPaymentDelete,
+  onAllowanceEdit,
+  onAllowanceDelete
+}) {
   return (
     <DetailSection
       title={title}
@@ -409,9 +122,16 @@ function DetailTableSection({ id, title, columns, manageLabel }) {
             variant="outlined"
             size="small"
             className="condo-unit-detail-action-button"
-            startIcon={manageLabel.startsWith("Add") ? <AddRoundedIcon /> : <SettingsRoundedIcon />}
+            startIcon={
+              manageLabel.startsWith("Add")
+                ? <AddRoundedIcon />
+                : manageLabel === "View Rental Payment Dues"
+                ? <VisibilityRoundedIcon />
+                : <SettingsRoundedIcon />
+            }
+            onClick={onManage}
           >
-            {manageLabel}
+            {manageLabel === "Manage Rental Payments" ? "Edit Rental Payments" : manageLabel}
           </Button>
         ) : null
       }
@@ -420,6 +140,9 @@ function DetailTableSection({ id, title, columns, manageLabel }) {
         <Table size="small" className="condo-unit-detail-table" aria-labelledby={id}>
           <TableHead className="condo-unit-detail-table-head">
             <TableRow>
+              {(id === "rental-payments" || id === "misc-payments" || id === "utility-payments" || id === "allowance") && (
+                <TableCell className="condo-unit-detail-edit-cell" />
+              )}
               {columns.map((column) => (
                 <TableCell key={`${id}-${column}`}>{column}</TableCell>
               ))}
@@ -466,6 +189,15 @@ function DetailTableSection({ id, title, columns, manageLabel }) {
             {id === "rental-payments" && (
               RENTAL_PAYMENT_ROWS.map((row, index) => (
                 <TableRow key={`${id}-row-${index}`}>
+                  <TableCell className="condo-unit-detail-edit-cell">
+                    <Button
+                      variant="text"
+                      size="small"
+                      onClick={onRentalEdit ? () => onRentalEdit(row) : undefined}
+                    >
+                      Edit
+                    </Button>
+                  </TableCell>
                   <TableCell>{row.acctEntryDate}</TableCell>
                   <TableCell>{row.periodCovered}</TableCell>
                   <TableCell>{row.receiptNo}</TableCell>
@@ -491,11 +223,13 @@ function DetailTableSection({ id, title, columns, manageLabel }) {
 
             {id === "rental-payments" && (
               <TableRow className="condo-unit-detail-total-row">
-                <TableCell colSpan={6} className="condo-unit-detail-total-label-cell">
-                  Total
-                </TableCell>
+                <TableCell className="condo-unit-detail-total-label-cell" />
+                <TableCell colSpan={6} />
                 <TableCell className="condo-unit-detail-amount-cell condo-unit-detail-amount-total">
-                  PHP 560,000.00
+                  <Typography component="div">
+                    <span className="condo-unit-detail-total-inline-label">TOTAL</span>
+                    <span className="condo-unit-detail-total-amount">PHP 560,000.00</span>
+                  </Typography>
                 </TableCell>
                 <TableCell />
               </TableRow>
@@ -504,6 +238,23 @@ function DetailTableSection({ id, title, columns, manageLabel }) {
             {id === "misc-payments" && (
               MISC_PAYMENT_ROWS.map((row, index) => (
                 <TableRow key={`${id}-row-${index}`}>
+                  <TableCell className="condo-unit-detail-edit-cell">
+                    <Button
+                      variant="text"
+                      size="small"
+                      onClick={onMiscPaymentEdit ? () => onMiscPaymentEdit(row) : undefined}
+                    >
+                      Edit
+                    </Button>
+                    <Button
+                      variant="text"
+                      size="small"
+                      color="error"
+                      onClick={onMiscPaymentDelete ? () => onMiscPaymentDelete(row) : undefined}
+                    >
+                      Delete
+                    </Button>
+                  </TableCell>
                   <TableCell>{row.acctEntryDate}</TableCell>
                   <TableCell>{row.periodCovered}</TableCell>
                   <TableCell>{row.paymentDate}</TableCell>
@@ -519,9 +270,42 @@ function DetailTableSection({ id, title, columns, manageLabel }) {
               ))
             )}
 
+            {id === "misc-payments" && (
+              <TableRow className="condo-unit-detail-total-row">
+                <TableCell className="condo-unit-detail-total-label-cell" />
+                {/* span from Acct Entry Date up to (but not including) Amount */}
+                <TableCell colSpan={4} />
+                <TableCell className="condo-unit-detail-amount-cell condo-unit-detail-amount-total">
+                  <Typography component="div">
+                    <span className="condo-unit-detail-total-inline-label">TOTAL</span>
+                    <span className="condo-unit-detail-total-amount">PHP 182,963.94</span>
+                  </Typography>
+                </TableCell>
+                {/* remaining columns after Amount */}
+                <TableCell colSpan={6} />
+              </TableRow>
+            )}
+
             {id === "utility-payments" && (
               UTILITY_PAYMENT_ROWS.map((row, index) => (
                 <TableRow key={`${id}-row-${index}`}>
+                  <TableCell className="condo-unit-detail-edit-cell">
+                    <Button
+                      variant="text"
+                      size="small"
+                      onClick={onUtilityPaymentEdit ? () => onUtilityPaymentEdit(row) : undefined}
+                    >
+                      Edit
+                    </Button>
+                    <Button
+                      variant="text"
+                      size="small"
+                      color="error"
+                      onClick={onUtilityPaymentDelete ? () => onUtilityPaymentDelete(row) : undefined}
+                    >
+                      Delete
+                    </Button>
+                  </TableCell>
                   <TableCell>{row.acctEntryDate}</TableCell>
                   <TableCell>{row.periodCovered}</TableCell>
                   <TableCell>{row.paymentDate}</TableCell>
@@ -535,6 +319,22 @@ function DetailTableSection({ id, title, columns, manageLabel }) {
                   <TableCell>{row.remarks}</TableCell>
                 </TableRow>
               ))
+            )}
+
+            {id === "utility-payments" && (
+              <TableRow className="condo-unit-detail-total-row">
+                <TableCell className="condo-unit-detail-total-label-cell" />
+                {/* span from Acct Entry Date up to (but not including) Amount */}
+                <TableCell colSpan={4} />
+                <TableCell className="condo-unit-detail-amount-cell condo-unit-detail-amount-total">
+                  <Typography component="div">
+                    <span className="condo-unit-detail-total-inline-label">TOTAL</span>
+                    <span className="condo-unit-detail-total-amount">PHP 100,464.25</span>
+                  </Typography>
+                </TableCell>
+                {/* remaining columns after Amount */}
+                <TableCell colSpan={6} />
+              </TableRow>
             )}
 
             {id === "maintenance" && (
@@ -552,6 +352,23 @@ function DetailTableSection({ id, title, columns, manageLabel }) {
             {id === "allowance" && (
               ALLOWANCE_ROWS.map((row, index) => (
                 <TableRow key={`${id}-row-${index}`}>
+                  <TableCell className="condo-unit-detail-edit-cell">
+                    <Button
+                      variant="text"
+                      size="small"
+                      onClick={onAllowanceEdit ? () => onAllowanceEdit(row) : undefined}
+                    >
+                      Edit
+                    </Button>
+                    <Button
+                      variant="text"
+                      size="small"
+                      color="error"
+                      onClick={onAllowanceDelete ? () => onAllowanceDelete(row) : undefined}
+                    >
+                      Delete
+                    </Button>
+                  </TableCell>
                   <TableCell>{row.payment}</TableCell>
                   <TableCell>{row.payableTo}</TableCell>
                   <TableCell>{row.remarks}</TableCell>
@@ -588,10 +405,72 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
   const [isEditModalOpen, setIsEditModalOpen] = React.useState(false);
   const [isContractModalOpen, setIsContractModalOpen] = React.useState(false);
   const [contractModalMode, setContractModalMode] = React.useState("add"); // "add" | "edit"
+  const [isManageMiscModalOpen, setIsManageMiscModalOpen] = React.useState(false);
+  const [isManageUtilitiesModalOpen, setIsManageUtilitiesModalOpen] = React.useState(false);
+  const [isManageInventoryModalOpen, setIsManageInventoryModalOpen] = React.useState(false);
+  const [isManageAttachmentModalOpen, setIsManageAttachmentModalOpen] = React.useState(false);
+  const [isManageMaintenanceModalOpen, setIsManageMaintenanceModalOpen] = React.useState(false);
+  const [isRentalPaymentModalOpen, setIsRentalPaymentModalOpen] = React.useState(false);
+  const [selectedRentalPayment, setSelectedRentalPayment] = React.useState(null);
+  const [isMiscPaymentModalOpen, setIsMiscPaymentModalOpen] = React.useState(false);
+  const [miscPaymentModalMode, setMiscPaymentModalMode] = React.useState("add");
+  const [selectedMiscPayment, setSelectedMiscPayment] = React.useState(null);
+  const [isMiscPaymentDeleteOpen, setIsMiscPaymentDeleteOpen] = React.useState(false);
+  const [miscPaymentToDelete, setMiscPaymentToDelete] = React.useState(null);
+  const [isUtilityPaymentModalOpen, setIsUtilityPaymentModalOpen] = React.useState(false);
+  const [utilityPaymentModalMode, setUtilityPaymentModalMode] = React.useState("add");
+  const [selectedUtilityPayment, setSelectedUtilityPayment] = React.useState(null);
+  const [isUtilityPaymentDeleteOpen, setIsUtilityPaymentDeleteOpen] = React.useState(false);
+  const [utilityPaymentToDelete, setUtilityPaymentToDelete] = React.useState(null);
+  const [isAllowanceModalOpen, setIsAllowanceModalOpen] = React.useState(false);
+  const [allowanceModalMode, setAllowanceModalMode] = React.useState("add");
+  const [selectedAllowance, setSelectedAllowance] = React.useState(null);
+  const [isAllowanceDeleteOpen, setIsAllowanceDeleteOpen] = React.useState(false);
+  const [allowanceToDelete, setAllowanceToDelete] = React.useState(null);
+  const { showToast } = useToast();
 
   const handleBack = () => {
     if (typeof onNavigate === "function") {
       onNavigate({ key: "condo-units" });
+    }
+  };
+
+  const handleMiscPaymentDelete = (row) => {
+    setMiscPaymentToDelete(row);
+    setIsMiscPaymentDeleteOpen(true);
+  };
+
+  const handleConfirmMiscPaymentDelete = () => {
+    setIsMiscPaymentDeleteOpen(false);
+    setMiscPaymentToDelete(null);
+    if (showToast) {
+      showToast({ message: "Misc expense payment deleted", severity: "success" });
+    }
+  };
+
+  const handleUtilityPaymentDelete = (row) => {
+    setUtilityPaymentToDelete(row);
+    setIsUtilityPaymentDeleteOpen(true);
+  };
+
+  const handleConfirmUtilityPaymentDelete = () => {
+    setIsUtilityPaymentDeleteOpen(false);
+    setUtilityPaymentToDelete(null);
+    if (showToast) {
+      showToast({ message: "Utility payment deleted", severity: "success" });
+    }
+  };
+
+  const handleAllowanceDelete = (row) => {
+    setAllowanceToDelete(row);
+    setIsAllowanceDeleteOpen(true);
+  };
+
+  const handleConfirmAllowanceDelete = () => {
+    setIsAllowanceDeleteOpen(false);
+    setAllowanceToDelete(null);
+    if (showToast) {
+      showToast({ message: "Allowance deleted", severity: "success" });
     }
   };
 
@@ -610,35 +489,12 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
 
       {/* Primary container: Condo Unit Info only */}
       <Paper elevation={0} className="content-box condo-unit-detail-card">
-        <DetailSection
+        <CondoUnitInfoCard
           title="Condo Unit Info"
-          actions={
-            <Stack direction="row" spacing={1}>
-              <Button
-                variant="outlined"
-                size="small"
-                className="condo-unit-detail-action-button"
-                startIcon={<EditRoundedIcon />}
-                onClick={() => setIsEditModalOpen(true)}
-              >
-                Edit
-              </Button>
-            </Stack>
-          }
-        >
-          <Box className="expanded-row-grid">
-            {OVERVIEW_ITEMS.map((item) => (
-              <Box className="expanded-row-item" key={`${item.label}-${item.value}`}>
-                <Typography variant="caption" className="expanded-row-label">
-                  {item.label}:
-                </Typography>
-                <Typography variant="body2">
-                  {item.value || "—"}
-                </Typography>
-              </Box>
-            ))}
-          </Box>
-        </DetailSection>
+          items={OVERVIEW_ITEMS}
+          showEdit
+          onEdit={() => setIsEditModalOpen(true)}
+        />
       </Paper>
 
       {/* Tabs strip (outside of container, reusing shared tabs-container styles like Condo Payment) */}
@@ -743,7 +599,20 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
               elevation={0}
               className="content-box condo-unit-detail-card"
             >
-              <DetailTableSection {...table} />
+              <DetailTableSection
+                {...table}
+                onManage={
+                  table.id === "misc-expenses"
+                    ? () => setIsManageMiscModalOpen(true)
+                    : table.id === "utilities"
+                    ? () => setIsManageUtilitiesModalOpen(true)
+                    : table.id === "inventory"
+                    ? () => setIsManageInventoryModalOpen(true)
+                    : table.id === "attachments"
+                    ? () => setIsManageAttachmentModalOpen(true)
+                    : undefined
+                }
+              />
             </Paper>
           ))}
         </>
@@ -763,6 +632,109 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
         onClose={() => setIsContractModalOpen(false)}
         title={contractModalMode === "edit" ? "Edit Contract" : "Add Contract"}
         primaryActionLabel={contractModalMode === "edit" ? "Update" : "Create"}
+      />
+
+      {/* Manage Misc Expense modal */}
+      <ManageMiscExpenseModal
+        open={isManageMiscModalOpen}
+        onClose={() => setIsManageMiscModalOpen(false)}
+        condoItems={OVERVIEW_ITEMS}
+        rows={MISC_EXPENSE_ROWS}
+      />
+
+      {/* Manage Utilities modal */}
+      <ManageUtilitiesModal
+        open={isManageUtilitiesModalOpen}
+        onClose={() => setIsManageUtilitiesModalOpen(false)}
+        condoItems={OVERVIEW_ITEMS}
+        rows={UTILITIES_ROWS}
+      />
+
+      {/* Manage Inventory modal */}
+      <ManageInventoryModal
+        open={isManageInventoryModalOpen}
+        onClose={() => setIsManageInventoryModalOpen(false)}
+        condoItems={OVERVIEW_ITEMS}
+        rows={INVENTORY_ROWS}
+      />
+
+      {/* Manage Maintenance modal */}
+      <ManageMaintenanceModal
+        open={isManageMaintenanceModalOpen}
+        onClose={() => setIsManageMaintenanceModalOpen(false)}
+        condoItems={OVERVIEW_ITEMS}
+        rows={MAINTENANCE_ROWS}
+      />
+
+      {/* Manage Attachment modal */}
+      <ManageAttachmentModal
+        open={isManageAttachmentModalOpen}
+        onClose={() => setIsManageAttachmentModalOpen(false)}
+        attachments={ATTACHMENT_ROWS}
+      />
+
+      {/* Edit Rental Payment modal (UI-only) */}
+      <RentalPaymentFormModal
+        open={isRentalPaymentModalOpen}
+        onClose={() => setIsRentalPaymentModalOpen(false)}
+        mode="edit"
+        condoItems={OVERVIEW_ITEMS}
+        initialValues={selectedRentalPayment || {}}
+      />
+
+      {/* Add/Edit Misc Expense Payment modal (UI-only) */}
+      <MiscPaymentFormModal
+        open={isMiscPaymentModalOpen}
+        onClose={() => setIsMiscPaymentModalOpen(false)}
+        mode={miscPaymentModalMode}
+        condoItems={OVERVIEW_ITEMS}
+        initialValues={selectedMiscPayment || {}}
+      />
+
+      <ConfirmDialog
+        open={isMiscPaymentDeleteOpen}
+        onClose={() => setIsMiscPaymentDeleteOpen(false)}
+        onConfirm={handleConfirmMiscPaymentDelete}
+        title="Delete Record"
+        message="Are you sure you want to delete this misc expense payment? This action cannot be undone."
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+      />
+
+      {/* Add/Edit Utility Payment modal (UI-only) */}
+      <UtilityPaymentFormModal
+        open={isUtilityPaymentModalOpen}
+        onClose={() => setIsUtilityPaymentModalOpen(false)}
+        mode={utilityPaymentModalMode}
+        initialValues={selectedUtilityPayment || {}}
+      />
+
+      <ConfirmDialog
+        open={isUtilityPaymentDeleteOpen}
+        onClose={() => setIsUtilityPaymentDeleteOpen(false)}
+        onConfirm={handleConfirmUtilityPaymentDelete}
+        title="Delete Record"
+        message="Are you sure you want to delete this utility payment? This action cannot be undone."
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+      />
+
+      {/* Add/Edit Allowance modal (UI-only) */}
+      <AllowanceFormModal
+        open={isAllowanceModalOpen}
+        onClose={() => setIsAllowanceModalOpen(false)}
+        mode={allowanceModalMode}
+        initialValues={selectedAllowance || {}}
+      />
+
+      <ConfirmDialog
+        open={isAllowanceDeleteOpen}
+        onClose={() => setIsAllowanceDeleteOpen(false)}
+        onConfirm={handleConfirmAllowanceDelete}
+        title="Delete Record"
+        message="Are you sure you want to delete this allowance? This action cannot be undone."
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
       />
 
       {activeTab === "payments" && (
@@ -789,8 +761,17 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
             <DetailTableSection
               id="rental-payments"
               title="Rental Payments"
-              manageLabel="Add Rental Payment"
+              manageLabel="View Rental Payment Dues"
               columns={["Acct Entry Date", "Period Covered", "Receipt No", "Payment Date", "RF No", "Check No", "Amount", "Remarks"]}
+              onManage={() => {
+                if (typeof onNavigate === "function") {
+                  onNavigate({ key: "condo-payment" });
+                }
+              }}
+              onRentalEdit={(row) => {
+                setSelectedRentalPayment(row);
+                setIsRentalPaymentModalOpen(true);
+              }}
             />
           </Paper>
 
@@ -801,6 +782,17 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
               title="Misc Expense Payments"
               manageLabel="Add Misc Expense Payment"
               columns={["Acct Entry Date", "Period Covered", "Payment Date", "Expense Type", "Amount", "RF No", "Check No", "Payable To", "Condo Company", "Condo Sharing", "Remarks"]}
+              onManage={() => {
+                setMiscPaymentModalMode("add");
+                setSelectedMiscPayment(null);
+                setIsMiscPaymentModalOpen(true);
+              }}
+              onMiscPaymentEdit={(row) => {
+                setMiscPaymentModalMode("edit");
+                setSelectedMiscPayment(row);
+                setIsMiscPaymentModalOpen(true);
+              }}
+              onMiscPaymentDelete={handleMiscPaymentDelete}
             />
           </Paper>
 
@@ -811,6 +803,17 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
               title="Utility Payments"
               manageLabel="Add Utility Payment"
               columns={["Acct Entry Date", "Period Covered", "Payment Date", "Utility Type", "Amount", "RF No", "Check No", "Payable To", "Condo Company", "Condo Sharing", "Remarks"]}
+              onManage={() => {
+                setUtilityPaymentModalMode("add");
+                setSelectedUtilityPayment(null);
+                setIsUtilityPaymentModalOpen(true);
+              }}
+              onUtilityPaymentEdit={(row) => {
+                setUtilityPaymentModalMode("edit");
+                setSelectedUtilityPayment(row);
+                setIsUtilityPaymentModalOpen(true);
+              }}
+              onUtilityPaymentDelete={handleUtilityPaymentDelete}
             />
           </Paper>
 
@@ -821,6 +824,7 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
               title="Maintenance"
               manageLabel="Manage Maintenance"
               columns={["Date", "Description", "In-Charge", "Total", "Acct Entry Date"]}
+              onManage={() => setIsManageMaintenanceModalOpen(true)}
             />
           </Paper>
 
@@ -830,7 +834,18 @@ export default function CondoUnitDetail({ onLogout, onNavigate }) {
               id="allowance"
               title="Allowance"
               manageLabel="Add Allowance"
-              columns={["Payment", "Payable To", "Remarks", "Amount", "Condo Company", "Condo Sharing"]}
+              columns={["Payment", "Payment To", "Remarks", "Amount", "Condo Company", "Condo Sharing"]}
+              onManage={() => {
+                setAllowanceModalMode("add");
+                setSelectedAllowance(null);
+                setIsAllowanceModalOpen(true);
+              }}
+              onAllowanceEdit={(row) => {
+                setAllowanceModalMode("edit");
+                setSelectedAllowance(row);
+                setIsAllowanceModalOpen(true);
+              }}
+              onAllowanceDelete={handleAllowanceDelete}
             />
           </Paper>
         </>

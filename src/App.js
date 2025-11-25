@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Login from "./views/login/login";
 import Dashboard from "./views/dashboard/dashboard";
 import CondoUnits from "./views/condo-units/condoUnits";
@@ -6,8 +6,23 @@ import CondoUnitDetail from "./views/condo-units/viewCondoUnit";
 import CondoPayment from "./views/condo-payment/condoPayment";
 import SubmitRf from "./views/submit-rf/submitRf";
 import UnderConstruction from "./views/under-construction/underConstruction";
+import { ToastProvider } from "./components/shared/ToastProvider";
+import favicon from "./images/favicon.png";
 
 export default function App() {
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    let link = document.querySelector("link[rel='icon']");
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "icon";
+      document.head.appendChild(link);
+    }
+    link.type = "image/png";
+    link.href = favicon;
+  }, []);
+
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [activePage, setActivePage] = useState("dashboard");
 
@@ -68,27 +83,55 @@ export default function App() {
 
     // Check if current page is under construction
     if (underConstructionPages[activePage]) {
-      return <UnderConstruction pageName={underConstructionPages[activePage]} {...sharedProps} />;
+      return (
+        <ToastProvider>
+          <UnderConstruction pageName={underConstructionPages[activePage]} {...sharedProps} />
+        </ToastProvider>
+      );
     }
 
     if (activePage === "condo-units") {
-      return <CondoUnits {...sharedProps} />;
+      return (
+        <ToastProvider>
+          <CondoUnits {...sharedProps} />
+        </ToastProvider>
+      );
     }
 
     if (activePage === "condo-payment") {
-      return <CondoPayment {...sharedProps} />;
+      return (
+        <ToastProvider>
+          <CondoPayment {...sharedProps} />
+        </ToastProvider>
+      );
     }
 
     if (activePage === "condo-unit-detail") {
-      return <CondoUnitDetail {...sharedProps} />;
+      return (
+        <ToastProvider>
+          <CondoUnitDetail {...sharedProps} />
+        </ToastProvider>
+      );
     }
 
     if (activePage === "submit-rf") {
-      return <SubmitRf {...sharedProps} />;
+      return (
+        <ToastProvider>
+          <SubmitRf {...sharedProps} />
+        </ToastProvider>
+      );
     }
 
-    return <Dashboard {...sharedProps} />;
+    return (
+      <ToastProvider>
+        <Dashboard {...sharedProps} />
+      </ToastProvider>
+    );
   }
 
-  return <Login onLogin={handleLogin} />;
+  return (
+    <ToastProvider>
+      <Login onLogin={handleLogin} />
+    </ToastProvider>
+  );
 }

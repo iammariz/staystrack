@@ -11,6 +11,50 @@
   box-shadow: var(--glass-shadow);
 }
 
+/* Shared table container used across Dashboard, Condo Units, Condo Payment, etc. */
+.data-table-wrapper {
+  border: 1px solid rgba(55, 28, 61, 0.16);
+}
+
+/* Apply bordered + zebra styling to any MUI table inside the shared wrapper */
+.data-table-wrapper .MuiTable-root {
+  border-collapse: collapse;
+}
+
+.data-table-wrapper .MuiTable-root thead tr th,
+.data-table-wrapper .MuiTable-root tbody tr td {
+  border: 1px solid var(--color-border-muted);
+  padding: 6px 8px;
+}
+
+/* Remove outer cell borders so only the container shows the outer edge */
+.data-table-wrapper .MuiTable-root thead tr:first-child th {
+  border-top: none;
+}
+
+.data-table-wrapper .MuiTable-root tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table-wrapper .MuiTable-root tr th:first-child,
+.data-table-wrapper .MuiTable-root tr td:first-child {
+  border-left: none;
+}
+
+.data-table-wrapper .MuiTable-root tr th:last-child,
+.data-table-wrapper .MuiTable-root tr td:last-child {
+  border-right: none;
+}
+
+/* Zebra striping for all shared data tables */
+.data-table-wrapper .MuiTable-root tbody tr:nth-of-type(odd) {
+  background-color: rgba(111, 61, 129, 0.02);
+}
+
+.data-table-wrapper .MuiTable-root tbody tr:nth-of-type(even) {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
 .data-table-card-header {
   display: flex;
   align-items: center;

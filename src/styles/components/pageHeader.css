@@ -16,7 +16,8 @@
   display: flex;
   align-items: flex-start;
   gap: 20px;
-  max-width: 640px;
+  flex: 1 1 auto;
+  min-width: 0; /* allow inner text to wrap instead of overflowing flex container */
 }
 
 .page-header-heading-icon {
@@ -51,9 +52,11 @@
 .page-header-summary {
   color: rgba(55, 28, 61, 0.72);
   line-height: 1.6;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* Allow summary text to wrap naturally without being clipped */
+  overflow: visible;
+  text-overflow: unset;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .page-header-summary-extra {
@@ -93,5 +96,33 @@
 
   .page-header-actions .MuiButton-root {
     flex: 1 1 160px;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-header {
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .page-header-heading {
+    max-width: 100%;
+    gap: 16px;
+  }
+
+  .page-header-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .page-header-actions .MuiButton-root {
+    width: auto;
+    justify-content: center;
+  }
+
+  .page-header-actions .MuiButton-containedPrimary {
+    width: 100%;
   }
 }

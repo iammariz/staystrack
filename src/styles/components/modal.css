@@ -132,6 +132,17 @@
 
 .modal-table-actions-cell {
   width: 150px !important;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Condo Unit Info inside Manage Misc Expense modal */
+.modal-condo-unit-info-card {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  padding: 16px;
 }
 
 /* Modal Action Buttons (Edit/Delete) */

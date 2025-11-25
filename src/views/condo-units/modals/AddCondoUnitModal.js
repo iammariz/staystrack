@@ -5,6 +5,7 @@ import {
   Paper, IconButton
 } from "../../../components/mui";
 import Modal from "../../../components/shared/Modal";
+import { useToast } from "../../../components/shared/ToastProvider";
 
 /**
  * Add Condo Unit Modal Component
@@ -17,17 +18,26 @@ export default function CondoUnitFormModal({
   title = "Add Condo Unit",
   primaryActionLabel = "Create"
 }) {
+  const { showToast } = useToast();
   // Hardcoded rooms data for UI display
   const rooms = [
     { name: "", capacity: 0 }
   ];
+
+  const handlePrimaryClick = () => {
+    // UI-only: backend will handle actual save later.
+    showToast({ message: "Condo unit created", severity: "success" });
+    if (onClose) {
+      onClose();
+    }
+  };
 
   const actions = (
     <>
       <Button variant="outlined" onClick={onClose}>
         Cancel
       </Button>
-      <Button variant="contained">
+      <Button variant="contained" onClick={handlePrimaryClick}>
         {primaryActionLabel}
       </Button>
     </>
