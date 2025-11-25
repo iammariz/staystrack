@@ -17,8 +17,6 @@
 /* Table header styles */
 .data-table-wrapper .MuiTableCell-head {
   background: rgba(111, 61, 129, 0.08);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   font-weight: var(--font-weight-semibold) !important;
   border: 1px solid rgba(255, 255, 255, 0.4);
 }
