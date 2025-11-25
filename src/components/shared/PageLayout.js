@@ -1,5 +1,6 @@
 import * as React from "react";
 import Sidebar from "./Sidebar";
+import TopNav from "./TopNav";
 import { MENU_ITEMS } from "./menuItems";
 
 export default function PageLayout({ 
@@ -49,6 +50,14 @@ export default function PageLayout({
       />
 
       <main className="app-main-content">
+        <div className="app-topnav-mobile-wrapper">
+          <TopNav
+            employeeName="Angelica Santos"
+            employeeId="EMP-12345"
+            onLogout={onLogout}
+            onMenuClick={toggleMobileMenu}
+          />
+        </div>
         <div className={className}>
           {children}
         </div>

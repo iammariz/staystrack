@@ -8,6 +8,10 @@
   border: 1px solid rgba(55, 28, 61, 0.08);
 }
 
+.app-topnav-mobile-wrapper {
+  display: none;
+}
+
 .app-topnav-left {
   flex: 1 1 380px;
   max-width: 640px;
@@ -119,12 +123,12 @@
   }
 
   .app-topnav-left {
-    flex: 1;
+    flex: 0;
     max-width: none;
   }
 
   .app-topnav-search {
-    flex: 1;
+    display: none;
   }
 
   .app-topnav-search .MuiOutlinedInput-root {
@@ -140,7 +144,7 @@
   }
 
   .app-topnav-right {
-    gap: 6px;
+    display: none;
   }
 
   .app-topnav-profile {
@@ -178,6 +182,12 @@
 @media (min-width: 901px) {
   .app-topnav-menu-button {
     display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-topnav-mobile-wrapper {
+    display: block;
   }
 }
 
