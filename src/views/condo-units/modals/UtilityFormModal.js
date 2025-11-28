@@ -51,7 +51,7 @@ export default function UtilityFormModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={isEdit ? "Edit Condo Utility" : "Create Condo Utility"}
+      title={isEdit ? "Edit Utility" : "Add Utility"}
       actions={actions}
       maxWidth="sm"
     >

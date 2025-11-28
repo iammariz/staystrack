@@ -49,7 +49,7 @@ export default function RentalPaymentFormModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={isEdit ? "Edit Condo Payment" : "Create Condo Payment"}
+      title={isEdit ? "Edit Rental Payment" : "Add Rental Payment"}
       actions={actions}
       maxWidth="lg"
       fullWidth

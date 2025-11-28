@@ -19,6 +19,11 @@
   gap: var(--spacing-md);
 }
 
+/* Allowance tab uses 6 filter columns */
+.condo-payment-filters-row-allowance {
+  grid-template-columns: repeat(6, 1fr);
+}
+
 .condo-payment-filter {
   min-width: 0;
 }
@@ -27,6 +32,7 @@
 .condo-payment-assign-row {
   padding-top: var(--spacing-md);
   border-top: 1px solid rgba(55, 28, 61, 0.08);
+  flex-wrap: wrap;
 }
 
 .condo-payment-assign-label {
@@ -46,6 +52,82 @@
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-semibold);
   color: var(--color-brand-primary);
+}
+
+.cell-value-inline {
+  font-size: var(--font-size-body);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.cell-label-inline {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(55, 28, 61, 0.6);
+  margin-right: 4px;
+}
+
+.misc-condo-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+}
+
+.misc-condo-summary-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+}
+
+.misc-condo-summary-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(55, 28, 61, 0.6);
+  min-width: 90px;
+  display: inline-block;
+  padding-right: 4px;
+  line-height: 1.4;
+}
+
+.misc-condo-summary-value {
+  font-size: var(--font-size-body);
+  text-align: left;
+  line-height: 1.4;
+}
+
+/* Security Deposit tab */
+.security-deposit-alert-row {
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+  padding-bottom: 0;
+}
+
+.security-deposit-alert-button {
+  font-weight: var(--font-weight-medium);
+}
+
+.security-deposit-alert-icon {
+  color: #ffb300;
+}
+
+.security-deposit-amount {
+  color: #f44336;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Toolbar layout */
+.condo-payment-toolbar {
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.condo-payment-toolbar--filters {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--spacing-md);
 }
 
 /* Month Input Styling */
@@ -119,6 +201,23 @@
   letter-spacing: 0.8px;
 }
 
+.condo-payment-generate-button {
+  font-weight: var(--font-weight-medium);
+}
+
+.condo-payment-generate-icon {
+  color: #4caf50;
+}
+
+/* Rental tab - Check status actions */
+.condo-payment-check-status-icon--released {
+  color: #4caf50;
+}
+
+.condo-payment-check-status-icon--unreleased {
+  color: #f44336;
+}
+
 /* Responsive */
 @media (max-width: 1400px) {
   .condo-payment-filters-row {
@@ -143,11 +242,17 @@
 
   .condo-payment-assign-row {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: var(--spacing-sm);
   }
 
   .condo-payment-assign-select {
     width: 100%;
+  }
+
+  .condo-payment-toolbar {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .condo-payment-tabs {

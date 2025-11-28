@@ -25,6 +25,7 @@ export { default as ViewHeadlineRoundedIcon } from "@mui/icons-material/ViewHead
 export { default as StarRoundedIcon } from "@mui/icons-material/StarRounded";
 export { default as CheckCircleRoundedIcon } from "@mui/icons-material/CheckCircleRounded";
 export { default as CancelRoundedIcon } from "@mui/icons-material/CancelRounded";
+export { default as WarningAmberRoundedIcon } from "@mui/icons-material/WarningAmberRounded";
 
 // Auth icons
 export { default as AccountCircleRoundedIcon } from "@mui/icons-material/AccountCircleRounded";

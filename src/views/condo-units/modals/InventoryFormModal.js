@@ -50,7 +50,7 @@ export default function InventoryFormModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={isEdit ? "Edit Condo Unit Inventory" : "Create Condo Unit Inventory"}
+      title={isEdit ? "Edit Condo Unit Inventory" : "Add Condo Unit Inventory"}
       actions={actions}
       maxWidth="sm"
     >

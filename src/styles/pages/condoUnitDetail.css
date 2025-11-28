@@ -202,7 +202,8 @@
 }
 
 .condo-unit-detail-amount-cell,
-.condo-unit-detail-numeric-cell {
+.condo-unit-detail-numeric-cell,
+.numeric-cell {
   text-align: right !important;
   white-space: nowrap;
 }
@@ -249,6 +250,32 @@
 .condo-unit-detail-empty-cell {
   color: rgba(55, 28, 61, 0.6) !important;
   padding: var(--spacing-lg) !important;
+}
+
+/* Shared modal helpers (used by condo-payment modals as well) */
+.modal-form-grid--spaced {
+  margin-top: 8px;
+}
+
+.modal-inline-label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(55, 28, 61, 0.72);
+}
+
+.modal-inline-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.utility-account-label {
+  margin-bottom: 4px;
+}
+
+.utility-account-value {
+  font-weight: 600;
 }
 
 @media (max-width: 1200px) {

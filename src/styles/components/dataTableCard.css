@@ -6,9 +6,6 @@
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
-  border-radius: var(--radius-medium) !important;
-  padding: var(--spacing-lg);
-  box-shadow: var(--glass-shadow);
 }
 
 /* Shared table container used across Dashboard, Condo Units, Condo Payment, etc. */

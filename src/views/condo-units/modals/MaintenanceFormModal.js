@@ -39,7 +39,7 @@ export default function MaintenanceFormModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={isEdit ? "Edit Maintenance" : "Create Maintenance"}
+      title={isEdit ? "Edit Maintenance Record" : "Add Maintenance Record"}
       actions={actions}
       maxWidth="sm"
       fullWidth

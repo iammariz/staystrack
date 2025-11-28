@@ -48,12 +48,12 @@ export default function AllowanceFormModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={isEdit ? "Edit Allowance" : "Create Allowance"}
+      title={isEdit ? "Edit Allowance" : "Add Allowance"}
       actions={actions}
       maxWidth="sm"
       fullWidth
     >
-      <Box className="modal-form-grid" style={{ marginTop: 8 }}>
+      <Box className="modal-form-grid modal-form-grid--spaced">
         {/* Condo Unit */}
         <Box className="modal-form-row">
           <FormControl fullWidth required size="small">
@@ -84,17 +84,45 @@ export default function AllowanceFormModal({
           />
         </Box>
 
-        {/* Payment Date (month/year simplified as date field) */}
-        <TextField
-          fullWidth
-          required
-          size="small"
-          type="date"
-          className="modal-form-row"
-          label="Payment Date"
-          InputLabelProps={{ shrink: true }}
-          defaultValue={initialValues.paymentDateRaw || ""}
-        />
+        {/* Payment Date - Month and Year */}
+        <Box className="modal-form-row" display="flex" gap={1}>
+          <FormControl fullWidth required size="small">
+            <InputLabel>Payment Month</InputLabel>
+            <Select
+              defaultValue={initialValues.paymentMonth || "September"}
+              label="Payment Month"
+            >
+              <MenuItem value="January">January</MenuItem>
+              <MenuItem value="February">February</MenuItem>
+              <MenuItem value="March">March</MenuItem>
+              <MenuItem value="April">April</MenuItem>
+              <MenuItem value="May">May</MenuItem>
+              <MenuItem value="June">June</MenuItem>
+              <MenuItem value="July">July</MenuItem>
+              <MenuItem value="August">August</MenuItem>
+              <MenuItem value="September">September</MenuItem>
+              <MenuItem value="October">October</MenuItem>
+              <MenuItem value="November">November</MenuItem>
+              <MenuItem value="December">December</MenuItem>
+            </Select>
+          </FormControl>
+
+          <FormControl fullWidth required size="small">
+            <InputLabel>Payment Year</InputLabel>
+            <Select
+              defaultValue={initialValues.paymentYear || "2020"}
+              label="Payment Year"
+            >
+              <MenuItem value="2019">2019</MenuItem>
+              <MenuItem value="2020">2020</MenuItem>
+              <MenuItem value="2021">2021</MenuItem>
+              <MenuItem value="2022">2022</MenuItem>
+              <MenuItem value="2023">2023</MenuItem>
+              <MenuItem value="2024">2024</MenuItem>
+              <MenuItem value="2025">2025</MenuItem>
+            </Select>
+          </FormControl>
+        </Box>
 
         {/* Payment To */}
         <TextField

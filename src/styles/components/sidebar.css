@@ -1,10 +1,10 @@
 .app-sidebar {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, rgba(111, 61, 129, 0.95) 0%, rgba(90, 47, 110, 0.98) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(180deg, rgba(111, 61, 129, 0.88) 0%, rgba(90, 47, 110, 0.94) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
   padding: 16px 16px;
   gap: 12px;
   height: 100vh;
@@ -14,7 +14,7 @@
   overflow-x: hidden;
   width: 260px;
   transition: width 0.3s ease, padding 0.3s ease;
-  box-shadow: 4px 0 24px rgba(111, 61, 129, 0.2);
+  box-shadow: 4px 0 32px rgba(27, 8, 41, 0.45);
 }
 
 /* Hide scrollbar but keep functionality */
@@ -147,7 +147,15 @@
 
 .app-sidebar-nav-icon {
   font-size: 20px !important;
-  color: inherit;
+  /* Soft lavender so icons are not flat white */
+  color: #f1d6ff;
+}
+
+.app-sidebar-nav-item:hover .app-sidebar-nav-icon,
+.app-sidebar-nav-item:focus-visible .app-sidebar-nav-icon,
+.app-sidebar-nav-item.is-active .app-sidebar-nav-icon {
+  /* Slightly brighter accent on hover/active */
+  color: #ffe6ff;
 }
 
 .app-sidebar-nav-divider {
@@ -161,13 +169,31 @@
 
 .app-sidebar-toggle {
   color: rgba(255, 255, 255, 0.8) !important;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   flex-shrink: 0;
 }
 
 .app-sidebar-toggle:hover {
   color: #fff !important;
   background: rgba(255, 255, 255, 0.15) !important;
+  transform: scale(1.05) translateX(-1px);
+}
+
+.app-sidebar-toggle svg {
+  transition: transform 0.2s ease;
+}
+
+.app-sidebar-toggle:hover svg {
+  transform: translateX(-1px);
+}
+
+/* When sidebar is collapsed (arrow points right), nudge to the right instead */
+.app-sidebar.is-collapsed .app-sidebar-toggle:hover {
+  transform: scale(1.05) translateX(1px);
+}
+
+.app-sidebar.is-collapsed .app-sidebar-toggle:hover svg {
+  transform: translateX(1px);
 }
 
 .app-sidebar.is-collapsed .app-sidebar-toggle {
@@ -311,9 +337,14 @@
   background-color: rgba(255, 255, 255, 0.12);
 }
 
+.app-sidebar-action-btn:hover .app-sidebar-action-icon {
+  color: #ffe6ff;
+}
+
 .app-sidebar-action-icon {
   font-size: 18px !important;
   flex-shrink: 0;
+  color: #f1d6ff;
 }
 
 .app-sidebar-action-label {

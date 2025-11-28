@@ -35,9 +35,9 @@ import ManageInventoryModal from "./modals/ManageInventoryModal";
 import ManageMaintenanceModal from "./modals/ManageMaintenanceModal";
 import ManageAttachmentModal from "./modals/ManageAttachmentModal";
 import RentalPaymentFormModal from "./modals/RentalPaymentFormModal";
-import MiscPaymentFormModal from "./modals/MiscPaymentFormModal";
-import UtilityPaymentFormModal from "./modals/UtilityPaymentFormModal";
-import AllowanceFormModal from "./modals/AllowanceFormModal";
+import MiscPaymentFormModal from "../condo-payment/modals/MiscPaymentFormModal";
+import UtilityPaymentFormModal from "../condo-payment/modals/UtilityPaymentFormModal";
+import AllowanceFormModal from "../condo-payment/modals/AllowanceFormModal";
 import ConfirmDialog from "../../components/shared/ConfirmDialog";
 import { useToast } from "../../components/shared/ToastProvider";
 import {

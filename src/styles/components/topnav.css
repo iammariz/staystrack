@@ -4,8 +4,11 @@
   justify-content: space-between;
   gap: 16px;
   padding: 18px 52px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(55, 28, 61, 0.08);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 16px 40px rgba(27, 8, 41, 0.12);
 }
 
 .app-topnav-mobile-wrapper {
@@ -13,8 +16,8 @@
 }
 
 .app-topnav-left {
-  flex: 1 1 380px;
-  max-width: 640px;
+  flex: 0 0 auto;
+  max-width: none;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -23,6 +26,12 @@
 .app-topnav-menu-button {
   display: none;
   color: var(--color-brand-primary) !important;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.app-topnav-menu-button:hover {
+  background: rgba(111, 61, 129, 0.08) !important;
+  transform: scale(1.05);
 }
 
 .app-topnav-search .MuiOutlinedInput-root {

@@ -6,7 +6,7 @@ export const OVERVIEW_ITEMS = [
   { label: "Parking Slots", value: "0" },
   { label: "Parking Slot Details", value: "Not assigned" },
   { label: "Maid Name", value: "Chi Kien Trinh" },
-  { label: "Main Number", value: "—" },
+  { label: "Maid Number", value: "—" },
   { label: "Address", value: "Phnom Penh, Cambodia" },
   { label: "Unit", value: "1003 Oriental KH" },
   { label: "Rooms", value: "1" },
@@ -314,6 +314,10 @@ export const MAINTENANCE_ROWS = [
 
 export const ALLOWANCE_ROWS = [
   {
+    eid: "1244",
+    fullName: "Trung Van Thanh Nguyen",
+    condo: "Island Plaza Salcedo",
+    condoUnit: "10-A Island Plaza",
     payment: "Oct 2024 Allowance",
     payableTo: "JK",
     remarks: "Stay-in allowance",
@@ -322,6 +326,10 @@ export const ALLOWANCE_ROWS = [
     condoSharing: "Not Shared"
   },
   {
+    eid: "1323",
+    fullName: "Huy Quoc Tran",
+    condo: "Island Plaza Salcedo",
+    condoUnit: "10-A Island Plaza",
     payment: "Nov 2024 Allowance",
     payableTo: "JK",
     remarks: "Stay-in allowance",

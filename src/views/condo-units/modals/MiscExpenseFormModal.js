@@ -52,7 +52,7 @@ export default function MiscExpenseFormModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={isEdit ? "Edit Condo Misc Expense" : "Create Condo Misc Expense"}
+      title={isEdit ? "Edit Condo Misc Expense" : "Add Condo Misc Expense"}
       actions={actions}
       maxWidth="sm"
     >

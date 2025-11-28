@@ -1,6 +1,6 @@
 import * as React from "react";
-import { TextField, InputAdornment, Avatar, Button, IconButton } from "../mui";
-import { SearchRoundedIcon, SettingsRoundedIcon, LogoutRoundedIcon, MenuRoundedIcon } from "../icons";
+import { Avatar, Button, IconButton } from "../mui";
+import { SettingsRoundedIcon, LogoutRoundedIcon, MenuRoundedIcon } from "../icons";
 
 import "../../styles/components/topnav.css";
 import avatarImage from "../../images/img-avatar.jpg";
@@ -25,20 +25,6 @@ export default function TopNav({ employeeName, employeeId, onLogout, onMenuClick
         >
           <MenuRoundedIcon />
         </IconButton>
-        <TextField
-          fullWidth
-          size="small"
-          placeholder="Search residents, payments, or tasks"
-          className="app-topnav-search"
-          variant="outlined"
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchRoundedIcon className="app-topnav-search-icon" />
-              </InputAdornment>
-            ),
-          }}
-        />
       </div>
 
       <div className="app-topnav-right">
