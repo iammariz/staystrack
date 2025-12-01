@@ -4,6 +4,7 @@ import Dashboard from "./views/dashboard/dashboard";
 import CondoUnits from "./views/condo-units/condoUnits";
 import CondoUnitDetail from "./views/condo-units/viewCondoUnit";
 import CondoPayment from "./views/condo-payment/condoPayment";
+import PaymentSummary from "./views/payment-summary/paymentSummary";
 import SubmitRf from "./views/submit-rf/submitRf";
 import UnderConstruction from "./views/under-construction/underConstruction";
 import { ToastProvider } from "./components/shared/ToastProvider";
@@ -45,6 +46,7 @@ export default function App() {
       case "dashboard":
       case "condo-units":
       case "condo-payment":
+      case "payment-summary":
       case "condo-unit-detail":
       case "submit-rf":
       case "view-occupancy":
@@ -102,6 +104,14 @@ export default function App() {
       return (
         <ToastProvider>
           <CondoPayment {...sharedProps} />
+        </ToastProvider>
+      );
+    }
+
+    if (activePage === "payment-summary") {
+      return (
+        <ToastProvider>
+          <PaymentSummary {...sharedProps} />
         </ToastProvider>
       );
     }

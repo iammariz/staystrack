@@ -24,6 +24,7 @@
   grid-template-columns: repeat(6, 1fr);
 }
 
+
 .condo-payment-filter {
   min-width: 0;
 }
@@ -167,6 +168,8 @@
   flex: 1;
   min-width: 0;
 }
+
+/* (Payment Summary-specific classes moved to views/payment-summary/styles/paymentSummary.css) */
 
 /* Expanded Row Styles */
 .expanded-row-cell {

@@ -1,0 +1,76 @@
+/* Payment Summary specific styles (shared across Rental, Misc Expense, Utilities, Allowance, Security Deposit tabs) */
+
+/* Rental tab uses 6 filter columns */
+.payment-summary-filters-row-rental {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+/* Monthly totals row (yellow background) */
+.payment-summary-totals-row {
+  background-color: #fffde7;
+}
+
+.payment-summary-totals-row > td {
+  background-color: #fffde7 !important;
+}
+
+.payment-summary-totals-label-cell {
+  font-weight: var(--font-weight-semibold);
+}
+
+.payment-summary-totals-month-cell,
+.payment-summary-totals-grand-cell {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.payment-summary-totals-month-label {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 2px;
+}
+
+.payment-summary-totals-text-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-right: 4px;
+  color: rgba(55, 28, 61, 0.7);
+  font-weight: var(--font-weight-medium);
+}
+
+.payment-summary-totals-text-paid {
+  color: #2e7d32;
+  font-weight: var(--font-weight-semibold);
+}
+
+.payment-summary-totals-text-unpaid {
+  color: #c62828;
+  font-weight: var(--font-weight-semibold);
+}
+
+.payment-summary-totals-text-total {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Reusable red amount helper for unpaid/negative values across tabs */
+.payment-summary-text-negative {
+  color: #c62828 !important;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Reusable green amount helper for paid/positive values across tabs */
+.payment-summary-text-positive {
+  color: #2e7d32 !important;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Reusable bold helper for key totals (keeps default color) */
+.payment-summary-text-strong {
+  font-weight: var(--font-weight-semibold) !important;
+}
+
+/* Right-align numeric cells */
+.payment-summary-number-cell {
+  text-align: right !important;
+}

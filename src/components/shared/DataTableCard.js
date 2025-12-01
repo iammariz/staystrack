@@ -9,6 +9,7 @@ export default function DataTableCard({
   title,
   children,
   showExport = true,
+  actions,
   showEntriesControl = true,
   entriesOptions = [10, 20, 30],
   defaultEntries = 30,
@@ -20,6 +21,7 @@ export default function DataTableCard({
   totalEntries = 0,
   startEntry = 1,
   endEntry = 0,
+  showFooter = true,
   className = ""
 }) {
   const [entries, setEntries] = React.useState(defaultEntries);
@@ -38,15 +40,18 @@ export default function DataTableCard({
         <Typography variant="subtitle1" className="data-table-title">
           {title}
         </Typography>
-        {showExport && (
-          <Button 
-            variant="contained" 
-            startIcon={<GetAppRoundedIcon />}
-            onClick={onExport}
-          >
-            Export
-          </Button>
-        )}
+        <Box display="flex" alignItems="center" gap={1.5}>
+          {actions}
+          {showExport && (
+            <Button 
+              variant="contained" 
+              startIcon={<GetAppRoundedIcon />}
+              onClick={onExport}
+            >
+              Export
+            </Button>
+          )}
+        </Box>
       </div>
 
       {showEntriesControl && (
@@ -76,16 +81,18 @@ export default function DataTableCard({
 
       {children}
 
-      <Box className="data-table-footer">
-        <Typography variant="caption" className="data-table-summary">
-          Showing {startEntry} to {endEntry} of {totalEntries} entries
-        </Typography>
-        <TablePagination 
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={onPageChange}
-        />
-      </Box>
+      {showFooter && (
+        <Box className="data-table-footer">
+          <Typography variant="caption" className="data-table-summary">
+            Showing {startEntry} to {endEntry} of {totalEntries} entries
+          </Typography>
+          <TablePagination 
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={onPageChange}
+          />
+        </Box>
+      )}
     </Paper>
   );
 }
