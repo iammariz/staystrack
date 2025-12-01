@@ -5,6 +5,7 @@ import CondoUnits from "./views/condo-units/condoUnits";
 import CondoUnitDetail from "./views/condo-units/viewCondoUnit";
 import CondoPayment from "./views/condo-payment/condoPayment";
 import PaymentSummary from "./views/payment-summary/paymentSummary";
+import MonthlyHeadcount from "./views/monthly-headcount/monthlyHeadcount";
 import SubmitRf from "./views/submit-rf/submitRf";
 import UnderConstruction from "./views/under-construction/underConstruction";
 import { ToastProvider } from "./components/shared/ToastProvider";
@@ -57,6 +58,7 @@ export default function App() {
       case "lock-period":
       case "expense-summary":
       case "dorm-movement":
+      case "monthly-headcount":
         setActivePage(item.key);
         break;
       default:
@@ -112,6 +114,14 @@ export default function App() {
       return (
         <ToastProvider>
           <PaymentSummary {...sharedProps} />
+        </ToastProvider>
+      );
+    }
+
+    if (activePage === "monthly-headcount") {
+      return (
+        <ToastProvider>
+          <MonthlyHeadcount {...sharedProps} />
         </ToastProvider>
       );
     }
