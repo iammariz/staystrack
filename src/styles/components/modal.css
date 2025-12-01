@@ -41,7 +41,7 @@
   padding: 16px 32px !important;
   background: rgba(111, 61, 129, 0.04) !important;
   border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
-  gap: 8px !important;
+  gap: 4px !important;
   justify-content: flex-end !important;
 }
 
@@ -49,6 +49,14 @@
 .modal-form-grid {
   display: grid;
   gap: 14px;
+}
+
+.modal-form-grid .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline,
+.modal-form-grid .MuiOutlinedInput-root.Mui-error fieldset,
+.modal-form-grid .MuiTextField-root.Mui-error .MuiOutlinedInput-notchedOutline,
+.modal-form-grid .MuiTextField-root.Mui-error fieldset {
+  border-color: #d32f2f !important;
+  border-width: 1px !important;
 }
 
 .modal-form-row {

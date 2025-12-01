@@ -22,6 +22,7 @@ export { default as Tooltip } from "@mui/material/Tooltip";
 export { default as Checkbox } from "@mui/material/Checkbox";
 export { default as FormControl } from "@mui/material/FormControl";
 export { default as FormControlLabel } from "@mui/material/FormControlLabel";
+export { default as FormHelperText } from "@mui/material/FormHelperText";
 export { default as InputAdornment } from "@mui/material/InputAdornment";
 export { default as InputLabel } from "@mui/material/InputLabel";
 export { default as MenuItem } from "@mui/material/MenuItem";

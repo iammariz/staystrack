@@ -81,6 +81,25 @@
   gap: var(--spacing-sm);
 }
 
+.submit-rf-add-button {
+  margin-top: var(--spacing-xs);
+  margin-bottom: var(--spacing-xs);
+}
+
+.submit-rf-empty-cell {
+  text-align: center;
+  padding: var(--spacing-lg) 0;
+}
+
+.submit-rf-empty-text {
+  display: inline-flex;
+  justify-content: center;
+  width: 100%;
+}
+
+
+
+
 .submit-rf-section-title {
   font-weight: var(--font-weight-bold) !important;
   color: var(--color-text-primary);
@@ -88,7 +107,7 @@
 }
 
 .submit-rf-total-row {
-  background-color: rgba(255, 243, 205, 0.3) !important;
+  background-color: #fffde7 !important;
 }
 
 .submit-rf-total-label {
