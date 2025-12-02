@@ -49,6 +49,7 @@
 .modal-form-grid {
   display: grid;
   gap: 14px;
+  margin-top: 8px;
 }
 
 .modal-form-grid .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline,

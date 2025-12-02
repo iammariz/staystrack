@@ -7,6 +7,7 @@ import CondoPayment from "./views/condo-payment/condoPayment";
 import PaymentSummary from "./views/payment-summary/paymentSummary";
 import MonthlyHeadcount from "./views/monthly-headcount/monthlyHeadcount";
 import SubmitRf from "./views/submit-rf/submitRf";
+import Settings from "./views/settings/settings";
 import UnderConstruction from "./views/under-construction/underConstruction";
 import { ToastProvider } from "./components/shared/ToastProvider";
 import favicon from "./images/favicon.png";
@@ -59,6 +60,7 @@ export default function App() {
       case "expense-summary":
       case "dorm-movement":
       case "monthly-headcount":
+      case "settings":
         setActivePage(item.key);
         break;
       default:
@@ -138,6 +140,14 @@ export default function App() {
       return (
         <ToastProvider>
           <SubmitRf {...sharedProps} />
+        </ToastProvider>
+      );
+    }
+
+    if (activePage === "settings") {
+      return (
+        <ToastProvider>
+          <Settings {...sharedProps} />
         </ToastProvider>
       );
     }

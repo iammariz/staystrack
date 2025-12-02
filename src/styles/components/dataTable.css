@@ -132,9 +132,3 @@
   font-weight: var(--font-weight-semibold) !important;
 }
 
-/* Responsive table wrapper */
-@media (max-width: 900px) {
-  .data-table-wrapper {
-    padding: 0 16px;
-  }
-}

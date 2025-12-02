@@ -1,0 +1,91 @@
+.settings-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.settings-tab-description {
+  color: var(--color-text-muted);
+}
+
+.settings-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.settings-filters-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.settings-filters-row-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.settings-filter-name {
+  flex: 0 0 380px;
+}
+
+.settings-filter-actions {
+  justify-content: flex-start;
+}
+
+.settings-actions-header,
+.settings-actions-cell {
+  width: 72px;
+  max-width: 72px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.settings-actions-cell .MuiStack-root {
+  width: 100%;
+  justify-content: center;
+}
+
+.settings-actions-cell--utility {
+  width: 120px;
+  max-width: 120px;
+}
+
+.settings-actions-cell--utility .MuiStack-root {
+  gap: var(--spacing-xs);
+}
+
+.settings-action-button {
+  min-width: auto !important;
+}
+
+.settings-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border-subtle);
+  align-items: center;
+}
+
+.settings-table-toolbar .MuiFormControl-root,
+.settings-table-toolbar .MuiTextField-root {
+  min-width: 200px;
+}
+
+.settings-empty-cell {
+  text-align: center;
+  padding: var(--spacing-lg) 0;
+}
+
+@media (max-width: 768px) {
+  .settings-table-toolbar .MuiFormControl-root,
+  .settings-table-toolbar .MuiTextField-root {
+    min-width: 140px;
+    flex: 1 1 140px;
+  }
+}

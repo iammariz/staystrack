@@ -7,6 +7,7 @@
 export { default as AddRoundedIcon } from "@mui/icons-material/AddRounded";
 export { default as GetAppRoundedIcon } from "@mui/icons-material/GetAppRounded";
 export { default as RestartAltRoundedIcon } from "@mui/icons-material/RestartAltRounded";
+export { default as ReplayRoundedIcon } from "@mui/icons-material/ReplayRounded";
 export { default as FilterAltRoundedIcon } from "@mui/icons-material/FilterAltRounded";
 export { default as SearchRoundedIcon } from "@mui/icons-material/SearchRounded";
 export { default as EditRoundedIcon } from "@mui/icons-material/EditRounded";

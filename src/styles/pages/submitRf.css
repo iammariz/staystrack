@@ -1,5 +1,13 @@
 /* Submit RF Page Styles */
 
+.submit-rf-page {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl) 0;
+}
+
 .submit-rf-form {
   display: flex;
   flex-direction: column;

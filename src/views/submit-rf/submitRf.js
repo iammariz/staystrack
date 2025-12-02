@@ -191,7 +191,7 @@ export default function SubmitRf({ onLogout, onNavigate }) {
       activeKey="submit-rf" 
       onLogout={onLogout} 
       onNavigate={onNavigate}
-      className="page-content"
+      className="page-content submit-rf-page"
     >
       {/* RF Form */}
       <Box className="content-box submit-rf-form">

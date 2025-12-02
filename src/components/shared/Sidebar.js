@@ -109,6 +109,7 @@ export default function Sidebar({ menuItems = MENU_ITEMS, activeKey = "dashboard
             <button 
               className="app-sidebar-action-btn"
               type="button"
+              onClick={() => onNavigate && onNavigate({ key: "settings" })}
             >
               <SettingsRoundedIcon className="app-sidebar-action-icon" />
               {!isCollapsed && <span className="app-sidebar-action-label">Settings</span>}
