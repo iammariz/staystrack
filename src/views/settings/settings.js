@@ -44,6 +44,11 @@ const INITIAL_UTILITY_ROWS = [
   { id: 2, name: "Internet", lastUpdated: "Nov 12, 2025" }
 ];
 
+const INITIAL_UTILITY_LOGS = [
+  { id: 1, action: "Updated", actionBy: "PH296", actionOn: "19/02/2018 04:50 PM", name: "Electricity" },
+  { id: 2, action: "Updated", actionBy: "PH296", actionOn: "19/02/2018 04:51 PM", name: "Electricity" }
+];
+
 const CONDO_LOCATIONS = ["Makati", "Taguig", "BGC", "Cebu", "Pasig"];
 
 const SETTINGS_TABS = [
@@ -112,6 +117,12 @@ export default function Settings({ onLogout, onNavigate }) {
   const [editingUtilityId, setEditingUtilityId] = React.useState(null);
   const [utilityFormValues, setUtilityFormValues] = React.useState({ name: "" });
   const [utilityFormErrors, setUtilityFormErrors] = React.useState({});
+
+  const [isLogsModalOpen, setIsLogsModalOpen] = React.useState(false);
+  const [selectedUtilityForLogs, setSelectedUtilityForLogs] = React.useState(null);
+  const [logsData] = React.useState(INITIAL_UTILITY_LOGS);
+  const [logsEntriesPerPage, setLogsEntriesPerPage] = React.useState(30);
+  const [logsCurrentPage, setLogsCurrentPage] = React.useState(1);
 
   const activeConfig = React.useMemo(
     () => SETTINGS_TABS.find((tab) => tab.id === activeTab) || SETTINGS_TABS[0],
@@ -266,6 +277,36 @@ export default function Settings({ onLogout, onNavigate }) {
     handleCloseUtilityModal();
   };
 
+  const handleOpenLogsModal = (row) => {
+    setSelectedUtilityForLogs(row);
+    setLogsCurrentPage(1);
+    setIsLogsModalOpen(true);
+  };
+
+  const handleCloseLogsModal = () => {
+    setIsLogsModalOpen(false);
+    setSelectedUtilityForLogs(null);
+  };
+
+  const handleLogsEntriesChange = (value) => {
+    setLogsEntriesPerPage(value);
+    setLogsCurrentPage(1);
+  };
+
+  const handleLogsPageChange = (page) => {
+    setLogsCurrentPage(page);
+  };
+
+  const paginatedLogs = React.useMemo(() => {
+    const startIndex = (logsCurrentPage - 1) * logsEntriesPerPage;
+    const endIndex = startIndex + logsEntriesPerPage;
+    return logsData.slice(startIndex, endIndex);
+  }, [logsData, logsCurrentPage, logsEntriesPerPage]);
+
+  const logsTotalPages = Math.ceil(logsData.length / logsEntriesPerPage);
+  const logsStartEntry = logsData.length > 0 ? (logsCurrentPage - 1) * logsEntriesPerPage + 1 : 0;
+  const logsEndEntry = Math.min(logsCurrentPage * logsEntriesPerPage, logsData.length);
+
   const showAddButton = activeTab === "condo" || activeTab === "misc" || activeTab === "utility";
   const actionCellClass = `settings-actions-cell${activeConfig.id === "utility" ? " settings-actions-cell--utility" : ""}`;
   const actionHeaderClass = `settings-actions-header${activeConfig.id === "utility" ? " settings-actions-cell--utility" : ""}`;
@@ -392,7 +433,13 @@ export default function Settings({ onLogout, onNavigate }) {
                           </Button>
                         )}
                         {activeConfig.id === "utility" && (
-                          <Button size="small" variant="text" color="secondary" className="settings-action-button">
+                          <Button 
+                            size="small" 
+                            variant="text" 
+                            color="secondary" 
+                            className="settings-action-button"
+                            onClick={() => handleOpenLogsModal(row)}
+                          >
                             Logs
                           </Button>
                         )}
@@ -551,6 +598,103 @@ export default function Settings({ onLogout, onNavigate }) {
               helperText={utilityFormErrors.name}
               fullWidth
             />
+          </Box>
+        </Box>
+      </Modal>
+
+      <Modal
+        open={isLogsModalOpen}
+        onClose={handleCloseLogsModal}
+        title="Condo Utility Type Logs"
+        customWidth="800px"
+        actions={(
+          <Button variant="contained" onClick={handleCloseLogsModal}>
+            Close
+          </Button>
+        )}
+      >
+        <Box className="modal-form-grid">
+          <Box display="flex" alignItems="center" gap={1}>
+            <Typography component="span" variant="body2" className="modal-show-entries-text">
+              Show
+            </Typography>
+            <FormControl size="small" className="data-table-select">
+              <Select 
+                value={logsEntriesPerPage}
+                onChange={(event) => handleLogsEntriesChange(event.target.value)}
+              >
+                <MenuItem value={10}>10</MenuItem>
+                <MenuItem value={20}>20</MenuItem>
+                <MenuItem value={30}>30</MenuItem>
+              </Select>
+            </FormControl>
+            <Typography component="span" variant="body2" className="modal-show-entries-text">
+              entries
+            </Typography>
+          </Box>
+
+          <TableContainer className="data-table-wrapper">
+            <Table size="small">
+              <TableHead>
+                <TableRow>
+                  <TableCell className="modal-table-header">Action</TableCell>
+                  <TableCell className="modal-table-header">Action By</TableCell>
+                  <TableCell className="modal-table-header">Action On</TableCell>
+                  <TableCell className="modal-table-header">Name</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {paginatedLogs.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={4} align="center">
+                      No logs found.
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  paginatedLogs.map((log) => (
+                    <TableRow key={log.id} hover>
+                      <TableCell>{log.action}</TableCell>
+                      <TableCell>{log.actionBy}</TableCell>
+                      <TableCell>{log.actionOn}</TableCell>
+                      <TableCell>{log.name}</TableCell>
+                    </TableRow>
+                  ))
+                )}
+              </TableBody>
+            </Table>
+          </TableContainer>
+
+          <Box className="modal-pagination-info">
+            <Typography variant="caption" className="modal-pagination-text">
+              Showing {logsStartEntry} to {logsEndEntry} of {logsData.length} entries
+            </Typography>
+            <Box display="flex" gap={0.5}>
+              <Button 
+                variant="outlined" 
+                size="small" 
+                className="table-pagination-button" 
+                onClick={() => handleLogsPageChange(logsCurrentPage - 1)}
+                disabled={logsCurrentPage === 1}
+              >
+                Previous
+              </Button>
+              <Button
+                variant="contained"
+                size="small"
+                className="table-pagination-button is-active"
+              >
+                {logsCurrentPage}
+              </Button>
+              <Button 
+                variant="outlined" 
+                size="small" 
+                className="table-pagination-button" 
+                onClick={() => handleLogsPageChange(logsCurrentPage + 1)}
+                disabled={logsCurrentPage === logsTotalPages || logsTotalPages === 0}
+              >
+                Next
+              </Button>
+            </Box>
           </Box>
         </Box>
       </Modal>
