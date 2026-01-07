@@ -57,6 +57,7 @@ export default function SubmitRf({ onLogout, onNavigate }) {
   const [formValues, setFormValues] = React.useState({
     type: PARTICULAR_TYPES[0],
     condoUnit: CONDO_UNITS[0],
+    securityDeposit: "No",
     quantity: "1",
     unitCost: "0",
     periodFrom: "",
@@ -72,6 +73,7 @@ export default function SubmitRf({ onLogout, onNavigate }) {
     setFormValues({
       type: PARTICULAR_TYPES[0],
       condoUnit: CONDO_UNITS[0],
+      securityDeposit: "No",
       quantity: "1",
       unitCost: "0",
       periodFrom: "",
@@ -86,6 +88,7 @@ export default function SubmitRf({ onLogout, onNavigate }) {
     setFormValues({
       type: item.type,
       condoUnit: item.condoUnit,
+      securityDeposit: item.securityDeposit || "No",
       quantity: String(item.qty),
       unitCost: String(item.unitCost),
       periodFrom: item.periodFrom,
@@ -143,6 +146,7 @@ export default function SubmitRf({ onLogout, onNavigate }) {
       id: editingId ?? Date.now(),
       type: formValues.type,
       condoUnit: formValues.condoUnit,
+      securityDeposit: formValues.securityDeposit,
       qty,
       unitCost,
       total: qty * unitCost,
@@ -257,6 +261,18 @@ export default function SubmitRf({ onLogout, onNavigate }) {
             </Box>
 
             <Box className="modal-form-row" display="flex" gap={1}>
+              <FormControl fullWidth size="small" required error={!!formErrors.securityDeposit}>
+                <InputLabel>Security Deposit</InputLabel>
+                <Select
+                  value={formValues.securityDeposit}
+                  label="Security Deposit"
+                  onChange={(e) => handleFormValueChange("securityDeposit", e.target.value)}
+                >
+                  <MenuItem value="Yes">Yes</MenuItem>
+                  <MenuItem value="No">No</MenuItem>
+                </Select>
+                {formErrors.securityDeposit && <FormHelperText>{formErrors.securityDeposit}</FormHelperText>}
+              </FormControl>
               <TextField
                 fullWidth
                 size="small"
