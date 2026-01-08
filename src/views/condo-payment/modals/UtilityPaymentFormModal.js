@@ -54,6 +54,19 @@ export default function UtilityPaymentFormModal({
       fullWidth
     >
       <Box className="modal-form-grid modal-form-grid--spaced">
+        {/* Condo Company */}
+        <Box className="modal-form-row">
+          <FormControl fullWidth required size="small">
+            <InputLabel>Condo Company</InputLabel>
+            <Select
+              defaultValue={initialValues.condoCompany || "Caspo"}
+              label="Condo Company"
+            >
+              <MenuItem value="Caspo">Caspo</MenuItem>
+            </Select>
+          </FormControl>
+        </Box>
+
         {/* Condo Unit */}
         <Box className="modal-form-row">
           <FormControl fullWidth required size="small">
@@ -135,7 +148,7 @@ export default function UtilityPaymentFormModal({
           />
         </Box>
 
-        {/* RF No / Check No / Acct Entry Date */}
+        {/* RF No / Check No */}
         <Box className="modal-form-row" display="flex" gap={1}>
           <FormControl fullWidth size="small">
             <InputLabel>RF No</InputLabel>
@@ -153,18 +166,9 @@ export default function UtilityPaymentFormModal({
             label="Check No"
             defaultValue={initialValues.checkNo || ""}
           />
-          <TextField
-            fullWidth
-            required
-            size="small"
-            type="date"
-            label="Acct Entry Date"
-            InputLabelProps={{ shrink: true }}
-            defaultValue={initialValues.acctEntryDateRaw || ""}
-          />
         </Box>
 
-        {/* Payment Date / Payment From / Payment To */}
+        {/* Payment Date / Acct Entry Date / Payment From / Payment To */}
         <Box className="modal-form-row" display="flex" gap={1}>
           <TextField
             fullWidth
@@ -173,6 +177,15 @@ export default function UtilityPaymentFormModal({
             label="Payment Date"
             InputLabelProps={{ shrink: true }}
             defaultValue={initialValues.paymentDateRaw || ""}
+          />
+          <TextField
+            fullWidth
+            required
+            size="small"
+            type="date"
+            label="Acct Entry Date"
+            InputLabelProps={{ shrink: true }}
+            defaultValue={initialValues.acctEntryDateRaw || ""}
           />
           <TextField
             fullWidth
@@ -210,7 +223,7 @@ export default function UtilityPaymentFormModal({
           />
         </Box>
 
-        {/* Payable To / Condo Company / Condo Sharing */}
+        {/* Payable To / Condo Sharing */}
         <Box className="modal-form-row" display="flex" gap={1}>
           <TextField
             fullWidth
@@ -218,15 +231,6 @@ export default function UtilityPaymentFormModal({
             label="Payable To"
             defaultValue={initialValues.payableTo || "Meralco"}
           />
-          <FormControl fullWidth required size="small">
-            <InputLabel>Condo Company</InputLabel>
-            <Select
-              defaultValue={initialValues.condoCompany || "Caspo"}
-              label="Condo Company"
-            >
-              <MenuItem value="Caspo">Caspo</MenuItem>
-            </Select>
-          </FormControl>
           <FormControl fullWidth required size="small">
             <InputLabel>Condo Sharing</InputLabel>
             <Select

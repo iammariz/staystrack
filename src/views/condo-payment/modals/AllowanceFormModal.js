@@ -54,6 +54,19 @@ export default function AllowanceFormModal({
       fullWidth
     >
       <Box className="modal-form-grid modal-form-grid--spaced">
+        {/* Condo Company */}
+        <Box className="modal-form-row">
+          <FormControl fullWidth required size="small">
+            <InputLabel>Condo Company</InputLabel>
+            <Select
+              defaultValue={initialValues.condoCompany || "Caspo"}
+              label="Condo Company"
+            >
+              <MenuItem value="Caspo">Caspo</MenuItem>
+            </Select>
+          </FormControl>
+        </Box>
+
         {/* Condo Unit */}
         <Box className="modal-form-row">
           <FormControl fullWidth required size="small">
@@ -124,27 +137,15 @@ export default function AllowanceFormModal({
           </FormControl>
         </Box>
 
-        {/* Payment To */}
-        <TextField
-          fullWidth
-          required
-          size="small"
-          className="modal-form-row"
-          label="Payment To"
-          defaultValue={initialValues.paymentTo || ""}
-        />
-
-        {/* Condo Company / Condo Sharing */}
+        {/* Payment To / Condo Sharing */}
         <Box className="modal-form-row" display="flex" gap={1}>
-          <FormControl fullWidth required size="small">
-            <InputLabel>Condo Company</InputLabel>
-            <Select
-              defaultValue={initialValues.condoCompany || "Caspo"}
-              label="Condo Company"
-            >
-              <MenuItem value="Caspo">Caspo</MenuItem>
-            </Select>
-          </FormControl>
+          <TextField
+            fullWidth
+            required
+            size="small"
+            label="Payment To"
+            defaultValue={initialValues.paymentTo || ""}
+          />
           <FormControl fullWidth required size="small">
             <InputLabel>Condo Sharing</InputLabel>
             <Select

@@ -55,6 +55,19 @@ export default function MiscPaymentFormModal({
     >
       {/* Form fields - based on reference */}
       <Box className="modal-form-grid modal-form-grid--spaced">
+        {/* Condo Company (single line) */}
+        <Box className="modal-form-row">
+          <FormControl fullWidth required size="small">
+            <InputLabel>Condo Company</InputLabel>
+            <Select
+              defaultValue={initialValues.condoCompany || "Caspo"}
+              label="Condo Company"
+            >
+              <MenuItem value="Caspo">Caspo</MenuItem>
+            </Select>
+          </FormControl>
+        </Box>
+
         {/* Condo Unit (single line) */}
         <Box className="modal-form-row">
           <FormControl fullWidth required size="small">
@@ -126,8 +139,8 @@ export default function MiscPaymentFormModal({
           />
         </Box>
 
-        {/* Dates: Acct Entry, Payment Date */}
-        <Box className="modal-form-row modal-form-row--two-cols">
+        {/* Dates: Acct Entry, Payment Date, Payment From, Payment To */}
+        <Box className="modal-form-row" display="flex" gap={1}>
           <TextField
             fullWidth
             required
@@ -145,10 +158,6 @@ export default function MiscPaymentFormModal({
             InputLabelProps={{ shrink: true }}
             defaultValue={initialValues.paymentDateRaw || ""}
           />
-        </Box>
-
-        {/* Dates: Payment From / Payment To */}
-        <Box className="modal-form-row modal-form-row--two-cols">
           <TextField
             fullWidth
             required
@@ -169,7 +178,7 @@ export default function MiscPaymentFormModal({
           />
         </Box>
 
-        {/* Payable To / Condo Company / Condo Sharing (one line) */}
+        {/* Payable To / Condo Sharing (one line) */}
         <Box className="modal-form-row" display="flex" gap={1}>
           <TextField
             fullWidth
@@ -177,15 +186,6 @@ export default function MiscPaymentFormModal({
             label="Payable To"
             defaultValue={initialValues.payableTo || ""}
           />
-          <FormControl fullWidth required size="small">
-            <InputLabel>Condo Company</InputLabel>
-            <Select
-              defaultValue={initialValues.condoCompany || "Caspo"}
-              label="Condo Company"
-            >
-              <MenuItem value="Caspo">Caspo</MenuItem>
-            </Select>
-          </FormControl>
           <FormControl fullWidth required size="small">
             <InputLabel>Condo Sharing</InputLabel>
             <Select
