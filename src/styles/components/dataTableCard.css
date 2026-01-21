@@ -45,7 +45,7 @@
 
 /* Zebra striping for all shared data tables */
 .data-table-wrapper .MuiTable-root tbody tr:nth-of-type(odd) {
-  background-color: rgba(111, 61, 129, 0.02);
+  background-color: rgb(192 158 204 / 5%);
 }
 
 .data-table-wrapper .MuiTable-root tbody tr:nth-of-type(even) {

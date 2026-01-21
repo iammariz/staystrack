@@ -1,0 +1,87 @@
+/* RF History Modals Styles */
+
+/* Expenses Modal */
+.expenses-modal-table-container {
+  box-shadow: none !important;
+  border: 1px solid rgba(55, 28, 61, 0.12);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.expenses-modal-table-container .MuiTable-root {
+  border-collapse: collapse;
+}
+
+.expenses-modal-header {
+  background: var(--color-brand-primary) !important;
+  color: #ffffff !important;
+  font-weight: var(--font-weight-semibold) !important;
+  font-size: 0.9rem !important;
+  padding: 12px 16px !important;
+  border: none !important;
+  text-align: left !important;
+}
+
+.expenses-modal-cell {
+  padding: 12px 16px !important;
+  font-size: 0.9rem !important;
+  color: var(--color-text-primary) !important;
+  border-bottom: 1px solid rgba(55, 28, 61, 0.08) !important;
+}
+
+.expenses-modal-table-container .MuiTableBody-root .MuiTableRow-root:last-child .MuiTableCell-root {
+  border-bottom: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .expenses-modal-header,
+  .expenses-modal-cell {
+    padding: 10px 12px !important;
+    font-size: 0.85rem !important;
+  }
+}
+
+/* Update Received Modal */
+.update-received-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 8px 0;
+}
+
+.update-received-modal-content .MuiFormControl-root {
+  margin: 0;
+}
+
+.required-asterisk {
+  color: var(--color-error);
+  margin-left: 2px;
+}
+
+/* Responsive adjustments for Update Received Modal */
+@media (max-width: 600px) {
+  .update-received-modal-content {
+    gap: 16px;
+  }
+}
+
+/* Update Payment Modal */
+.update-payment-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 8px 0;
+}
+
+.update-payment-modal-content .MuiTextField-root,
+.update-payment-modal-content .MuiFormControl-root {
+  margin: 0;
+}
+
+/* Responsive adjustments for Update Payment Modal */
+@media (max-width: 600px) {
+  .update-payment-modal-content {
+    gap: 16px;
+  }
+}

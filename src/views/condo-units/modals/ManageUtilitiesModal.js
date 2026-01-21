@@ -90,7 +90,7 @@ export default function ManageUtilitiesModal({
   const actions = (
     <>
       <Button variant="outlined" onClick={onClose}>
-        Close
+        Cancel
       </Button>
     </>
   );

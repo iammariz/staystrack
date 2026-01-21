@@ -1,0 +1,160 @@
+/* Condo RF History Page Styles */
+
+.rf-history-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.rf-history-filters-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--spacing-md);
+}
+
+.rf-history-filter {
+  min-width: 0;
+}
+
+.rf-history-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: flex-start;
+}
+
+/* Table Specific Styles */
+.rf-history-actions-cell {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+}
+
+.rf-history-rfno-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rf-history-mapping-btn {
+  min-width: auto;
+  padding: 4px 8px;
+  font-size: 12px;
+  text-transform: none;
+}
+
+.rf-history-description {
+  max-width: 500px;
+  min-width: 350px;
+  white-space: normal !important;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Payment Info and Received Info Styles */
+.rf-history-payment-info,
+.rf-history-received-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 200px;
+}
+
+.rf-history-info-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.rf-history-info-label {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.rf-history-info-value {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.rf-history-edit-link {
+  align-self: flex-start;
+  color: var(--color-brand-primary) !important;
+  text-transform: none !important;
+  font-size: 12px !important;
+  padding: 4px 8px !important;
+  min-width: auto !important;
+  margin-top: 4px;
+}
+
+.rf-history-edit-link:hover {
+  background-color: rgba(111, 61, 129, 0.08) !important;
+}
+
+.rf-history-description-lines {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+.rf-history-description-lines > div {
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+.rf-history-payment-info {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Center align Particulars header */
+.data-table-wrapper .MuiTableCell-alignCenter {
+  text-align: center !important;
+}
+
+.rf-history-payment-info > div {
+  margin-bottom: -7px;
+}
+
+.rf-history-action-btn {
+  min-width: auto;
+  padding: 4px 8px;
+  font-size: 12px;
+  text-transform: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+  .rf-history-filters-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .rf-history-filters-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .rf-history-filters-row {
+    grid-template-columns: 1fr;
+  }
+
+  .rf-history-actions {
+    flex-direction: column;
+  }
+
+  .rf-history-actions button {
+    width: 100%;
+  }
+}

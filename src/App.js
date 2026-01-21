@@ -7,7 +7,15 @@ import CondoPayment from "./views/condo-payment/condoPayment";
 import PaymentSummary from "./views/payment-summary/paymentSummary";
 import MonthlyHeadcount from "./views/monthly-headcount/monthlyHeadcount";
 import SubmitRf from "./views/submit-rf/submitRf";
+import EditRf from "./views/edit-rf/editRf";
+import StayInEmployees from "./views/stay-in-employees/stayInEmployees";
+import StayOutHistory from "./views/stay-out-history/stayOutHistory";
+import StayInHistory from "./views/stay-in-history/stayInHistory";
+import LockPeriod from "./views/lock-period/lockPeriod";
+import ExpenseSummary from "./views/expense-summary/expenseSummary";
+import RfHistory from "./views/rf-history/rfHistory";
 import Settings from "./views/settings/settings";
+import ViewOccupancy from "./views/view-occupancy/viewOccupancy";
 import UnderConstruction from "./views/under-construction/underConstruction";
 import { ToastProvider } from "./components/shared/ToastProvider";
 import favicon from "./images/favicon.png";
@@ -51,6 +59,7 @@ export default function App() {
       case "payment-summary":
       case "condo-unit-detail":
       case "submit-rf":
+      case "edit-rf":
       case "view-occupancy":
       case "stay-in-employees":
       case "stay-out-history":
@@ -77,13 +86,6 @@ export default function App() {
 
     // Page name mapping for under construction pages
     const underConstructionPages = {
-      "view-occupancy": "View Condo Occupancy",
-      "stay-in-employees": "Overall Stay-in Employees",
-      "stay-out-history": "Staff Stay-out History",
-      "stay-in-history": "Staff Stay-in History",
-      "rf-history": "Condo RF History",
-      "lock-period": "Payment Lock Period Setting",
-      "expense-summary": "Overall Condo Unit Expense Summary",
       "dorm-movement": "Dorm Movement"
     };
 
@@ -108,6 +110,14 @@ export default function App() {
       return (
         <ToastProvider>
           <CondoPayment {...sharedProps} />
+        </ToastProvider>
+      );
+    }
+
+    if (activePage === "view-occupancy") {
+      return (
+        <ToastProvider>
+          <ViewOccupancy {...sharedProps} />
         </ToastProvider>
       );
     }
@@ -140,6 +150,62 @@ export default function App() {
       return (
         <ToastProvider>
           <SubmitRf {...sharedProps} />
+        </ToastProvider>
+      );
+    }
+
+    if (activePage === "edit-rf") {
+      return (
+        <ToastProvider>
+          <EditRf {...sharedProps} />
+        </ToastProvider>
+      );
+    }
+
+    if (activePage === "stay-in-employees") {
+      return (
+        <ToastProvider>
+          <StayInEmployees {...sharedProps} />
+        </ToastProvider>
+      );
+    }
+
+    if (activePage === "stay-out-history") {
+      return (
+        <ToastProvider>
+          <StayOutHistory {...sharedProps} />
+        </ToastProvider>
+      );
+    }
+
+    if (activePage === "stay-in-history") {
+      return (
+        <ToastProvider>
+          <StayInHistory {...sharedProps} />
+        </ToastProvider>
+      );
+    }
+
+    if (activePage === "lock-period") {
+      return (
+        <ToastProvider>
+          <LockPeriod {...sharedProps} />
+        </ToastProvider>
+      );
+    }
+
+    if (activePage === "expense-summary") {
+      return (
+        <ToastProvider>
+          <ExpenseSummary {...sharedProps} />
+        </ToastProvider>
+      );
+    }
+
+    if (activePage === "rf-history") {
+      return (
+        <ToastProvider>
+          <RfHistory {...sharedProps} />
         </ToastProvider>
       );
     }

@@ -1,0 +1,57 @@
+/* Stay-in Employees Page Styles */
+
+/* Filters */
+.stay-in-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.stay-in-filters-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--spacing-md);
+}
+
+.stay-in-filter {
+  min-width: 0;
+}
+
+/* Toolbar */
+.stay-in-toolbar {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.stay-in-toolbar--filters {
+  justify-content: flex-start;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+  .stay-in-filters-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .stay-in-filters-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .stay-in-filters-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stay-in-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stay-in-toolbar button {
+    width: 100%;
+  }
+}

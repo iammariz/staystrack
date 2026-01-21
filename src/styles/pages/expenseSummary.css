@@ -1,0 +1,87 @@
+/* Overall Condo Unit Expense Summary Page Styles */
+
+.expense-summary-filters-form {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-md);
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.expense-summary-filter {
+  flex: 0 0 180px;
+}
+
+.expense-summary-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+/* Expense Tables Grid */
+.expense-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.expense-summary-card {
+  height: 100%;
+}
+
+/* Right align numerical columns */
+.expense-summary-card .data-table-wrapper table tbody tr td:last-child {
+  text-align: right;
+}
+
+/* Total Row Styling - Match condo unit details */
+.expense-summary-total-row td {
+  background-color: #fffce4 !important;
+  border-top: none !important;
+  padding-top: var(--spacing-sm) !important;
+  padding-bottom: var(--spacing-sm) !important;
+}
+
+.expense-summary-total-label {
+  font-weight: var(--font-weight-semibold) !important;
+  text-align: right !important;
+  background-color: #fffce4 !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  color: rgba(55, 28, 61, 0.7) !important;
+}
+
+.expense-summary-total-amount {
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  background-color: #fffce4 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+  .expense-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .expense-summary-filters-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .expense-summary-filter {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .expense-summary-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .expense-summary-actions button {
+    width: 100%;
+  }
+}

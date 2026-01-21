@@ -1,0 +1,64 @@
+/* Payment Lock Period Setting Page Styles */
+
+.lock-period-container {
+  width: 100%;
+}
+
+.lock-period-form {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-md);
+  align-items: flex-start;
+}
+
+.lock-period-field {
+  flex: 0 0 200px;
+  width: 200px;
+}
+
+/* Right align number input text */
+.lock-period-field input[type="number"] {
+  text-align: right;
+}
+
+/* Remove spinner arrows from number input */
+.lock-period-field input[type="number"]::-webkit-inner-spin-button,
+.lock-period-field input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.lock-period-field input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.lock-period-actions {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .lock-period-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lock-period-field {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .lock-period-actions {
+    width: 100%;
+    justify-content: stretch;
+    align-self: stretch;
+    margin-top: 0;
+  }
+
+  .lock-period-actions button {
+    width: 100%;
+  }
+}

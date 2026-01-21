@@ -8,10 +8,12 @@ export { default as AddRoundedIcon } from "@mui/icons-material/AddRounded";
 export { default as GetAppRoundedIcon } from "@mui/icons-material/GetAppRounded";
 export { default as RestartAltRoundedIcon } from "@mui/icons-material/RestartAltRounded";
 export { default as ReplayRoundedIcon } from "@mui/icons-material/ReplayRounded";
+export { default as RefreshRoundedIcon } from "@mui/icons-material/RefreshRounded";
 export { default as FilterAltRoundedIcon } from "@mui/icons-material/FilterAltRounded";
 export { default as SearchRoundedIcon } from "@mui/icons-material/SearchRounded";
 export { default as EditRoundedIcon } from "@mui/icons-material/EditRounded";
 export { default as DeleteForeverRoundedIcon } from "@mui/icons-material/DeleteForeverRounded";
+export { default as SaveRoundedIcon } from "@mui/icons-material/SaveRounded";
 
 // Navigation icons
 export { default as DashboardRoundedIcon } from "@mui/icons-material/DashboardRounded";
@@ -32,6 +34,7 @@ export { default as WarningAmberRoundedIcon } from "@mui/icons-material/WarningA
 // Auth icons
 export { default as AccountCircleRoundedIcon } from "@mui/icons-material/AccountCircleRounded";
 export { default as LockRoundedIcon } from "@mui/icons-material/LockRounded";
+export { default as LockClockRoundedIcon } from "@mui/icons-material/LockClockRounded";
 
 // Menu/Navigation icons
 export { default as MenuRoundedIcon } from "@mui/icons-material/MenuRounded";

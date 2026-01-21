@@ -17,7 +17,7 @@ import {
   TableContainer,
   IconButton
 } from "../../components/mui";
-import { AddRoundedIcon, AssignmentTurnedInRoundedIcon, DeleteForeverRoundedIcon, EditRoundedIcon } from "../../components/icons";
+import { AddRoundedIcon, AssignmentTurnedInRoundedIcon, DeleteForeverRoundedIcon, EditRoundedIcon, CheckCircleRoundedIcon } from "../../components/icons";
 import Modal from "../../components/shared/Modal";
 import ConfirmDialog from "../../components/shared/ConfirmDialog";
 import { useToast } from "../../components/shared/ToastProvider";
@@ -407,9 +407,6 @@ export default function SubmitRf({ onLogout, onNavigate }) {
         {/* Particulars Table + Actions */}
         <Box className="submit-rf-particulars">
           <Box className="submit-rf-particulars-header">
-            <Typography variant="h6" className="submit-rf-section-title">
-              Particulars
-            </Typography>
             <Button
               variant="contained"
               startIcon={<AddRoundedIcon />}
@@ -512,6 +509,7 @@ export default function SubmitRf({ onLogout, onNavigate }) {
         <Box className="submit-rf-actions">
           <Button
             variant="contained"
+            startIcon={<CheckCircleRoundedIcon />}
             onClick={handleSubmit}
             size="large"
           >

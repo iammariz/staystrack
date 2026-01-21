@@ -1,0 +1,137 @@
+/* View Occupancy Page Styles */
+/* Reuses global .page-content class and shared dataTable.css */
+
+.view-occupancy-toolbar {
+  padding: 24px 24px 0 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.view-occupancy-filter-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 4px;
+  width: 100%;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.view-occupancy-filter-grid .view-occupancy-select,
+.view-occupancy-filter-grid .MuiFormControl-root,
+.view-occupancy-filter-grid .MuiOutlinedInput-root,
+.view-occupancy-filter-grid .MuiInputBase-root,
+.view-occupancy-filter-grid .MuiInputLabel-root,
+.view-occupancy-filter-grid .MuiSelect-select {
+  width: 100% !important;
+}
+
+.view-occupancy-select {
+  min-width: 160px;
+}
+
+.view-occupancy-toggle-columns {
+  text-transform: none !important;
+  color: var(--color-brand-primary) !important;
+}
+
+.view-occupancy-columns-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  padding: 0 1rem 1rem 1rem;
+}
+
+.view-occupancy-columns-grid .MuiCheckbox-root {
+  color: rgba(55, 28, 61, 0.35);
+  padding: 4px;
+}
+
+.view-occupancy-columns-grid .MuiCheckbox-root .MuiSvgIcon-root {
+  font-size: 1.25rem;
+}
+
+.view-occupancy-columns-grid .MuiCheckbox-root.Mui-checked,
+.view-occupancy-columns-grid .MuiCheckbox-root.MuiCheckbox-indeterminate {
+  color: var(--color-brand-primary);
+}
+
+.view-occupancy-columns-grid .MuiCheckbox-root.Mui-checked:hover,
+.view-occupancy-columns-grid .MuiCheckbox-root.MuiCheckbox-indeterminate:hover {
+  background-color: rgba(111, 61, 129, 0.08);
+}
+
+.view-occupancy-status-chip {
+  font-size: 0.78rem !important;
+  text-transform: capitalize !important;
+}
+
+/* Summary section in header */
+.view-occupancy-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.view-occupancy-summary-label {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.view-occupancy-summary-item {
+  color: var(--color-text-primary);
+}
+
+.view-occupancy-summary-item strong {
+  font-weight: var(--font-weight-semibold);
+  margin-right: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+  .view-occupancy-filter-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  
+  .view-occupancy-columns-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .view-occupancy-filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+  .view-occupancy-columns-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .view-occupancy-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .view-occupancy-columns-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+  .view-occupancy-toolbar {
+    padding: 16px 16px 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .view-occupancy-filter-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .view-occupancy-columns-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .view-occupancy-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

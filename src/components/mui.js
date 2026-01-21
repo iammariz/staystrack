@@ -19,6 +19,7 @@ export { default as Typography } from "@mui/material/Typography";
 export { default as Tooltip } from "@mui/material/Tooltip";
 
 // Form components
+export { default as Autocomplete } from "@mui/material/Autocomplete";
 export { default as Checkbox } from "@mui/material/Checkbox";
 export { default as FormControl } from "@mui/material/FormControl";
 export { default as FormControlLabel } from "@mui/material/FormControlLabel";

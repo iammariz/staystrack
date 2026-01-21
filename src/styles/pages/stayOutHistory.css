@@ -1,0 +1,59 @@
+/* Staff Stay-out History Page Styles */
+
+/* Filters */
+.stay-out-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.stay-out-filters-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--spacing-md);
+}
+
+.stay-out-filter {
+  min-width: 0;
+}
+
+/* Button group - keep buttons together */
+.stay-out-button-group {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  grid-column: span 3;
+}
+
+/* Toolbar */
+.stay-out-toolbar {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.stay-out-toolbar--filters {
+  justify-content: flex-start;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .stay-out-filters-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .stay-out-filters-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stay-out-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stay-out-toolbar button {
+    width: 100%;
+  }
+}
