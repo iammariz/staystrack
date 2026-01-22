@@ -72,17 +72,32 @@
 }
 
 .view-occupancy-summary-label {
-  color: var(--color-text-secondary);
-  font-weight: var(--font-weight-medium);
+  font-weight: 600 !important;
+  color: var(--color-text-primary) !important;
+  margin-right: 4px;
 }
 
 .view-occupancy-summary-item {
-  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(111, 61, 129, 0.06);
+  border-radius: 20px;
+  color: var(--color-text-primary) !important;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.view-occupancy-summary-item:hover {
+  background: rgba(111, 61, 129, 0.1);
+  transform: translateY(-1px);
 }
 
 .view-occupancy-summary-item strong {
-  font-weight: var(--font-weight-semibold);
-  margin-right: 4px;
+  font-weight: 600;
+  color: var(--color-brand-primary);
+  font-size: 14px;
 }
 
 /* Responsive adjustments */
