@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/staystrack/static/css/main.e5601fd7.css",
+    "main.js": "/staystrack/static/js/main.06144e0c.js",
+    "static/media/img-avatar.jpg": "/staystrack/static/media/img-avatar.fb7568cd38df56db575f.jpg",
+    "static/media/favicon.png": "/staystrack/static/media/favicon.c85e100a4bbcfe968ebc.png",
+    "static/media/logo-staystrack.svg": "/staystrack/static/media/logo-staystrack.d2b5b1b9110f0404b834720548f7c0d3.svg",
+    "index.html": "/staystrack/index.html",
+    "main.e5601fd7.css.map": "/staystrack/static/css/main.e5601fd7.css.map",
+    "main.06144e0c.js.map": "/staystrack/static/js/main.06144e0c.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e5601fd7.css",
+    "static/js/main.06144e0c.js"
+  ]
+}
